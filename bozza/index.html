@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eng - bozza Linea</title>
+<meta name="claude:search" content="Working draft of an English grammar study app, limited to one lesson on articles (a, an, the, no article). Read the rules along a line of stops, answer two questions to decide which article fits, try two simple sentences after each rule, then practise in short sessions and review missed sentences mixed with a few right ones. Light and dark themes, serif English text marked with three highlighter colours.">
+<meta name="description" content="Draft of the eng study app: one grammar lesson, new look and new flow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div id="app">
+<main id="vista"></main>
+<nav id="sezioni" aria-label="Sections">
+<span class="marchio" aria-label="eng"><b aria-hidden="true">eng</b><i></i><s></s></span>
+<a href="#today" data-az="vai" data-v="today">Today</a>
+<a href="#study" data-az="vai" data-v="study">Study</a>
+<a href="#practice" data-az="vai" data-v="practice">Practice</a>
+</nav>
+</div>
+<script src="lezione.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
