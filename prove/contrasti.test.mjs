@@ -16,9 +16,14 @@ const COPPIE = [
   ...PIANI.map(p => ['no', p, TESTO]),
   ['su-accento', 'accento', TESTO],                 // pulsante principale, segmento scelto, pallino dell'interruttore acceso
   ...PIANI.map(p => ['contorno', p, SEGNO]),        // bordi di pulsanti, caselle, segmenti, interruttore; pallino spento
-  // eng: colori grammaticali della teoria e campiture tenui di esiti e scelte
+  // eng, identità Linea: l'inchiostro sopra i tre evidenziatori (anche il marchio: tratto su fascia)
+  ...['ev-articolo', 'ev-nome', 'ev-verbo'].map(f => ['testo', f, TESTO]),
+  // i segni sulla linea (anelli e tratti di leggere, esercitarsi, ripassare): mai testo, quindi soglia dei segni, sui piani dove stanno
+  ...['blu', 'verde', 'arancio'].flatMap(s => ['fondo', 'carta'].map(p => [s, p, SEGNO])),
+  // i colori scritti nei disegni delle lezioni e i suggerimenti fra parentesi nelle frasi
   ...PIANI.map(p => ['aus', p, TESTO]),
   ...PIANI.map(p => ['verbo', p, TESTO]),
+  ...PIANI.map(p => ['segnale', p, TESTO]),
   ['segnale', 'segnale-fondo', TESTO],
   ...['tinta', 'ok-fondo', 'no-fondo', 'segnale-fondo'].map(f => ['testo', f, TESTO]),
   ['testo-2', 'tinta', TESTO], ['accento-testo', 'tinta', TESTO], ['ok', 'ok-fondo', TESTO], ['no', 'no-fondo', TESTO]
@@ -74,6 +79,17 @@ test('i colori che il browser metterebbe di suo sono ruoli del tema: il segnapos
   assert.match(regola[1], /color:\s*var\(--testo-2\)/);
   assert.match(regola[1], /opacity:\s*1/);
   assert.ok(COPPIE.some(([ruolo, fondo, soglia]) => ruolo === 'testo-2' && fondo === 'rialzo' && soglia === TESTO), 'la coppia segnaposto su casella è fra quelle misurate');
+});
+
+test('lo stile di eng usa solo ruoli dei temi: nessun colore scritto a mano, ogni variabile è un ruolo o un nome definito lì con un ruolo', () => {
+  const eng = leggi('src/15-eng.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.equal(eng.match(/#[0-9A-Fa-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|color-mix)\(/), null, 'colore scritto a mano');
+  const locali = new Map([...eng.matchAll(/(--[\w-]+):\s*([^;}]+)/g)].map(m => [m[1].slice(2), m[2].trim()]));
+  for (const [nome, valore] of locali) assert.match(valore, /^var\(--[\w-]+\)$/, `--${nome} deve rimandare a un ruolo`);
+  for (const m of eng.matchAll(/var\(--([\w-]+)/g)) assert.ok(m[1] in TEMI.chiaro || locali.has(m[1]), 'ruolo non dichiarato: --' + m[1]);
+  for (const [, valore] of locali) assert.ok(valore.slice(6, -1) in TEMI.chiaro, valore);
+  for (const m of eng.matchAll(/opacity\s*:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^[01]$/, 'opacity: ' + m[1]);
+  assert.equal(/[^-]filter\s*:|mix-blend-mode/.test(eng), false, 'niente filtri');
 });
 
 for (const [tema, r] of Object.entries(TEMI)) test(`contrasti del tema ${tema}: ${COPPIE.length} coppie`, t => {

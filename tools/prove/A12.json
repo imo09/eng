@@ -1,0 +1,18 @@
+{
+  "regole": {
+    "A12-who-which": { "frasi": [["A12-2-1-4", "uncle John"], ["A12-2-1-5", "film"]] },
+    "A12-whose": { "frasi": [["A12-4-1-6", "wife"], ["A12-1-3-4", "car"]] },
+    "A12-where-when-why": { "frasi": [["A12-1-1-2", "reason"], ["A12-4-1-15", "town"]] },
+    "A12-def-omit": { "frasi": [["A12-4-1-21", "you lent"], ["A12-4-1-7", "I saw"]] },
+    "A12-nd-rules": { "frasi": [["A12-1-3-3", "Susan,"]] }
+  },
+  "esercizi": {
+    "A12-2-1": "A12-who-which",
+    "A12-4-4": "A12-def-omit",
+    "A12-1-4": "A12-nd-extra",
+    "A12-4-5": "A12-nd-extra",
+    "A12-5-1": "A12-nd-extra",
+    "A12-4-3": "A12-def-essential",
+    "A12-5-2": "A12-def-essential"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "albero": {
+    "titolo": "Which past tense?",
+    "guida": "Ask what the action was like at the moment you are talking about: the line shows the way to the tense.",
+    "domande": [
+      { "id": "q1", "testo": "Finished, at a known time?",
+        "yes": { "esito": "Past simple", "nota": "subject + V2", "esempio": "I <span class=\"v\">saw</span> him <span class=\"s\">yesterday</span>." },
+        "no": "q2" },
+      { "id": "q2", "testo": "In progress at that moment?",
+        "yes": { "esito": "Past continuous", "nota": "subject + was/were + V-ing", "esempio": "I <span class=\"a\">was</span> <span class=\"v\">watching</span> TV <span class=\"s\">when</span> she called." },
+        "no": "q3" },
+      { "id": "q3", "testo": "Already done before another past moment?",
+        "yes": { "esito": "Past perfect", "nota": "subject + had + V3", "esempio": "The film <span class=\"a\">had</span> <span class=\"s\">already</span> <span class=\"v\">started</span> when we arrived." },
+        "no": { "esito": "Past perfect continuous", "nota": "going on for some time before another past moment", "esempio": "I <span class=\"a\">had been</span> <span class=\"v\">waiting</span> <span class=\"s\">for an hour</span> when the bus came." } }
+    ]
+  },
+  "regole": {
+    "A01-past-simple": { "via": ["yes"], "frasi": [["A01-1-2-2", "Last night"], ["A01-1-2-23", "your last winter holidays"]] },
+    "A01-past-continuous": { "via": ["no", "yes"], "frasi": [["A01-1-2-15", "Yesterday at this time"]] },
+    "A01-signals-simple-continuous": { "frasi": [["A01-1-2-22", "last month"], ["A01-3-1-9", "the whole afternoon yesterday"]] },
+    "A01-past-perfect": { "via": ["no", "no", "yes"], "frasi": [["A01-6-1-16", "She wasn't hungry because"], ["A01-1-2-9", "before last week"]] },
+    "A01-past-perfect-continuous": { "via": ["no", "no", "no"], "frasi": [["A01-7-1-9", "for two hours"], ["A01-8-1-19", "for several hours"]] },
+    "A01-signals-perfect": { "frasi": [["A01-1-2-25", "By six o'clock"], ["A01-8-1-12", "after"]] }
+  },
+  "esercizi": {
+    "A01-1-1": "A01-together",
+    "A01-2-1": "A01-together",
+    "A01-3-1": "A01-together",
+    "A01-4-1": "A01-together",
+    "A01-5-1": "A01-together",
+    "A01-9-1": "A01-past-perfect"
+  }
+}

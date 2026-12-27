@@ -1,0 +1,22 @@
+{
+  "albero": {
+    "titolo": "Which form after wish?",
+    "guida": "Ask what the wish is about: the line shows the way to the form. If only takes the same forms; hope has its own rule below.",
+    "domande": [
+      { "id": "q1", "testo": "Is it about the past?",
+        "yes": { "esito": "had + V3", "nota": "a past action you regret", "esempio": "I wish I <span class=\"v\">hadn't eaten</span> fish <span class=\"a\">last night</span>." },
+        "no": "q2" },
+      { "id": "q2", "testo": "Do you want someone or something else to change?",
+        "yes": { "esito": "would + V1", "nota": "an annoying habit, a change", "esempio": "I wish <span class=\"a\">he</span> <span class=\"v\">wouldn't</span> <span class=\"s\">always</span> <span class=\"v\">talk</span> about football." },
+        "no": { "esito": "past simple", "nota": "a present situation (could for ability)", "esempio": "I wish I <span class=\"v\">had</span> more <span class=\"a\">free time</span>." } }
+    ]
+  },
+  "regole": {
+    "A08-wish-present": { "via": ["no", "no"], "frasi": [["A08-2-1-49", "I'm always tired"], ["A08-2-1-2", "now"]] },
+    "A08-wish-past": { "via": ["yes"], "frasi": [["A08-2-1-48", "It was a boring film"], ["A08-2-1-46", "What I did"]] },
+    "A08-signals-present-past": { "frasi": [["A08-2-1-12", "right now"], ["A08-2-1-23", "yesterday"]] },
+    "A08-wish-would": { "via": ["no", "yes"], "frasi": [["A08-2-1-47", "You eat too fast"], ["A08-2-1-41", "Aren't they ready yet?"]] },
+    "A08-would-watch": { "frasi": [["A08-2-1-24", "so much"], ["A08-2-1-44", "It's hot today"]] },
+    "A08-signals-would": { "frasi": [["A08-2-1-31", "always"], ["A08-2-1-38", "fed up"]] }
+  }
+}

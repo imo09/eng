@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{CSP_SCRIPT}}; style-src {{CSP_STILE}}; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self';{{CSP_RETE}} base-uri 'none'; form-action 'none'">
 <title>{{NOME}}</title>
 <meta name="description" content="{{DESCRIZIONE}}">
-<meta name="theme-color" content="#EEF2F6">
+<meta name="theme-color" content="#F4F5F1">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
@@ -79,17 +79,19 @@ function applicaTema(nuovo) {
 </header>
 <main id="vista"></main>
 <nav id="sezioni" aria-label="Sections">
-  <a id="nav-progressi" href="#"><span>Progress</span></a>
+  <span class="marchio" id="marchio-sezioni" role="img" aria-label="{{NOME}}"></span>
+  <a id="nav-oggi" href="#"><span>Today</span></a>
   <a id="nav-studio" href="#study"><span>Study</span></a>
   <a id="nav-pratica" href="#practice"><span>Practice</span></a>
 </nav>
 <div id="avvisi" role="status" aria-live="polite"></div>
 <noscript><p class="senza-codice">This app needs JavaScript to work.</p></noscript>
 
-<!-- SCHERMATA DI AVVIO (Regole R1, R2, R7): marchio provvisorio, nome, firma e versione. La mostra e la toglie il codice in testa alla pagina. -->
+<!-- SCHERMATA DI AVVIO (Regole R1, R2, R7): il marchio, che è il nome scritto con un tratto solo su una fascia di evidenziatore
+     (lo stesso disegno di icone/marchio.svg, con i colori presi dai ruoli), poi firma e versione. La mostra e la toglie il codice in testa alla pagina.
+     Da qui il codice copia il marchio nella testata e accanto alle sezioni. -->
 <div id="avvio">
-  <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><circle class="cerchio" cx="32" cy="32" r="22" pathLength="100" transform="rotate(-90 32 32)"/></svg>
-  <span class="nome-app">{{NOME}}</span>
+  <span class="nome-app marchio" role="img" aria-label="{{NOME}}"><svg viewBox="8 20 164 96" aria-hidden="true"><g transform="rotate(-4 90 56)"><rect class="fascia" x="14" y="31" width="150" height="50" rx="5"/></g><path class="tratto" pathLength="1" d="M22 64 C36 62 50 54 48 46 C46 37 31 38 29 52 C27 64 36 71 46 70 C56 69 62 60 66 50 C68 45 73 42 74 46 C75 52 71 62 69 70 C72 58 81 43 91 43 C101 43 96 58 95 64 C94 70 100 71 105 67 C108 65 110 61 111 56 C114 41 131 39 136 47 C131 39 114 41 111 56 C108 67 115 72 123 68 C131 64 135 55 136 47 C135 60 134 82 131 96 C128 110 113 110 111 100 C109 90 129 82 153 68"/></svg><span class="sv">{{NOME}}</span></span>
   <button type="button" class="avvio-entra">Tap to continue</button>
   <p class="avvio-piede"><span class="mono">version {{VERSIONE}}</span><b>nautargo</b></p>
 </div>

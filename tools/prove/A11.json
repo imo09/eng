@@ -1,0 +1,23 @@
+{
+  "regole": {
+    "A11-prediction-now": { "frasi": [["A11-4-1-7", "I don't know where he is"], ["A11-8-1-15", "He said he would be in America"]] },
+    "A11-past-probability": { "frasi": [["A11-4-1-6", "They are putting the suspect into the police car"], ["A11-4-1-19", "still here"]] },
+    "A11-f-obligation": { "frasi": [["A11-8-1-20", "Otherwise you won't get in"], ["A11-7-1-13", "felt ill"]] },
+    "A11-f-assumption": { "frasi": [["A11-5-1-18", "several sports cars"], ["A11-4-1-18", "much too big"]] },
+    "A11-f-advice": { "frasi": [["A11-2-7-8", "more often"], ["A11-8-1-8", "such a bad cough"]] },
+    "A11-f-possibility": { "frasi": [["A11-8-1-7", "We haven't decided yet"], ["A11-7-1-4", "I'm not so sure"]] },
+    "A11-f-request": { "frasi": [["A11-2-7-5", "you make dinner"], ["A11-2-6-9", "you write to me"]] },
+    "A11-f-ability": { "frasi": [["A11-8-1-14", "he spent 5 years there"], ["A11-2-7-4", "until he was seven years old"]] },
+    "A11-f-prohibition": { "frasi": [["A11-2-8-33", "not allowed"], ["A11-6-1-19", "It's forbidden"]] },
+    "A11-f-lack": { "frasi": [["A11-5-1-12", "It's not necessary"], ["A11-4-1-15", "The fridge is full"]] },
+    "A11-f-permission": { "frasi": [["A11-8-1-1", "I use your pen"], ["A11-2-8-21", "The meeting has finished"]] },
+    "A11-need": { "frasi": [["A11-5-1-20", "didn't"], ["A11-6-1-7", "to go shopping"]] }
+  },
+  "esercizi": {
+    "A11-1-2": "A11-need",
+    "A11-1-6": "A11-positive-negative",
+    "A11-1-7": "A11-prediction-now",
+    "A11-2-1": "A11-continuous",
+    "A11-2-2": "A11-past-probability"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "albero": {
+    "titolo": "Which tense?",
+    "guida": "Ask when the action happens and what you want to say about it: the line shows the way to the tense.",
+    "domande": [
+      { "id": "q1", "testo": "Habit, routine or fact?",
+        "yes": { "esito": "Present simple", "nota": "subject + V1 (+ s)", "esempio": "I <span class=\"v\">teach</span> English <span class=\"s\">every day</span>." },
+        "no": "q2" },
+      { "id": "q2", "testo": "Happening now or around now?",
+        "yes": { "esito": "Present continuous", "nota": "subject + am/is/are + V-ing", "esempio": "I <span class=\"a\">am</span> <span class=\"v\">teaching</span> <span class=\"s\">right now</span>." },
+        "no": "q3" },
+      { "id": "q3", "testo": "Past action linked to now, time not stated?",
+        "yes": { "esito": "Present perfect", "nota": "subject + have/has + V3", "esempio": "I <span class=\"a\">have</span> <span class=\"v\">been</span> to the circus <span class=\"s\">once in my life</span>." },
+        "no": "q4" },
+      { "id": "q4", "testo": "Started in the past and still going, or with a visible result?",
+        "yes": { "esito": "Present perfect continuous", "nota": "subject + have/has been + V-ing", "esempio": "I <span class=\"a\">have been</span> <span class=\"v\">teaching</span> <span class=\"s\">all day</span>." },
+        "no": "q5" },
+      { "id": "q5", "testo": "Finished at a known time?",
+        "yes": { "esito": "Past simple", "nota": "subject + V2", "esempio": "I <span class=\"v\">went</span> to the circus <span class=\"s\">last week</span>." },
+        "no": "q6" },
+      { "id": "q6", "testo": "Already done before a past moment?",
+        "yes": { "esito": "Past perfect", "nota": "subject + had + V3", "esempio": "I <span class=\"a\">had</span> never <span class=\"v\">been</span> to the circus <span class=\"s\">before</span> I went there last week." },
+        "no": { "esito": "Past perfect continuous", "nota": "going on for some time before a past moment", "esempio": "Mr Clark <span class=\"a\">had been</span> <span class=\"v\">working</span> in a bank <span class=\"s\">for 15 years</span> before he gave it up." } }
+    ]
+  },
+  "regole": {
+    "A02-present-simple": { "via": ["yes"], "frasi": [["A02-1-7-6", "at 7 o'clock"]] },
+    "A02-present-continuous": { "via": ["no", "yes"], "frasi": [["A02-1-1-8", "Will you answer it?"], ["A02-1-3-9", "Be quiet, children."]] },
+    "A02-simple-or-continuous": { "frasi": [["A02-1-3-12", "taste"], ["A02-1-1-10", "want"]] },
+    "A02-signals-simple-continuous": { "frasi": [["A02-1-7-10", "this evening"]] },
+    "A02-present-perfect": { "via": ["no", "no", "yes"], "frasi": [["A02-3-1-22", "Now it looks great!"], ["A02-8-1-2", "so she can't call him"]] },
+    "A02-present-perfect-continuous": { "via": ["no", "no", "no", "yes"], "frasi": [["A02-8-1-22", "That's why her eyes are so red."], ["A02-1-2-7", "The battery is flat!"]] },
+    "A02-perfect-simple-or-continuous": { "frasi": [["A02-8-1-21", "three letters"], ["A02-1-7-9", "know"]] },
+    "A02-signals-perfect": { "frasi": [["A02-7-1-2", "yet"], ["A02-8-1-3", "all day"]] },
+    "A02-perfect-or-past": { "frasi": [["A02-3-1-14", "during the second Iraq war"], ["A02-3-1-24", "Back in March"]] },
+    "A02-signals-links": { "frasi": [["A02-4-1-2", "last night"], ["A02-3-1-23", "a few months ago"]] },
+    "A02-one-negative": { "frasi": [["A02-3-1-12", "anything"]] }
+  },
+  "esercizi": {
+    "A02-1-2": "A02-perfect-simple-or-continuous",
+    "A02-6-1": "A02-perfect-simple-or-continuous",
+    "A02-7-1": "A02-perfect-simple-or-continuous",
+    "A02-8-1": "A02-perfect-simple-or-continuous",
+    "A02-9-1": "A02-perfect-simple-or-continuous",
+    "A02-10-1": "A02-perfect-simple-or-continuous",
+    "A02-1-4": "A02-perfect-or-past",
+    "A02-1-5": "A02-perfect-or-past",
+    "A02-3-1": "A02-perfect-or-past",
+    "A02-4-1": "A02-perfect-or-past"
+  }
+}

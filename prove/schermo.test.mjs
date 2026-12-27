@@ -25,11 +25,14 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await p.goto(INDIRIZZO, { waitUntil: 'domcontentloaded' });
     const s = await p.evaluate(() => {
       const a = document.getElementById('avvio'), r = a.getBoundingClientRect(), b = a.querySelector('b');
-      return { modo: document.documentElement.dataset.avvio, copre: r.width === innerWidth && r.height === innerHeight, marchio: !!a.querySelector('svg circle'),
+      return { modo: document.documentElement.dataset.avvio, copre: r.width === innerWidth && r.height === innerHeight, marchio: !!a.querySelector('.marchio[aria-label] svg .fascia') && a.querySelector('.marchio svg .tratto').getAttribute('pathLength') === '1',
         nome: a.querySelector('.nome-app').textContent, versione: a.querySelector('.mono').textContent, firma: b.textContent, peso: +getComputedStyle(b).fontWeight,
         sotto: getComputedStyle(document.querySelector('.testata')).visibility, entra: getComputedStyle(a.querySelector('.avvio-entra')).display };
     });
     assert.deepEqual(s, { modo: 'tempo', copre: true, marchio: true, nome: NOME, versione: 'version ' + inLinea(), firma: 'nautargo', peso: 600, sotto: 'hidden', entra: 'none' });
+    // l'animazione del marchio (la fascia passa, poi il tratto si scrive) finisce prima che la schermata esca da sola
+    const fine = await p.evaluate(() => Math.max(...['.fascia', '.tratto'].map(s => { const c = getComputedStyle(document.querySelector('#avvio ' + s)); return c.animationName === 'none' ? 9 : parseFloat(c.animationDuration) + parseFloat(c.animationDelay); })));
+    assert.ok(fine > 0.5 && fine <= 1.2, 'animazione di ' + fine + ' s');
     if (largo === 390 && tema === 'scuro') { await pausa(1000); await immagine('avvio'); }
     await senzaAvvio(p);
     const durata = Date.now() - inizio;
@@ -226,7 +229,9 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await p.emulateMedia({ reducedMotion: 'reduce', colorScheme: schema });
     await nuovaSessione(p);
     assert.equal(await avvio(p), 'tocco');
-    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('.cerchio')).animationName, getComputedStyle(document.querySelector('#avvio .nome-app')).animationName]), ['none', 'none']);
+    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('#avvio .fascia')).animationName, getComputedStyle(document.querySelector('#avvio .tratto')).animationName]), ['none', 'none']);
+    // fermo, il marchio è intero: fascia a tutta larghezza, tratto scritto fino in fondo
+    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('#avvio .fascia')).transform, parseFloat(getComputedStyle(document.querySelector('#avvio .tratto')).strokeDashoffset)]), ['none', 0]);
     await p.keyboard.press('Enter'); await senzaAvvio(p);
     await vai(p, 'impostazioni');
     await p.click('#avvio-tempo');
@@ -550,7 +555,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await contesto.setOffline(true);
     await p.reload({ waitUntil: 'domcontentloaded' });
     await finche(p, () => document.getElementById('versione') && D);
-    assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('titolo')).fontFamily.includes('Space Grotesk') && document.fonts.check('600 18px "Space Grotesk"')), true, 'caratteri incorporati');
+    assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('titolo')).fontFamily.includes('Barlow Condensed') && document.fonts.check('700 24px "Barlow Condensed"') && document.fonts.check('16px "Barlow"') && document.fonts.check('500 13px "IBM Plex Mono"')), true, 'caratteri incorporati');
     await contesto.setOffline(false);
   });
 

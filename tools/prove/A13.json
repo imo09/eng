@@ -1,0 +1,44 @@
+{
+  "regole": {
+    "A13-going-to": {
+      "frasi": [
+        [
+          "A13-2-3-2",
+          "has bought some chocolates"
+        ]
+      ]
+    },
+    "A13-going-to-or-continuous": {
+      "frasi": [
+        [
+          "A13-2-3-6",
+          "tonight"
+        ]
+      ]
+    },
+    "A13-question-words": {
+      "frasi": [
+        [
+          "A13-2-4-10",
+          "She's 9"
+        ],
+        [
+          "A13-2-4-11",
+          "On Friday"
+        ]
+      ]
+    },
+    "A13-personal-pronouns": {
+      "frasi": [
+        [
+          "A13-2-6-3",
+          "I need"
+        ]
+      ]
+    }
+  },
+  "esercizi": {
+    "A13-1-2": "A13-auxiliaries",
+    "A13-2-4": "A13-question-words"
+  }
+}

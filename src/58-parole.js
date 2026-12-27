@@ -8,14 +8,15 @@ const vocePerId = id => PAROLE.find(v => v.id === id);
 // schedaParola(voce) -> gli elementi che la descrivono, uguali nel riquadro e nella schermata Words
 function schedaParola(v) {
   return [
-    v.suoni.length > 0 && el('ul.suoni', {}, v.suoni.map(([quale, ipa]) => el('li', {}, quale && el('span.marchio', { testo: quale }), el('span.ipa', { testo: ipa })))),
+    v.suoni.length > 0 && el('ul.suoni', {}, v.suoni.map(([quale, ipa]) => el('li', {}, quale && el('span.varieta', { testo: quale }), el('span.ipa', { testo: ipa })))),
     ...v.sensi.map(s => el('div.senso', {},
       (s.p || s.cat) && el('p', {}, s.p && el('b', { testo: s.p + ' ' }), s.cat && el('span.tenue', { testo: s.cat })),
       s.def && el('p.en', { testo: s.def }), s.sin && el('p.tenue', { testo: 'Synonyms: ' + s.sin }), s.es && el('p.teoria.esempio', {}, pezzo('span', s.es)))),
     v.nota && el('p.nota', { testo: v.nota })
   ].filter(Boolean);
 }
-const lezioniDellaParola = v => el('span.lezioni', {}, v.lez.map(l => el('a.rimando.da', { href: '#study/' + l, 'aria-label': 'Open lesson ' + l, testo: l })));
+// le lezioni di una parola si mostrano con il loro numero sulla linea (1-17); il rimando porta alla lezione
+const lezioniDellaParola = v => el('span.lezioni', {}, v.lez.map(lezioneDi).filter(Boolean).map(l => el('a.rimando.da', { href: '#study/' + l.id, 'aria-label': 'Open lesson ' + nomeLezione(l), testo: numeroLezione(l) })));
 
 document.getElementById('vista').addEventListener('click', evento => {
   const parola = evento.target.closest('.termine');

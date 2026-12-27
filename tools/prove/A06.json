@@ -1,0 +1,80 @@
+{
+  "regole": {
+    "A06-subject-q": {
+      "frasi": [
+        [
+          "A06-1-4-5",
+          "gave you"
+        ],
+        [
+          "A06-1-4-2",
+          "My sister is."
+        ]
+      ]
+    },
+    "A06-object-q": {
+      "frasi": [
+        [
+          "A06-1-3-5",
+          "this word mean"
+        ],
+        [
+          "A06-1-3-2",
+          "you speak"
+        ]
+      ]
+    },
+    "A06-qw": {
+      "frasi": [
+        [
+          "A06-1-3-9",
+          "park the car"
+        ]
+      ]
+    },
+    "A06-qw-compound": {
+      "frasi": [
+        [
+          "A06-1-3-6",
+          "coming"
+        ]
+      ]
+    },
+    "A06-signals-2-2": {
+      "frasi": [
+        [
+          "A06-1-4-3",
+          "Because"
+        ]
+      ]
+    },
+    "A06-prep-form": {
+      "frasi": [
+        [
+          "A06-1-3-7",
+          "speak to"
+        ],
+        [
+          "A06-1-3-4",
+          "belong to"
+        ]
+      ]
+    },
+    "A06-passive-form": {
+      "frasi": [
+        [
+          "A06-1-3-3",
+          "founded"
+        ]
+      ]
+    }
+  },
+  "esercizi": {
+    "A06-1-1": "A06-prep-form",
+    "A06-1-6": "A06-subject-q",
+    "A06-2-1": "A06-prep-form",
+    "A06-2-2": "A06-prep-form",
+    "A06-2-4": "A06-qw",
+    "A06-2-5": "A06-passive-form"
+  }
+}

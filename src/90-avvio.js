@@ -1,19 +1,20 @@
 // AVVIO: percorsi fra le schermate, disegno, partenza dell'app.
 
 // ---------- percorsi ----------
-// L'indirizzo dopo il # dice quale schermata mostrare: niente = Progress, #study/A20, #practice, #ex/A20-1-2, #session/review, #impostazioni, #guida, #guida/tema.
+// L'indirizzo dopo il # dice quale schermata mostrare: niente = Today, #study/A20, #study/A20/A20-although (una regola), #words, #practice/A20,
+// #ex/A20-1-2, #session/ten (anche review e mixed), #impostazioni, #guida, #guida/tema. I codici delle lezioni restano quelli interni.
 // Così il tasto Indietro del telefono torna alla schermata precedente senza uscire dall'app (errore E2).
 const VISTE = {
-  '': { titolo: '{{NOME}}', vista: () => vistaProgressi() },
-  study: { titolo: codice => titoloStudio(codice), vista: codice => vistaStudio(codice) },
+  '': { titolo: '{{NOME}}', vista: () => vistaOggi() },
+  study: { titolo: 'Study', vista: codice => vistaStudio(codice) },
   words: { titolo: 'Words', vista: () => vistaParole() },
   practice: { titolo: 'Practice', vista: codice => vistaPratica(codice) },
   ex: { titolo: idGruppo => titoloEsercizio(idGruppo), vista: idGruppo => vistaEsercizio(idGruppo) },
-  session: { titolo: tipo => tipo === 'review' ? 'Mistakes review' : 'Mixed session', vista: tipo => vistaSessione(tipo) },
+  session: { titolo: tipo => TITOLI_SESSIONE[tipo] || 'Session', vista: tipo => vistaSessione(tipo) },
   impostazioni: { titolo: 'Settings', vista: () => vistaImpostazioni() },
   guida: { titolo: 'Guide', vista: chiave => vistaGuida(chiave) }
 };
-const SEZIONI = { '': 'nav-progressi', study: 'nav-studio', words: 'nav-studio', practice: 'nav-pratica', ex: 'nav-pratica', session: 'nav-pratica' };   // quale voce della barra in basso è accesa
+const SEZIONI = { '': 'nav-oggi', study: 'nav-studio', words: 'nav-studio', practice: 'nav-pratica', ex: 'nav-pratica', session: 'nav-pratica' };   // quale voce della barra in basso è accesa
 const percorso = () => { const [nome, ...resto] = location.hash.slice(1).split('/'), chiave = resto.length ? resto.join('/') : undefined; return VISTE[nome] ? [nome, chiave] : ['', undefined]; };
 
 // disegna(): ricostruisce la schermata dai dati. Si chiama dopo ogni modifica.
@@ -31,13 +32,13 @@ function ricarica() {
 function disegna() {
   const [nome, chiave] = percorso(), { vista } = VISTE[nome];
   const titolo = typeof VISTE[nome].titolo === 'function' ? VISTE[nome].titolo(chiave) : VISTE[nome].titolo;
-  document.body.dataset.vista = nome || 'progress';
+  document.body.dataset.vista = nome || 'today';
   for (const voce of document.querySelectorAll('#sezioni a')) voce.id === SEZIONI[nome] ? voce.setAttribute('aria-current', 'page') : voce.removeAttribute('aria-current');
   const pagina = document.getElementById('vista'), fuoco = document.activeElement && document.activeElement.id;
   chiudiInfo();
   raccogliBozze();
   const t = document.getElementById('titolo');
-  t.textContent = titolo;
+  if (nome === '') t.replaceChildren(marchio()); else t.textContent = titolo;   // in Today il titolo è il marchio: il nome scritto con un tratto solo
   t.classList.toggle('nome-app', nome === '');
   document.title = nome === '' ? titolo : titolo + ' - {{NOME}}';
   document.getElementById('indietro').hidden = nome === '';
@@ -49,10 +50,11 @@ function disegna() {
 
 // cambio di schermata: disegna e porta in cima, oppure sulla voce della Guida richiesta
 function rotta() {
-  disegna();
   const [nome, chiave] = percorso();
+  if (nome === 'study') arrivoStudio(chiave);
+  disegna();
   const voce = nome === 'guida' && chiave && document.getElementById('guida-' + chiave);
-  const punto = voce || (nome === 'study' && chiave && chiave.includes('/') && document.getElementById(chiave.split('/')[1])) || (nome === 'practice' && chiave && document.getElementById('pr-' + chiave));
+  const punto = voce || (nome === 'study' && chiave && chiave.includes('/') && document.getElementById(chiave.split('/')[1]));
   if (punto) punto.scrollIntoView(); else scrollTo(0, 0);
 }
 

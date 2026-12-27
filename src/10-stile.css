@@ -1,61 +1,81 @@
-/* STILE: caratteri, temi, componenti. Ogni colore è una variabile a ruolo, definita solo nei due blocchi dei temi (fanno eccezione ombre e velo, neri trasparenti). */
+/* STILE: caratteri, temi, componenti. Ogni colore è una variabile a ruolo, definita solo nei due blocchi dei temi (fanno eccezione ombre e velo, neri trasparenti).
+   Identità "Linea": titoli in sans stretto maiuscolo (Barlow Condensed), testo in Barlow, numeri e formule in mono (IBM Plex Mono),
+   l'inglese in serif (Newsreader). Contorni netti in inchiostro, pulsanti a pillola, tutto su una linea a fermate (15-eng.css). */
 
 /* ---------- caratteri (Buona prassi B17): la build li incorpora nella pagina, niente arriva dalla rete ---------- */
-@font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url(font/SpaceGrotesk-400.woff2) format("woff2"); }
-@font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url(font/SpaceGrotesk-600.woff2) format("woff2"); }
-@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap; src: url(font/SpaceMono-400.woff2) format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url(font/Poppins-600.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(font/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(font/Barlow-500.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(font/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(font/BarlowCondensed-600.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(font/BarlowCondensed-700.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(font/IBMPlexMono-500.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400 600; font-display: swap; src: url(font/Newsreader.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap; src: url(font/Newsreader-corsivo.woff2) format("woff2"); }
 
 /* ---------- temi (Regola R6): gli stessi ruoli nei due temi, cambia solo il valore ----------
    fondo, carta, rialzo: i tre piani, dal più basso al più alto
-   testo, testo-2: testo principale e secondario
-   linea: separatori decorativi (nessuna soglia di contrasto)
-   contorno: bordi e segni dei controlli (almeno 3,00 sui tre piani)
-   accento, su-accento: campitura dei controlli scelti e del pulsante principale, e il testo che ci sta sopra
-   accento-testo: l'accento quando serve per scrivere o per un contorno (almeno 4,50 sui tre piani)
+   testo, testo-2: inchiostro e testo secondario
+   linea: la linea a fermate quando è ancora da percorrere, e i separatori (nessuna soglia di contrasto)
+   contorno: bordi e segni dei controlli spenti (almeno 3,00 sui tre piani)
+   accento, su-accento: campitura dei controlli scelti e del pulsante principale (inchiostro), e il testo che ci sta sopra
+   accento-testo: rimandi e contorno del fuoco (almeno 4,50 sui tre piani)
    ok, no: positivo e negativo, sempre accanto a una parola
    tinta, ok-fondo, no-fondo: campiture tenui per ciò che è scelto, giusto, sbagliato
-   aus, verbo, segnale, segnale-fondo: i colori grammaticali della teoria (ausiliare, verbo, parola segnale)
+   blu, verde, arancio: i segni sulla linea (leggere, esercitarsi, ripassare): anelli e tratti, mai testo (almeno 3,00 su fondo e carta)
+   ev-articolo, ev-nome, ev-verbo: i tre evidenziatori dell'inglese (articolo o parola segnale, nome o indizio, verbo); sopra ci sta l'inchiostro
+   aus, verbo, segnale, segnale-fondo: i colori scritti nei disegni delle lezioni e nei suggerimenti fra parentesi
    Le coppie controllate sono dichiarate in prove/contrasti.test.mjs: chi cambia un colore rifà la prova. */
 :root {
-  --fondo: #EEF2F6;
-  --carta: #F8FAFC;
+  --fondo: #F4F5F1;
+  --carta: #FFFFFF;
   --rialzo: #FFFFFF;
-  --testo: #18212C;
-  --testo-2: #4F5D6E;
-  --linea: #D3DBE4;
-  --contorno: #66768A;
-  --accento: #2160A6;
-  --su-accento: #FFFFFF;
-  --accento-testo: #1F5A9C;
-  --ok: #0C6E41;
+  --testo: #10161D;
+  --testo-2: #4A5562;
+  --linea: #C5CBD1;
+  --contorno: #6F7A86;
+  --accento: #10161D;
+  --su-accento: #F4F5F1;
+  --accento-testo: #1757C2;
+  --ok: #0B6B3A;
   --no: #B3261E;
-  --tinta: #E3ECF7;
-  --ok-fondo: #E1F0E8;
+  --tinta: #E3EAF4;
+  --ok-fondo: #E3F3E8;
   --no-fondo: #FBE9E6;
-  --aus: #2160A6;
-  --verbo: #0C6E41;
-  --segnale: #B9400B;
+  --blu: #1F6FEB;
+  --verde: #0B8A52;
+  --arancio: #D45F07;
+  --ev-articolo: #FFC46B;
+  --ev-nome: #A9D2FF;
+  --ev-verbo: #A6E9B6;
+  --aus: #1757C2;
+  --verbo: #0B6B3A;
+  --segnale: #A8390A;
   --segnale-fondo: #FDE9D9;
   color-scheme: light;
 }
 :root[data-tema="scuro"] {
-  --fondo: #11161D;
-  --carta: #19202A;
-  --rialzo: #202936;
-  --testo: #E5EAF0;
-  --testo-2: #A3AFBD;
-  --linea: #29333F;
-  --contorno: #8494A6;
-  --accento: #82B4EE;
-  --su-accento: #0D1A2A;
-  --accento-testo: #82B4EE;
+  --fondo: #0F141A;
+  --carta: #18202A;
+  --rialzo: #1F2935;
+  --testo: #E8ECEF;
+  --testo-2: #A5B0BC;
+  --linea: #303A46;
+  --contorno: #8492A1;
+  --accento: #E8ECEF;
+  --su-accento: #0F141A;
+  --accento-testo: #7DB6FF;
   --ok: #5CCF96;
   --no: #FF8A80;
   --tinta: #1B2A3D;
   --ok-fondo: #14291F;
   --no-fondo: #3A1E1B;
-  --aus: #82B4EE;
+  --blu: #6FB0FF;
+  --verde: #4CCB8D;
+  --arancio: #FF9A4D;
+  --ev-articolo: #7A4A10;
+  --ev-nome: #1F4A80;
+  --ev-verbo: #1B5A3A;
+  --aus: #7DB6FF;
   --verbo: #5CCF96;
   --segnale: #FF9C5A;
   --segnale-fondo: #3B2416;
@@ -66,24 +86,32 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--fondo); color: var(--testo); font: 16px/1.4 "Space Grotesk", system-ui, sans-serif; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--fondo); color: var(--testo); font: 16px/1.4 "Barlow", system-ui, sans-serif; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; }
 button, summary, a { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accento-testo); outline-offset: 2px; }
-.mono { font-family: "Space Mono", ui-monospace, monospace; font-size: 14px; }
-.nome-app { font: 600 22px/1.2 "Poppins", "Space Grotesk", sans-serif; letter-spacing: -.01em; }
-.tenue { color: var(--testo-2); font-size: 14px; }
-.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--accento-testo); outline-offset: 2px; }
+.mono { font: 500 13px/1.3 "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+.nome-app { font: 700 26px/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.tenue { color: var(--testo-2); font-size: 15px; }
+/* solo per chi ascolta: il nome scritto, dove a schermo c'è il marchio disegnato */
+.sv { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .senza-codice { padding: 24px 16px; text-align: center; }
 
 /* ---------- barra in alto, fissa (Regola R3): nome a sinistra, ingranaggio a destra ---------- */
-.testata { position: sticky; top: 0; z-index: 5; background: var(--fondo); border-bottom: 1px solid var(--linea); padding-top: env(safe-area-inset-top, 0px); }
+.testata { position: sticky; top: 0; z-index: 5; background: var(--fondo); border-bottom: 2px solid var(--testo); padding-top: env(safe-area-inset-top, 0px); }
 .barra { display: flex; align-items: center; height: 56px; max-width: 672px; margin: 0 auto; padding: 0 6px; }
-#titolo { flex: 1; min-width: 0; margin-left: 10px; font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#titolo.nome-app { font-size: 22px; }
+#titolo { flex: 1; min-width: 0; margin-left: 10px; font: 700 24px/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#titolo.nome-app { display: flex; align-items: center; height: 44px; overflow: visible; }
 #indietro:not([hidden]) + #titolo { margin-left: 2px; }
-.bi { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 12px; background: none; color: var(--testo); }
+.bi { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 22px; background: none; color: var(--testo); }
+
+/* ---------- marchio: una fascia di evidenziatore e la parola scritta con un tratto solo. I colori sono ruoli: segue il tema ---------- */
+.marchio { display: inline-flex; flex: none; }
+.marchio svg { display: block; height: 36px; width: auto; }
+.fascia { fill: var(--ev-articolo); }
+.tratto { fill: none; stroke: var(--testo); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- striscia fissa sotto la barra (Regola R10): ciò che non deve sparire da solo ---------- */
 #striscia:empty { display: none; }
@@ -96,14 +124,14 @@ button, summary, a { cursor: pointer; }
 #vista { max-width: 672px; margin: 0 auto; padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
 body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }   /* posto per due avvisi in basso, solo quando ci sono */
 #vista > * { min-width: 0; }
-.scheda { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; }
+.scheda { background: var(--carta); border: 2px solid var(--testo); border-radius: 10px; }
 .blocco { padding: 12px 16px; display: grid; gap: 4px; }
 
 /* ---------- sezione chiudibile, con il riassunto nella testata (schede S20, B9) ---------- */
 .sezione { scroll-margin-top: 64px; }
-.sezione > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 12px 4px 16px; list-style: none; border-radius: 14px; }
+.sezione > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 12px 4px 16px; list-style: none; border-radius: 10px; }
 .sezione > summary::-webkit-details-marker { display: none; }
-.sezione-titolo { font-weight: 600; min-width: 0; }
+.sezione-titolo { font: 700 21px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; min-width: 0; }
 .sezione-riassunto { flex: 1 1 0; min-width: 0; text-align: right; color: var(--testo-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sezione > summary > .ic { color: var(--testo-2); transition: transform .15s; }
 .sezione[open] > summary > .ic { transform: rotate(180deg); }
@@ -112,11 +140,11 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 .sezione-corpo > .btn { justify-self: start; }   /* i pulsanti secondari sono larghi quanto il loro testo */
 
 /* ---------- controlli: bersagli di almeno 44 px ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--contorno); border-radius: 12px; background: var(--rialzo); color: var(--testo); font-weight: 600; text-decoration: none; }
-.btn.principale { background: var(--accento); color: var(--su-accento); border-color: var(--accento-testo); }   /* pulsante principale pieno (B15) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 18px; border: 2px solid var(--testo); border-radius: 24px; background: var(--carta); color: var(--testo); font-weight: 600; line-height: 1.15; text-decoration: none; }
+.btn.principale { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }   /* pulsante principale pieno (B15) */
 .btn.piatto { padding: 0; border-color: transparent; background: none; color: var(--accento-testo); }
 .btn:active, .bi:active, .i:active, .segmenti button:active { transform: translateY(1px); }   /* un cenno al tocco, senza toccare i colori */
-.casella { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--contorno); border-radius: 12px; background: var(--rialzo); color: var(--testo); }
+.casella { width: 100%; min-height: 44px; padding: 0 12px; border: 2px solid var(--testo); border-radius: 8px; background: var(--carta); color: var(--testo); }
 .casella::placeholder { color: var(--testo-2); opacity: 1; }   /* un ruolo del tema, non il grigio del browser: così è misurato */
 .casella[aria-invalid="true"] { border-color: var(--no); }
 .errore { color: var(--no); font-size: 14px; margin-top: 4px; }
@@ -130,15 +158,15 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 .cresce, .riga > .segmenti { flex: 1; min-width: 0; }
 
 /* scelte brevi su una riga (S37): un gruppo di pulsanti, quello scelto è pieno */
-.segmenti { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--contorno); border-radius: 12px; background: var(--rialzo); }
-.segmenti button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 0 4px; border: 1px solid transparent; border-radius: 9px; background: none; font-size: 15px; white-space: nowrap; }
-.segmenti button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento-testo); font-weight: 600; }
+.segmenti { display: flex; gap: 3px; padding: 3px; border: 2px solid var(--testo); border-radius: 26px; background: var(--carta); }
+.segmenti button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 0 4px; border: 1px solid transparent; border-radius: 22px; background: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.segmenti button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); font-weight: 600; }
 
 /* interruttore: la posizione del pallino dice lo stato, il colore lo accompagna */
 .interruttore { position: relative; width: 52px; height: 44px; flex: none; padding: 0; border: 0; background: none; }
-.interruttore::before { content: ""; position: absolute; left: 2px; top: 8px; width: 48px; height: 28px; border: 1px solid var(--contorno); border-radius: 14px; background: var(--rialzo); }
-.interruttore::after { content: ""; position: absolute; left: 6px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--contorno); transition: transform .15s; }
-.interruttore[aria-checked="true"]::before { background: var(--accento); border-color: var(--accento-testo); }
+.interruttore::before { content: ""; position: absolute; left: 2px; top: 8px; width: 48px; height: 28px; border: 2px solid var(--testo); border-radius: 14px; background: var(--carta); }
+.interruttore::after { content: ""; position: absolute; left: 7px; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: var(--contorno); transition: transform .15s; }
+.interruttore[aria-checked="true"]::before { background: var(--accento); border-color: var(--accento); }
 .interruttore[aria-checked="true"]::after { background: var(--su-accento); transform: translateX(20px); }
 
 /* ---------- "i" e riquadro (Regola R4) ---------- */
@@ -146,29 +174,29 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 .i .ic { width: 20px; height: 20px; }
 .i[aria-expanded="true"] .ic { fill: var(--accento); color: var(--su-accento); }   /* la "i" aperta si riconosce */
 [data-aiuti="no"] .i { display: none; }   /* spiegazioni spente (B12): la Guida resta nelle Impostazioni */
-.riquadro { position: fixed; z-index: 8; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 4px; display: grid; gap: 4px; background: var(--rialzo); border: 1px solid var(--contorno); border-radius: 14px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); }
-.riquadro h3 { font-size: 16px; }
+.riquadro { position: fixed; z-index: 8; width: min(300px, calc(100vw - 32px)); padding: 14px 16px 4px; display: grid; gap: 4px; background: var(--rialzo); border: 2px solid var(--testo); border-radius: 10px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); }
+.riquadro h3 { font: 700 21px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
 .riquadro p { font-size: 15px; }
 .rimando { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; color: var(--accento-testo); font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- avviso in basso, unico (scheda S32) ---------- */
 #avvisi { position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 9; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; padding: 0 12px; pointer-events: none; }   /* la colonna non si allarga oltre lo schermo, anche con un testo lungo */
-.avviso { pointer-events: auto; display: flex; align-items: center; width: min(100%, 440px); min-height: 52px; padding: 3px 4px 3px 16px; background: var(--rialzo); border: 1px solid var(--contorno); border-radius: 14px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); font-size: 15px; }
+.avviso { pointer-events: auto; display: flex; align-items: center; width: min(100%, 440px); min-height: 52px; padding: 3px 4px 3px 16px; background: var(--rialzo); border: 2px solid var(--testo); border-radius: 28px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); font-size: 15px; }
 .avviso > span { flex: 1; min-width: 0; padding-right: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* sempre una riga */
 .avviso .btn { padding: 0 12px; flex: none; }
 
 /* ---------- finestra di scelta ---------- */
-.finestra { width: min(420px, calc(100vw - 24px)); padding: 0; border: 1px solid var(--contorno); border-radius: 16px; background: var(--carta); color: var(--testo); }
+.finestra { width: min(420px, calc(100vw - 24px)); padding: 0; border: 2px solid var(--testo); border-radius: 12px; background: var(--carta); color: var(--testo); }
 .finestra::backdrop { background: rgb(10 22 32 / .55); }
 .finestra > div { display: grid; gap: 12px; padding: 20px; }
-.finestra h2, .recupero h2 { font-size: 18px; }
+.finestra h2, .recupero h2 { font: 700 24px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
 .finestra .azioni { justify-content: flex-end; }
 @media (max-width: 479px) { .finestra .azioni { flex-direction: column-reverse; } }   /* su schermo stretto i pulsanti stanno uno sotto l'altro, a tutta larghezza */
 
 /* ---------- schermata di esempio ---------- */
 .marca { display: flex; align-items: center; min-height: 32px; color: var(--testo-2); font-size: 14px; }
 .risposta { font-size: 22px; font-weight: 600; line-height: 1.25; }
-.risposta .mono { font-size: 21px; font-weight: 400; }
+.risposta .mono { font-size: 21px; }
 .elenco { list-style: none; }
 .elenco li { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--linea); }   /* nome e importo sulla stessa linea di base */
 .elenco .cresce { padding: 11px 0; }   /* la stessa aria sopra e sotto, su una riga o su tre */
@@ -182,20 +210,22 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 /* ---------- Impostazioni: versione e firma in fondo (Regole R2, R7) ---------- */
 .piede { display: grid; gap: 2px; justify-items: center; padding: 12px 0; color: var(--testo-2); font-size: 14px; }
 .piede .btn { margin-top: 12px; }
-.piede b, .avvio-piede b { color: var(--testo); font-family: "Poppins", "Space Grotesk", sans-serif; font-weight: 600; }   /* la firma: minuscola e in grassetto */
+.piede b, .avvio-piede b { color: var(--testo); font-weight: 600; }   /* la firma: minuscola e in grassetto */
 
-/* ---------- schermata di avvio (Regola R1) ---------- */
+/* ---------- schermata di avvio (Regola R1): la fascia passa da sinistra, poi la parola si scrive da sola ----------
+   Lo stato finale sta nello stile degli elementi, i fotogrammi dicono solo da dove si parte: senza animazione il marchio è intero. */
 #avvio { display: none; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--fondo); }
 [data-avvio] #avvio { display: flex; }
 [data-avvio="tempo"] body > :not(#avvio), [data-avvio="tocco"] body > :not(#avvio) { visibility: hidden; }   /* sotto, l'app non riceve tocchi né tasti */
 [data-avvio="via"] #avvio { opacity: 0; transition: opacity .16s; }
-#avvio .nome-app { font-size: 30px; animation: compare .5s .6s backwards; }
-.cerchio { fill: none; stroke: var(--accento-testo); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; animation: disegna .9s ease-out; }
+#avvio .marchio svg { width: min(264px, 64vw); height: auto; }
+#avvio .fascia { transform-box: fill-box; transform-origin: 0 50%; animation: passa .32s ease-out backwards; }
+#avvio .tratto { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: scrivi .8s .3s ease-in-out backwards; }
 .avvio-entra { display: none; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--testo-2); }   /* un invito, non un pulsante: tutto lo schermo risponde */
 [data-avvio="tocco"] .avvio-entra { display: block; }
 .avvio-piede { position: absolute; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 4px; justify-items: center; color: var(--testo-2); }
-@keyframes disegna { from { stroke-dashoffset: 100; } }
-@keyframes compare { from { opacity: 0; } }
+@keyframes passa { from { transform: scaleX(0); } }
+@keyframes scrivi { from { stroke-dashoffset: 1.02; } }
 
 /* ---------- riduci movimento (Buona prassi B2): con l'opzione di sistema attiva nulla si muove ---------- */
 @media (prefers-reduced-motion: reduce) {
