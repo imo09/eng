@@ -1,0 +1,163 @@
+{
+  "regole": {
+    "A18-do": {
+      "frasi": [
+        [
+          "A18-2-2-9",
+          "housework"
+        ],
+        [
+          "A18-2-2-5",
+          "exercises"
+        ]
+      ]
+    },
+    "A18-make": {
+      "frasi": [
+        [
+          "A18-1-1-13",
+          "snowmen"
+        ],
+        [
+          "A18-1-1-8",
+          "noise"
+        ]
+      ]
+    },
+    "A18-be": {
+      "frasi": [
+        [
+          "A18-1-2-4",
+          "in touch"
+        ]
+      ]
+    },
+    "A18-have": {
+      "frasi": [
+        [
+          "A18-1-2-12",
+          "a great time"
+        ]
+      ]
+    },
+    "A18-go-meanings": {
+      "frasi": [
+        [
+          "A18-1-5-14",
+          "fire alarm"
+        ],
+        [
+          "A18-1-5-1",
+          "my notes"
+        ]
+      ]
+    },
+    "A18-go-on-ahead": {
+      "frasi": [
+        [
+          "A18-1-5-2",
+          "playing"
+        ],
+        [
+          "A18-1-5-5",
+          "start"
+        ]
+      ]
+    },
+    "A18-get-meanings": {
+      "frasi": [
+        [
+          "A18-1-6-2",
+          "in the morning"
+        ],
+        [
+          "A18-1-6-7",
+          "don't earn much"
+        ]
+      ]
+    },
+    "A18-get-across": {
+      "frasi": [
+        [
+          "A18-1-6-14",
+          "the main points"
+        ],
+        [
+          "A18-2-4-3",
+          "her jokes"
+        ]
+      ]
+    },
+    "A18-noun-prep": {
+      "frasi": [
+        [
+          "A18-1-4-8",
+          "Congratulations"
+        ],
+        [
+          "A18-1-4-10",
+          "increase"
+        ]
+      ]
+    },
+    "A18-do-list": {
+      "frasi": [
+        [
+          "A18-2-2-13",
+          "shopping"
+        ]
+      ]
+    },
+    "A18-make-list": {
+      "frasi": [
+        [
+          "A18-1-1-31",
+          "an exception"
+        ],
+        [
+          "A18-1-1-15",
+          "excuse"
+        ]
+      ]
+    },
+    "A18-fs-get-more": {
+      "frasi": [
+        [
+          "A18-4-1-9",
+          "ahead"
+        ]
+      ]
+    },
+    "A18-fs-go-more": {
+      "frasi": [
+        [
+          "A18-3-8-2",
+          "be boyfriend and girlfriend"
+        ]
+      ]
+    },
+    "A18-fs-put": {
+      "frasi": [
+        [
+          "A18-3-5-2",
+          "dried the plates"
+        ]
+      ]
+    },
+    "A18-fs-take": {
+      "frasi": [
+        [
+          "A18-4-1-13",
+          "up oil painting"
+        ],
+        [
+          "A18-4-1-5",
+          "plane"
+        ]
+      ]
+    }
+  },
+  "esercizi": {
+    "A18-1-4": "A18-noun-prep"
+  }
+}

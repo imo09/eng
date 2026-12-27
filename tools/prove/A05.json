@@ -1,0 +1,22 @@
+{
+  "regole": {
+    "A05-voice": { "frasi": [["A05-9-1-8", "The police"], ["A05-3-1-1", "A lot of old songs"]] },
+    "A05-be-v3": { "frasi": [["A05-1-1-6", "drive"], ["A05-1-1-3", "buy"]] },
+    "A05-special": { "frasi": [["A05-9-1-9", "all the help they need"], ["A05-3-1-19", "a car by the garage"]] },
+    "A05-signals-active-passive": { "frasi": [["A05-11-1-1", "by Shakespeare"], ["A05-11-1-18", "by the Beatles"]] },
+    "A05-present-simple-passive": { "frasi": [["A05-11-1-16", "Olives"], ["A05-11-1-23", "out of bauxite"]] },
+    "A05-present-continuous-passive": { "frasi": [["A05-11-1-12", "at the moment"]] },
+    "A05-past-simple-passive": { "frasi": [["A05-11-1-11", "in the 18th century"], ["A05-3-1-17", "in 1947"]] },
+    "A05-past-continuous-passive": { "frasi": [["A05-3-1-12", "When Mr Kennel entered the room"], ["A05-11-1-6", "when we got there"]] },
+    "A05-signals-present-past": { "frasi": [["A05-11-1-4", "every day"], ["A05-11-1-25", "yesterday evening"]] },
+    "A05-present-perfect-passive": { "frasi": [["A05-11-1-13", "I can't find it anywhere"], ["A05-9-1-10", "for ages"]] },
+    "A05-past-perfect-passive": { "frasi": [["A05-11-1-3", "I realized"], ["A05-3-1-10", "the week before"]] },
+    "A05-signals-perfect": { "frasi": [["A05-11-1-2", "yet"], ["A05-11-1-20", "Before the meeting was over"]] },
+    "A05-future-simple-passive": { "frasi": [["A05-11-1-10", "next week"]] },
+    "A05-modal-passive": { "frasi": [["A05-11-1-14", "MUST SEND"], ["A05-9-1-15", "SHOULD GIVE"]] }
+  },
+  "esercizi": {
+    "A05-1-1": "A05-be-v3",
+    "A05-1-2": "A05-three-steps"
+  }
+}

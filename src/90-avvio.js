@@ -1,19 +1,21 @@
 // AVVIO: percorsi fra le schermate, disegno, partenza dell'app.
 
 // ---------- percorsi ----------
-// L'indirizzo dopo il # dice quale schermata mostrare: niente = Progress, #study/A20, #practice, #ex/A20-1-2, #session/review, #impostazioni, #guida, #guida/tema.
+// L'indirizzo dopo il # dice quale schermata mostrare: niente = Today, #study/A20, #study/A20/A20-although (una regola), #tenses, #words, #practice/A20,
+// #ex/A20-1-2, #session/ten (anche review e mixed), #impostazioni, #guida, #guida/tema. I codici delle lezioni restano quelli interni.
 // Così il tasto Indietro del telefono torna alla schermata precedente senza uscire dall'app (errore E2).
 const VISTE = {
-  '': { titolo: '{{NOME}}', vista: () => vistaProgressi() },
-  study: { titolo: codice => titoloStudio(codice), vista: codice => vistaStudio(codice) },
+  '': { titolo: '{{NOME}}', vista: () => vistaOggi() },
+  study: { titolo: 'Study', vista: codice => vistaStudio(codice) },
+  tenses: { titolo: 'Tenses', vista: () => vistaTempi() },
   words: { titolo: 'Words', vista: () => vistaParole() },
   practice: { titolo: 'Practice', vista: codice => vistaPratica(codice) },
   ex: { titolo: idGruppo => titoloEsercizio(idGruppo), vista: idGruppo => vistaEsercizio(idGruppo) },
-  session: { titolo: tipo => tipo === 'review' ? 'Mistakes review' : 'Mixed session', vista: tipo => vistaSessione(tipo) },
+  session: { titolo: tipo => TITOLI_SESSIONE[tipo] || 'Session', vista: tipo => vistaSessione(tipo) },
   impostazioni: { titolo: 'Settings', vista: () => vistaImpostazioni() },
   guida: { titolo: 'Guide', vista: chiave => vistaGuida(chiave) }
 };
-const SEZIONI = { '': 'nav-progressi', study: 'nav-studio', words: 'nav-studio', practice: 'nav-pratica', ex: 'nav-pratica', session: 'nav-pratica' };   // quale voce della barra in basso è accesa
+const SEZIONI = { '': 'nav-oggi', study: 'nav-studio', tenses: 'nav-studio', words: 'nav-studio', practice: 'nav-pratica', ex: 'nav-pratica', session: 'nav-pratica' };   // quale voce della barra in basso è accesa
 const percorso = () => { const [nome, ...resto] = location.hash.slice(1).split('/'), chiave = resto.length ? resto.join('/') : undefined; return VISTE[nome] ? [nome, chiave] : ['', undefined]; };
 
 // disegna(): ricostruisce la schermata dai dati. Si chiama dopo ogni modifica.
@@ -31,17 +33,18 @@ function ricarica() {
 function disegna() {
   const [nome, chiave] = percorso(), { vista } = VISTE[nome];
   const titolo = typeof VISTE[nome].titolo === 'function' ? VISTE[nome].titolo(chiave) : VISTE[nome].titolo;
-  document.body.dataset.vista = nome || 'progress';
+  document.body.dataset.vista = nome || 'today';
   for (const voce of document.querySelectorAll('#sezioni a')) voce.id === SEZIONI[nome] ? voce.setAttribute('aria-current', 'page') : voce.removeAttribute('aria-current');
   const pagina = document.getElementById('vista'), fuoco = document.activeElement && document.activeElement.id;
   chiudiInfo();
   raccogliBozze();
   const t = document.getElementById('titolo');
-  t.textContent = titolo;
+  if (nome === '') t.replaceChildren(marchio()); else t.textContent = titolo;   // in Today il titolo è il marchio: il nome scritto con un tratto solo
   t.classList.toggle('nome-app', nome === '');
   document.title = nome === '' ? titolo : titolo + ' - {{NOME}}';
   document.getElementById('indietro').hidden = nome === '';
   document.getElementById('ingranaggio').hidden = nome === 'impostazioni' || nome === 'guida';   // dove non porterebbe altrove non c'è
+  document.getElementById('tempi').hidden = nome === 'tenses' || nome === 'impostazioni' || nome === 'guida';   // i tempi verbali si richiamano da ogni schermata dell'app
   pagina.replaceChildren(...vista(chiave).filter(Boolean));
   for (const casella of pagina.querySelectorAll('input[id], textarea[id]')) if (bozze[casella.id]) casella.value = bozze[casella.id];
   if (fuoco && document.getElementById(fuoco)) document.getElementById(fuoco).focus();
@@ -49,10 +52,11 @@ function disegna() {
 
 // cambio di schermata: disegna e porta in cima, oppure sulla voce della Guida richiesta
 function rotta() {
-  disegna();
   const [nome, chiave] = percorso();
+  if (nome === 'study') arrivoStudio(chiave);
+  disegna();
   const voce = nome === 'guida' && chiave && document.getElementById('guida-' + chiave);
-  const punto = voce || (nome === 'study' && chiave && chiave.includes('/') && document.getElementById(chiave.split('/')[1])) || (nome === 'practice' && chiave && document.getElementById('pr-' + chiave));
+  const punto = voce || (nome === 'study' && chiave && chiave.includes('/') && document.getElementById(chiave.split('/')[1]));
   if (punto) punto.scrollIntoView(); else scrollTo(0, 0);
 }
 
@@ -94,6 +98,7 @@ function recupero({ grezzo, daParte, piuNuovi }) {
     parti();
   };
   document.getElementById('ingranaggio').hidden = true;
+  document.getElementById('tempi').hidden = true;
   document.getElementById('vista').replaceChildren(el('section.scheda.recupero', { role: 'alert' },
     el('h2', { testo: piuNuovi ? 'Data from a newer version' : 'The saved data cannot be read' }),
     el('p', { testo: daParte ? 'Nothing was deleted: the data was set aside just as it is.'
@@ -116,6 +121,7 @@ function recupero({ grezzo, daParte, piuNuovi }) {
 
 function avvia() {
   document.getElementById('ingranaggio').append(icona('ingranaggio'));
+  document.getElementById('tempi').append(icona('tempi'));
   document.getElementById('indietro').append(icona('indietro'));
   if (!history.state) history.replaceState({ passo: 0 }, '');   // il primo passo dentro l'app
   if (history.state.finestra) history.back();                   // pagina ricaricata con una finestra aperta: il suo passo in più si restituisce

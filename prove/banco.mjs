@@ -29,7 +29,7 @@ export const pausa = ms => new Promise(ok => setTimeout(ok, ms));
 // ---------- Playwright e browser ----------
 async function trovaPlaywright() {
   // nell'ordine: il percorso indicato, i pacchetti del progetto, una cartella di strumenti comune
-  for (const dove of [process.env.PLAYWRIGHT, 'playwright', '/opt/npm-tools/node_modules/playwright/index.mjs'].filter(Boolean)) {
+  for (const dove of [process.env.PLAYWRIGHT, 'playwright', '/opt/npm-tools/node_modules/playwright/index.mjs', '/opt/node-tools/node_modules/playwright/index.mjs'].filter(Boolean)) {
     try { return await import(dove); } catch (e) { /* si prova il prossimo */ }
   }
   throw new Error('Playwright non trovato: le prove a schermo NON sono state eseguite. Indica il percorso con PLAYWRIGHT=...');
@@ -40,7 +40,7 @@ const browser = await chromium.launch({ executablePath: chrome, args: ['--no-san
 
 // ---------- banco: copia della cartella, build vera, server locale ----------
 const BANCO = fs.mkdtempSync(path.join(os.tmpdir(), NOME + '-banco-'));
-for (const v of ['src', 'dati', 'font', 'icone', 'build.mjs', 'versione.json']) fs.cpSync(path.join(RADICE, v), path.join(BANCO, v), { recursive: true });
+for (const v of ['src', 'dati', 'tools', 'font', 'icone', 'build.mjs', 'versione.json']) fs.cpSync(path.join(RADICE, v), path.join(BANCO, v), { recursive: true });
 let versione = CONF.versione, pubblicazioni = 0;
 export const inLinea = () => versione;
 export const prossimaVersione = largo => '9.' + largo + '.' + (++pubblicazioni);

@@ -1,7 +1,8 @@
 // build.mjs - costruisce l'app pronta da pubblicare. Uso: node build.mjs
 //
 // 1. legge nome, versione e descrizione da versione.json (l'unico punto in cui si scrivono a mano)
-// 2. unisce src/*.css e src/*.js, in ordine di numero, dentro src/00-pagina.html; i caratteri entrano in base64
+// 2. unisce src/*.css e src/*.js, in ordine di numero, dentro src/00-pagina.html; i caratteri entrano in base64;
+//    prima dei moduli entrano i contenuti (dati/*.js) e la costante PROVE, fatta con tools/prove/*.json dopo il loro controllo
 // 3. sostituisce i segnaposto {{NOME}}, {{VERSIONE}}, {{DESCRIZIONE}}, {{CSP_SCRIPT}}, {{CSP_STILE}}, {{CSP_RETE}}, {{DROPBOX}}, {{IMPRONTA}}
 // 4. scrive index.html e copia accanto i file di src/servizio/ (service worker e manifest)
 //
@@ -9,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 const QUI = import.meta.dirname;
 const leggi = f => fs.readFileSync(path.join(QUI, f), 'utf8');
@@ -33,7 +35,19 @@ const css = file.filter(f => f.endsWith('.css')).map(f => leggi('src/' + f)).joi
 const moduli = file.filter(f => f.endsWith('.js'));
 // i contenuti (dati/*.js, generati da tools/build_data.py) entrano prima dei moduli: non sono sorgente dell'app, quindi stanno fuori da src/
 const dati = fs.existsSync(path.join(QUI, 'dati')) ? fs.readdirSync(path.join(QUI, 'dati')).filter(f => f.endsWith('.js')).sort() : [];
-const js = [...dati.map(f => `// ---- dati/${f} ----\n${leggi('dati/' + f)}`), ...moduli.map(f => `// ---- ${f} ----\n${leggi('src/' + f)}`)].join('\n');
+// Try, Decide e rimandi alle regole: un file per lezione in tools/prove/ (regole con le loro frasi, esercizi, albero). Diventano la costante PROVE.
+// Prima si controllano contro i contenuti (frasi e sezioni che esistono, alberi ben formati): con un guasto la build si ferma.
+// Una lezione senza file, o nessun file, va bene: l'app la mostra senza Try e senza Decide.
+const cartellaProve = path.join(QUI, 'tools', 'prove'), prove = {};
+if (fs.existsSync(cartellaProve)) {
+  const controllo = spawnSync(process.execPath, [path.join(QUI, 'tools', 'controlla-prove.mjs')], { encoding: 'utf8' });
+  if (controllo.status !== 0) throw new Error('tools/prove: il controllo ha trovato guasti\n' + controllo.stdout + controllo.stderr);
+  for (const f of fs.readdirSync(cartellaProve).filter(f => f.endsWith('.json')).sort()) {
+    const { regole = {}, esercizi = {}, albero } = JSON.parse(leggi('tools/prove/' + f));
+    prove[f.replace('.json', '')] = albero ? { regole, esercizi, albero } : { regole, esercizi };
+  }
+}
+const js = [...dati.map(f => `// ---- dati/${f} ----\n${leggi('dati/' + f)}`), `// ---- tools/prove/*.json ----\nconst PROVE = ${JSON.stringify(prove)};`, ...moduli.map(f => `// ---- ${f} ----\n${leggi('src/' + f)}`)].join('\n');
 if (/<\/?(script|style)/i.test(js + css)) throw new Error('Nel codice c\'è scritto un tag script o style: spezza la stringa in due');
 
 let html = leggi('src/00-pagina.html');

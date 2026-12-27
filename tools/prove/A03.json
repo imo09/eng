@@ -1,0 +1,43 @@
+{
+  "albero": {
+    "titolo": "Which future form?",
+    "guida": "Ask how sure, how planned and how far along the action is: the line shows the way to the form.",
+    "domande": [
+      { "id": "q1", "testo": "Fixed timetable or programme?",
+        "yes": { "esito": "Present simple", "nota": "subject + V1 (+ s)", "esempio": "The train <span class=\"v\">leaves</span> <span class=\"s\">at 9</span>." },
+        "no": "q2" },
+      { "id": "q2", "testo": "Arranged, with time, date or place?",
+        "yes": { "esito": "Present continuous", "nota": "subject + am/is/are + V-ing", "esempio": "What <span class=\"a\">are</span> you <span class=\"v\">doing</span> <span class=\"s\">this evening</span>?" },
+        "no": "q3" },
+      { "id": "q3", "testo": "Fixed plan, or evidence you can see now?",
+        "yes": { "esito": "be going to", "nota": "subject + am/is/are going to + V1", "esempio": "<span class=\"s\">Look at those grey clouds!</span> It <span class=\"a\">'s going to</span> <span class=\"v\">rain</span>!" },
+        "no": "q4" },
+      { "id": "q4", "testo": "Spontaneous decision, opinion, offer or promise?",
+        "yes": { "esito": "will", "nota": "subject + will + V1", "esempio": "<span class=\"s\">I think</span> it <span class=\"a\">will</span> <span class=\"v\">rain</span> tomorrow." },
+        "no": "q5" },
+      { "id": "q5", "testo": "In progress at a specific future time?",
+        "yes": { "esito": "Future continuous", "nota": "subject + will be + V-ing", "esempio": "I <span class=\"a\">will be</span> <span class=\"v\">teaching</span> <span class=\"s\">at 8:00 pm tomorrow</span>." },
+        "no": "q6" },
+      { "id": "q6", "testo": "Finished by a future point?",
+        "yes": { "esito": "Future perfect", "nota": "subject + will have + V3", "esempio": "He <span class=\"a\">will have</span> <span class=\"v\">arrived</span> in Paris <span class=\"s\">by the end of the day</span>." },
+        "no": { "esito": "Future perfect continuous", "nota": "how long, measured at a future point", "esempio": "<span class=\"s\">By next July</span>, I <span class=\"a\">will have been</span> <span class=\"v\">teaching</span> <span class=\"s\">for twenty years</span>." } }
+    ]
+  },
+  "regole": {
+    "A03-future-present-simple": { "frasi": [["A03-1-1-1", "as soon as"]] },
+    "A03-future-present-continuous": { "via": ["no", "yes"], "frasi": [["A03-5-1-9", "with Mary at 12"], ["A03-5-1-8", "in November"]] },
+    "A03-signals-present-forms": { "frasi": [["A03-4-1-20", "tomorrow afternoon"]] },
+    "A03-going-to": { "via": ["no", "no", "yes"], "frasi": [["A03-1-2-3", "Lorna isn't playing very well."], ["A03-4-1-14", "Jack missed the train."]] },
+    "A03-future-simple": { "via": ["no", "no", "no", "yes"], "frasi": [["A03-5-1-2", "The phone is ringing."], ["A03-1-2-10", "I need some help"]] },
+    "A03-signals-will-going-to": { "frasi": [["A03-1-2-25", "Look"], ["A03-1-2-7", "I hope"]] },
+    "A03-future-continuous": { "via": ["no", "no", "no", "no", "yes"], "frasi": [["A03-5-1-16", "At this time next year"], ["A03-5-1-6", "Next week at this time"]] },
+    "A03-future-perfect": { "via": ["no", "no", "no", "no", "no", "yes"], "frasi": [["A03-3-2-25", "By next Friday"], ["A03-2-1-13", "By the end of this year"]] },
+    "A03-future-perfect-continuous": { "via": ["no", "no", "no", "no", "no", "no"], "frasi": [["A03-2-1-2", "for 20 years"], ["A03-3-2-28", "for hours"]] },
+    "A03-signals-future-continuous-perfect": { "frasi": [["A03-1-1-10", "in a week's time"], ["A03-3-2-20", "By the age of 30"]] },
+    "A03-by-the-time": { "frasi": [["A03-1-1-2", "By the time we get there"], ["A03-3-3-7", "By the time the guests arrive"]] },
+    "A03-signals-time-clauses": { "frasi": [["A03-1-1-16", "if I get here on time"], ["A03-5-1-4", "If you touch the stove"]] },
+    "A03-perfect-present": { "frasi": [["A03-3-3-24", "Tom's hands are dirty because"], ["A03-3-1-18", "yet"]] },
+    "A03-perfect-past": { "frasi": [["A03-3-2-27", "When we arrived"], ["A03-3-3-10", "The streets were wet because"]] },
+    "A03-signals-perfect": { "frasi": [["A03-3-3-21", "recently"], ["A03-3-2-9", "before the party"]] }
+  }
+}

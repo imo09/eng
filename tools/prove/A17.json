@@ -1,0 +1,267 @@
+{
+  "albero": {
+    "titolo": "Which article?",
+    "guida": "Answer the two questions: the line shows the way to the article. Sounds, fixed phrases and place names have their own rules below.",
+    "domande": [
+      {
+        "id": "q1",
+        "testo": "Do we know which one?",
+        "yes": {
+          "esito": "the",
+          "nota": "specific",
+          "esempio": "Where<span class=\"v\">'s</span> <span class=\"s\">the</span> <span class=\"a\">dog</span>?"
+        },
+        "no": "q2"
+      },
+      {
+        "id": "q2",
+        "testo": "One countable thing?",
+        "yes": {
+          "esito": "a / an",
+          "nota": "one, not specific",
+          "esempio": "<span class=\"v\">Is</span> there <span class=\"s\">a</span> <span class=\"a\">bank</span> near here?"
+        },
+        "no": {
+          "esito": "Ø",
+          "nota": "plural or uncountable",
+          "esempio": "I <span class=\"v\">don't like</span> <span class=\"s\">Ø</span> <span class=\"a\">fish</span>."
+        }
+      }
+    ]
+  },
+  "regole": {
+    "A17-a-meaning": {
+      "via": [
+        "no",
+        "yes"
+      ],
+      "frasi": [
+        [
+          "A17-7-1-1",
+          "idea"
+        ],
+        [
+          "A17-6-1-8",
+          "concert"
+        ]
+      ]
+    },
+    "A17-a-an-sound": {
+      "frasi": [
+        [
+          "A17-1-1-22",
+          "egg"
+        ],
+        [
+          "A17-1-1-21",
+          "unicorn"
+        ]
+      ]
+    },
+    "A17-a-jobs": {
+      "frasi": [
+        [
+          "A17-5-1-12",
+          "electrician"
+        ]
+      ]
+    },
+    "A17-the-known": {
+      "via": [
+        "yes"
+      ],
+      "frasi": [
+        [
+          "A17-1-1-9",
+          "new hospital"
+        ]
+      ]
+    },
+    "A17-the-defined": {
+      "via": [
+        "yes"
+      ],
+      "frasi": [
+        [
+          "A17-7-1-20",
+          "I gave you"
+        ],
+        [
+          "A17-7-1-15",
+          "I was looking for"
+        ]
+      ]
+    },
+    "A17-the-unique": {
+      "via": [
+        "yes"
+      ],
+      "frasi": [
+        [
+          "A17-5-1-5",
+          "sky"
+        ]
+      ]
+    },
+    "A17-no-general": {
+      "via": [
+        "no",
+        "no"
+      ],
+      "frasi": [
+        [
+          "A17-3-1-1",
+          "boys"
+        ],
+        [
+          "A17-6-1-4",
+          "Elephants"
+        ]
+      ]
+    },
+    "A17-no-meals": {
+      "frasi": [
+        [
+          "A17-2-1-21",
+          "lunch"
+        ],
+        [
+          "A17-7-1-21",
+          "Football"
+        ]
+      ]
+    },
+    "A17-no-institutions": {
+      "frasi": [
+        [
+          "A17-3-1-6",
+          "school"
+        ],
+        [
+          "A17-7-1-9",
+          "to visit her husband"
+        ]
+      ]
+    },
+    "A17-no-names": {
+      "frasi": [
+        [
+          "A17-3-1-19",
+          "President Bush"
+        ],
+        [
+          "A17-7-1-17",
+          "average"
+        ]
+      ]
+    },
+    "A17-countries": {
+      "frasi": [
+        [
+          "A17-4-1-9",
+          "Netherlands"
+        ]
+      ]
+    },
+    "A17-landmarks": {
+      "frasi": [
+        [
+          "A17-3-1-2",
+          "Amazon"
+        ],
+        [
+          "A17-5-1-13",
+          "Alps"
+        ]
+      ]
+    },
+    "A17-d-per": {
+      "frasi": [
+        [
+          "A17-7-1-13",
+          "earns $2,000"
+        ]
+      ]
+    },
+    "A17-d-order": {
+      "frasi": [
+        [
+          "A17-7-1-7",
+          "first"
+        ],
+        [
+          "A17-2-1-12",
+          "World War II"
+        ]
+      ]
+    },
+    "A17-d-superlative": {
+      "frasi": [
+        [
+          "A17-3-1-18",
+          "most wonderful"
+        ]
+      ]
+    },
+    "A17-d-plural": {
+      "frasi": [
+        [
+          "A17-4-1-5",
+          "death"
+        ],
+        [
+          "A17-5-1-19",
+          "peace"
+        ]
+      ]
+    },
+    "A17-d-singular": {
+      "frasi": [
+        [
+          "A17-6-1-23",
+          "invented"
+        ],
+        [
+          "A17-4-1-12",
+          "kissed me on"
+        ]
+      ]
+    },
+    "A17-d-few": {
+      "frasi": [
+        [
+          "A17-3-1-13",
+          "few"
+        ]
+      ]
+    },
+    "A17-d-families": {
+      "frasi": [
+        [
+          "A17-3-1-10",
+          "Habsburgs"
+        ]
+      ]
+    },
+    "A17-d-adjectives": {
+      "frasi": [
+        [
+          "A17-4-1-19",
+          "British"
+        ],
+        [
+          "A17-6-1-16",
+          "French"
+        ]
+      ]
+    },
+    "A17-d-illness": {
+      "frasi": [
+        [
+          "A17-4-1-18",
+          "cancer"
+        ]
+      ]
+    }
+  }
+}

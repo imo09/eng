@@ -1,4 +1,4 @@
-Caratteri incorporati, tutti con licenza SIL Open Font License 1.1 (testo in OFL.txt):
-- Space Grotesk (Florian Karsten)
-- Space Mono (Colophon Foundry)
-- Poppins (Indian Type Foundry)
+Caratteri incorporati, tutti con licenza SIL Open Font License 1.1 (testo in OFL.txt), sottoinsieme latin:
+- Barlow 400, 500, 600 e Barlow Condensed 600, 700 (Jeremy Tribby): testo dell'interfaccia e titoli
+- IBM Plex Mono 500 (IBM): numeri e formule
+- Newsreader, tondo 400-600 e corsivo 400 (Production Type): l'inglese delle lezioni e delle frasi

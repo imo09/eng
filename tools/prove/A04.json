@@ -1,0 +1,173 @@
+{
+  "regole": {
+    "A04-since": {
+      "frasi": [
+        [
+          "A04-3-1-9",
+          "since the officers started"
+        ],
+        [
+          "A04-3-1-16",
+          "since Jack announced"
+        ]
+      ]
+    },
+    "A04-finished-or-now": {
+      "frasi": [
+        [
+          "A04-10-1-4",
+          "When I was in school"
+        ],
+        [
+          "A04-3-1-14",
+          "lately"
+        ]
+      ]
+    },
+    "A04-signals-past-or-perfect": {
+      "frasi": [
+        [
+          "A04-1-2-34",
+          "so far"
+        ]
+      ]
+    },
+    "A04-past-simple": {
+      "frasi": [
+        [
+          "A04-9-1-10",
+          "We wanted"
+        ],
+        [
+          "A04-14-1-6",
+          "The Romans"
+        ]
+      ]
+    },
+    "A04-past-continuous": {
+      "frasi": [
+        [
+          "A04-8-1-12",
+          "When I saw him"
+        ],
+        [
+          "A04-3-1-8",
+          "while"
+        ]
+      ]
+    },
+    "A04-past-perfect": {
+      "frasi": [
+        [
+          "A04-1-1-28",
+          "because"
+        ],
+        [
+          "A04-1-1-31",
+          "When the time was over"
+        ]
+      ]
+    },
+    "A04-past-perfect-continuous": {
+      "frasi": [
+        [
+          "A04-6-1-8",
+          "for over an hour"
+        ]
+      ]
+    },
+    "A04-signals-story": {
+      "frasi": [
+        [
+          "A04-6-1-1",
+          "After"
+        ],
+        [
+          "A04-3-1-6",
+          "Before I started the car"
+        ]
+      ]
+    },
+    "A04-present-simple": {
+      "frasi": [
+        [
+          "A04-14-1-9",
+          "every week"
+        ],
+        [
+          "A04-3-1-20",
+          "every night"
+        ]
+      ]
+    },
+    "A04-present-continuous": {
+      "frasi": [
+        [
+          "A04-11-1-13",
+          "Where is Jean?"
+        ],
+        [
+          "A04-11-1-8",
+          "next October"
+        ]
+      ]
+    },
+    "A04-signals-present": {
+      "frasi": [
+        [
+          "A04-10-1-8",
+          "normally"
+        ],
+        [
+          "A04-14-1-13",
+          "at the moment"
+        ]
+      ]
+    },
+    "A04-will-going-to": {
+      "frasi": [
+        [
+          "A04-10-1-14",
+          "I hope"
+        ]
+      ]
+    },
+    "A04-future-perfect": {
+      "frasi": [
+        [
+          "A04-3-1-2",
+          "By the time I go to bed"
+        ],
+        [
+          "A04-1-2-20",
+          "By the time a cure for AIDS is found"
+        ]
+      ]
+    },
+    "A04-signals-future": {
+      "frasi": [
+        [
+          "A04-1-1-32",
+          "until"
+        ],
+        [
+          "A04-10-1-19",
+          "As soon as"
+        ]
+      ]
+    },
+    "A04-signals-patterns": {
+      "frasi": [
+        [
+          "A04-3-1-10",
+          "before"
+        ],
+        [
+          "A04-14-1-11",
+          "before"
+        ]
+      ]
+    }
+  },
+  "esercizi": {}
+}

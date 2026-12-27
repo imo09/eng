@@ -26,3 +26,10 @@ export function carica(file, ambiente = {}) {
   for (const f of file) vm.runInContext(leggi('src/' + f), contesto, { filename: f });
   return nome => vm.runInContext(nome, contesto);
 }
+
+// prove() -> i dati di tools/prove/*.json come li unisce la build (la costante PROVE): { A17: { regole, esercizi, albero } }
+export function prove() {
+  const cartella = path.join(RADICE, 'tools', 'prove');
+  if (!fs.existsSync(cartella)) return {};
+  return Object.fromEntries(fs.readdirSync(cartella).filter(f => f.endsWith('.json')).sort().map(f => [f.replace('.json', ''), JSON.parse(leggi('tools/prove/' + f))]));
+}

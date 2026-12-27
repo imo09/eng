@@ -12,6 +12,8 @@ const CHIAVE_DA_PARTE = '{{NOME}}-da-parte';        // qui finiscono, intatti, i
 // PREFERENZE, controlla, datiNuovi, riassuntoDati, unisciDati, novitaUnione.
 
 // Preferenze: per ognuna i valori ammessi; il primo è il predefinito. Le prime tre sono della dotazione comune.
+// "lettura" era la scelta fra riassunto e regole della versione 0.3: ora non si usa, ma resta nei dati salvati così com'è.
+// imp.lezione (il codice della lezione aperta per ultima) non ha un elenco di valori: lo controlla chi lo legge (lezioneDiOggi).
 const PREFERENZE = {
   tema: ['auto', 'chiaro', 'scuro'],
   avvio: ['tempo', 'tocco', 'no'],

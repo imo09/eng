@@ -25,11 +25,34 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await p.goto(INDIRIZZO, { waitUntil: 'domcontentloaded' });
     const s = await p.evaluate(() => {
       const a = document.getElementById('avvio'), r = a.getBoundingClientRect(), b = a.querySelector('b');
-      return { modo: document.documentElement.dataset.avvio, copre: r.width === innerWidth && r.height === innerHeight, marchio: !!a.querySelector('svg circle'),
+      return { modo: document.documentElement.dataset.avvio, copre: r.width === innerWidth && r.height === innerHeight, marchio: !!a.querySelector('.marchio[aria-label] svg .fascia') && !!a.querySelector('.marchio svg path.tratto'),
         nome: a.querySelector('.nome-app').textContent, versione: a.querySelector('.mono').textContent, firma: b.textContent, peso: +getComputedStyle(b).fontWeight,
         sotto: getComputedStyle(document.querySelector('.testata')).visibility, entra: getComputedStyle(a.querySelector('.avvio-entra')).display };
     });
     assert.deepEqual(s, { modo: 'tempo', copre: true, marchio: true, nome: NOME, versione: 'version ' + inLinea(), firma: 'nautargo', peso: 600, sotto: 'hidden', entra: 'none' });
+    // l'animazione del marchio: prima la parola si scrive, poi la fascia le passa dietro. Si guarda fermando il tempo sui fotogrammi.
+    const anim = await p.evaluate(() => {
+      const tratto = document.querySelector('#avvio .tratto'), fascia = document.querySelector('#avvio .fascia'), lungo = tratto.getTotalLength();
+      const tempi = e => { const s = getComputedStyle(e); return [parseFloat(s.animationDelay) * 1000, (parseFloat(s.animationDelay) + parseFloat(s.animationDuration)) * 1000]; };
+      const [tDa, tA] = tempi(tratto), [fDa, fA] = tempi(fascia), animazioni = document.getAnimations();
+      const a = ms => { for (const x of animazioni) { x.pause(); x.currentTime = ms; } const st = getComputedStyle(tratto), sf = getComputedStyle(fascia), [trattino] = st.strokeDasharray.split(/[ ,]+/).map(parseFloat), scarto = parseFloat(st.strokeDashoffset);
+        return { tratto: st.visibility === 'visible' ? Math.max(0, Math.min(lungo, trattino - scarto)) / lungo : 0, fascia: sf.visibility === 'visible' ? fascia.getBoundingClientRect().width : 0 }; };
+      const foto = { inizio: a(0), primaDelTratto: a(Math.max(0, tDa - 1)), meta: a((tDa + tA) / 2), scritto: a(tA), primaDellaFascia: a(fDa - 1), fine: a(fA + 1) };
+      const st = getComputedStyle(tratto), [trattino, vuoto] = st.strokeDasharray.split(/[ ,]+/).map(parseFloat);
+      for (const x of animazioni) { x.currentTime = 0; x.play(); }
+      return { foto, tDa, tA, fDa, fA, lungo, trattino, vuoto, quante: animazioni.length, senzaLunghezzaFinta: !tratto.hasAttribute('pathLength'), dietro: !!(fascia.closest('g').compareDocumentPosition(tratto) & Node.DOCUMENT_POSITION_FOLLOWING) };
+    });
+    assert.equal(anim.quante, 2);
+    assert.deepEqual([anim.foto.inizio, anim.foto.primaDelTratto], [{ tratto: 0, fascia: 0 }, { tratto: 0, fascia: 0 }], 'prima che la scrittura cominci non si vede nulla: né un punto del tratto né la fascia');
+    assert.ok(anim.foto.meta.tratto > 0.2 && anim.foto.meta.tratto < 0.8 && anim.foto.meta.fascia === 0, 'a metà la parola si sta scrivendo e la fascia non c\'è: ' + JSON.stringify(anim.foto.meta));
+    assert.deepEqual([anim.foto.scritto.tratto, anim.foto.primaDellaFascia], [1, { tratto: 1, fascia: 0 }], 'la fascia parte a parola scritta');
+    assert.ok(anim.fDa >= anim.tA && anim.tDa < 150, 'prima la scrittura, poi l\'evidenziatore');
+    assert.ok(anim.foto.fine.tratto === 1 && anim.foto.fine.fascia > 100, 'alla fine tratto e fascia sono al loro posto');
+    // il trattino copre tutto il tracciato e il vuoto che lo segue è più lungo del tracciato: nessun pezzo del tratto può comparire fuori posto
+    assert.ok(anim.trattino >= anim.lungo && anim.vuoto > anim.lungo + anim.trattino && anim.senzaLunghezzaFinta && anim.dietro, JSON.stringify([anim.lungo, anim.trattino, anim.vuoto]));
+    // tutto finisce prima che la schermata esca da sola
+    const fine = await p.evaluate(() => Math.max(...['.fascia', '.tratto'].map(s => { const c = getComputedStyle(document.querySelector('#avvio ' + s)); return c.animationName === 'none' ? 9 : parseFloat(c.animationDuration) + parseFloat(c.animationDelay); })));
+    assert.ok(fine > 0.5 && fine <= 1.2, 'animazione di ' + fine + ' s');
     if (largo === 390 && tema === 'scuro') { await pausa(1000); await immagine('avvio'); }
     await senzaAvvio(p);
     const durata = Date.now() - inizio;
@@ -226,7 +249,9 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await p.emulateMedia({ reducedMotion: 'reduce', colorScheme: schema });
     await nuovaSessione(p);
     assert.equal(await avvio(p), 'tocco');
-    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('.cerchio')).animationName, getComputedStyle(document.querySelector('#avvio .nome-app')).animationName]), ['none', 'none']);
+    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('#avvio .fascia')).animationName, getComputedStyle(document.querySelector('#avvio .tratto')).animationName]), ['none', 'none']);
+    // fermo, il marchio è intero: fascia a tutta larghezza, tratto scritto fino in fondo
+    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('#avvio .fascia')).transform, parseFloat(getComputedStyle(document.querySelector('#avvio .tratto')).strokeDashoffset)]), ['none', 0]);
     await p.keyboard.press('Enter'); await senzaAvvio(p);
     await vai(p, 'impostazioni');
     await p.click('#avvio-tempo');
@@ -550,7 +575,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await contesto.setOffline(true);
     await p.reload({ waitUntil: 'domcontentloaded' });
     await finche(p, () => document.getElementById('versione') && D);
-    assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('titolo')).fontFamily.includes('Space Grotesk') && document.fonts.check('600 18px "Space Grotesk"')), true, 'caratteri incorporati');
+    assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('titolo')).fontFamily.includes('Barlow Condensed') && document.fonts.check('700 24px "Barlow Condensed"') && document.fonts.check('16px "Barlow"') && document.fonts.check('500 13px "IBM Plex Mono"')), true, 'caratteri incorporati');
     await contesto.setOffline(false);
   });
 

@@ -1,0 +1,16 @@
+{
+  "regole": {
+    "A09-10-verbs-that": { "frasi": [["A09-10-3-1-10", "that he failed"], ["A09-10-3-3-5", "they misled"]] },
+    "A09-10-signals-that": { "frasi": [["A09-10-3-3-3", "they had been busy"]] },
+    "A09-10-verb-to-list": { "frasi": [["A09-10-3-1-9", "to buy"]] },
+    "A09-10-advice": { "frasi": [["A09-10-3-1-2", "me not to go"]] },
+    "A09-10-verb-ing-direct": { "frasi": [["A09-10-3-1-1", "seeing"]] },
+    "A09-10-verb-prep-ing": { "frasi": [["A09-10-3-3-2", "not replying"]] },
+    "A09-10-person-prep-list": { "frasi": [["A09-10-3-3-1", "my letter"]] },
+    "A09-10-signals-verbs": { "frasi": [["A09-10-3-1-5", "won’t"], ["A09-10-3-1-8", "Keep going"]] }
+  },
+  "esercizi": {
+    "A09-10-2-1": "A09-10-backshift",
+    "A09-10-2-3": "A09-10-commands"
+  }
+}

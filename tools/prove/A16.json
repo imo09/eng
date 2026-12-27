@@ -1,0 +1,31 @@
+{
+  "regole": {
+    "A16-time-in": { "frasi": [["A16-1-1-17", "May"], ["A16-1-4-23", "1937"]] },
+    "A16-time-on": { "frasi": [["A16-1-4-25", "Monday"], ["A16-1-4-5", "13th December"]] },
+    "A16-time-at": { "frasi": [["A16-1-4-62", "3 o'clock"], ["A16-1-4-26", "midnight"]] },
+    "A16-time-none": { "frasi": [["A16-1-4-48", "next week"], ["A16-1-4-85", "yesterday"]] },
+    "A16-time-duration": { "frasi": [["A16-7-1-20", "at the latest"], ["A16-10-1-15", "a successor is found"]] },
+    "A16-signals-time": { "frasi": [["A16-1-2-22", "five minutes"], ["A16-5-1-4", "a day or two"]] },
+    "A16-address": { "frasi": [["A16-1-4-28", "School Road"], ["A16-1-4-76", "Park Lane"]] },
+    "A16-place-in": { "frasi": [["A16-1-4-24", "the fridge"], ["A16-1-4-60", "Orange County"]] },
+    "A16-place-on": { "frasi": [["A16-1-4-45", "the table"], ["A16-1-4-90", "the beach"]] },
+    "A16-place-at": { "frasi": [["A16-1-4-51", "the station"], ["A16-1-4-53", "the concert"]] },
+    "A16-transport": { "frasi": [["A16-1-4-82", "bus, tram or train"], ["A16-12-1-23", "foot"]] },
+    "A16-to": { "frasi": [["A16-1-4-32", "went"], ["A16-1-4-63", "are coming"]] },
+    "A16-into": { "frasi": [["A16-10-1-1", "changed"]] },
+    "A16-place-none": { "frasi": [["A16-1-4-83", "downstairs"], ["A16-1-4-27", "there"]] },
+    "A16-place-words": { "frasi": [["A16-12-1-3", "the bridge"], ["A16-12-1-21", "zero"]] },
+    "A16-adj-list": { "frasi": [["A16-1-6-15", "terrified"], ["A16-3-1-12", "rich"]] },
+    "A16-adj-change": { "frasi": [["A16-3-1-4", "pleased"], ["A16-12-1-9", "impressed"]] },
+    "A16-adj-infinitive": { "frasi": [["A16-4-1-25", "accustomed"]] },
+    "A16-verb-prep": { "frasi": [["A16-6-1-22", "rely"], ["A16-11-1-23", "complained"]] },
+    "A16-verb-object": { "frasi": [["A16-6-1-3", "saved"], ["A16-6-1-20", "admires"]] },
+    "A16-noun-prep": { "frasi": [["A16-13-1-23", "cure"], ["A16-15-1-11", "visit"]] },
+    "A16-meaning": { "frasi": [["A16-6-1-5", "him"], ["A16-6-1-7", "attending the meeting"]] },
+    "A16-phrases": { "frasi": [["A16-8-1-11", "a diet"], ["A16-15-1-22", "general"]] },
+    "A16-confusing": { "frasi": [["A16-8-1-6", "put up the house"], ["A16-14-1-21", "had to hurry"]] }
+  },
+  "esercizi": {
+    "A16-2-1": "A16-phrases"
+  }
+}

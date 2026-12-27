@@ -16,9 +16,9 @@ const AIUTO = {
     titolo: 'How answers are checked',
     breve: 'Capital letters, punctuation, apostrophes, contractions and -ise / -ize do not count. The variants printed in the key are accepted.',
     come: 'Each field is compared with the key of its gap. "doesn\'t" and "does not" are the same answer.',
-    opzioni: 'Mark as right: the printed key does not list every possible answer, so a "Not quite" can be changed by hand.',
+    opzioni: 'Mark as right: the printed key does not list every possible answer, so a "Not quite" can be changed by hand. Where the answers are a closed set, as with a / an / the, you can tap them instead of typing.',
     esempio: 'Key "As / Since": both "as" and "Since" are right.',
-    attenzione: 'Where no word is needed, as with some articles, type a hyphen (-). An empty field counts as wrong.'
+    attenzione: 'Where no word is needed, as with some articles, type a hyphen (-) or tap \u00d8. An empty field counts as wrong.'
   },
   confronto: {
     titolo: 'Rewrites: compare and decide',
@@ -27,19 +27,50 @@ const AIUTO = {
     attenzione: 'A different order of the two parts can be right too: that is why the decision is yours.'
   },
   errori: {
-    titolo: 'Mistakes to review',
-    breve: 'A sentence goes there when the last answer was wrong, when you asked for the key, or when you marked it "To review".',
-    come: 'It leaves the list when the last answer is right. A sentence marked "To review" leaves when you get it right in a review, or when you take the mark off.'
+    titolo: 'Review',
+    breve: 'A proposal, never a deadline. It takes up to 8 of the sentences to review and mixes in a few that you got right, without saying which is which.',
+    serve: 'To go back over what you missed, and to check that what you knew is still there.',
+    come: 'A sentence waits in Review when the last answer was wrong, when you asked for the key, or when you marked it "To review". It leaves when the last answer is right. A sentence marked "To review" leaves when you get it right in a review, or when you take the mark off.',
+    esempio: 'With 6 sentences to review the session has 8: the 6, and 2 that you got right. With 20, it takes 8 of them and 3 right ones.',
+    attenzione: 'The right sentences are always fewer than the others: about one in three, from 1 to 3.'
   },
   mista: {
     titolo: 'Mixed session',
     breve: 'Sentences in random order from the lessons and the exercise types that you choose. With no choice, it takes from everything.',
-    come: 'Open Lessons or Exercise types and tap what you want; All clears the choice.'
+    come: 'Open Lessons or Exercise types and tap what you want; All clears the choice. Lessons have the numbers of the Grammar line, from 1 to 17.'
+  },
+  oggi: {
+    titolo: 'Today and the two lines',
+    breve: 'Today is the plan for one lesson: read the next rule, practise 10 sentences, review if you like. Tap a stop on the Grammar line to change lesson.',
+    come: 'The lesson of today is the last one you opened or chose; before that, the first one that is not finished. All 17 stops are open, in any order. The big button always takes the next step: the first rule not yet read, then the practice.',
+    opzioni: 'A stop is empty when the lesson is to start, half full when it is in progress, full when every rule is read and every sentence is right.',
+    attenzione: 'Exam is the second line, for IELTS: its stops arrive with the exam material.'
+  },
+  regole: {
+    titolo: 'Rules, Try and Decide',
+    breve: 'In Study each rule is a stop on the line. Try gives one or two simple sentences on that rule; when you complete them the rule is marked as read.',
+    come: 'In short, at the top, is the summary of the lesson. Full rule opens the whole rule under its stop. Where a lesson has a decision to make, Decide asks the questions one at a time and the line shows the answer with an example.',
+    opzioni: 'Tap the ring of a stop to mark a rule as read, or not read, by hand: it is the only way for the rules that have no sentences to try.',
+    attenzione: 'After a sentence the app marks the clue in it, says why where the lesson explains it, and gives the link to its rule when it is known.'
   },
   parole: {
     titolo: 'Words',
     breve: 'All the words, sounds and irregular verbs of the lessons in one list, with search. In lessons and exercises, tap a word with a dotted underline to see its card.',
-    come: 'Each word appears once, with its sounds and meanings together, even when more than one lesson has it. The codes on the right (A01) open its lessons. Unless the label says American, sounds are in British English, written in the International Phonetic Alphabet.'
+    come: 'Each word appears once, with its sounds and meanings together, even when more than one lesson has it. The numbers on the right open its lessons. Unless the label says American, sounds are in British English, written in the International Phonetic Alphabet.'
+  },
+  britannico: {
+    titolo: 'British English',
+    breve: 'The app follows British English: spelling, words and sounds. What belongs to another variety always carries its label, such as American.',
+    come: 'In Words the British sound comes first. A sound with no label is British. A word or a meaning that is mainly British says so in its description, and American spellings are given in the notes.',
+    esempio: 'maths: British /m\u00e6\u03b8s/, then American /m\u00e6\u03b8/. honour: the note gives the American spelling, honor.',
+    attenzione: 'In the exercises both -ise and -ize are accepted, as in realise and realize.'
+  },
+  tempi: {
+    titolo: 'Tenses timeline',
+    breve: 'All twelve tenses in one view: form, uses with a timeline and examples, and signal words. Active and Passive switch the voice.',
+    serve: 'To look up a tense at any moment: the icon with the timeline, next to the Settings, opens it from every screen, and Back returns to where you were.',
+    come: 'Time chooses Past, Present or Future, or All. On a wide screen All is a grid: time across, aspect down. Rule opens the rule of that tense in its lesson.',
+    attenzione: 'Some passive forms are rare: the note under the examples says which form is normally used instead.'
   },
 
   sync: {

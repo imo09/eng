@@ -1,0 +1,44 @@
+{
+  "albero": {
+    "titolo": "Which conditional?",
+    "guida": "Ask how real the condition is for the speaker, then when it happens: the line shows the way to the type. Mixed conditionals, advice, modals and linkers have their own rules below.",
+    "domande": [
+      { "id": "q1", "testo": "Is the condition real or possible?",
+        "yes": "q2",
+        "no": "q3" },
+      { "id": "q2", "testo": "Is it always true?",
+        "yes": { "esito": "Zero", "nota": "If + present, present", "esempio": "If you <span class=\"v\">heat</span> <span class=\"a\">ice</span>, it <span class=\"v\">melts</span>." },
+        "no": { "esito": "First", "nota": "If + present, will + V1", "esempio": "If it <span class=\"v\">rains</span> <span class=\"a\">tomorrow</span>, I <span class=\"v\">won't go</span> to school." } },
+      { "id": "q3", "testo": "Is it about the past?",
+        "yes": { "esito": "Third", "nota": "If + past perfect, would have + V3", "esempio": "If you <span class=\"v\">had studied</span>, you <span class=\"v\">would have passed</span> the <span class=\"a\">exam</span>." },
+        "no": { "esito": "Second", "nota": "If + past simple, would + V1", "esempio": "If I <span class=\"v\">won</span> the <span class=\"a\">lottery</span>, I <span class=\"v\">would travel</span> a lot." } }
+    ]
+  },
+  "regole": {
+    "A07-zero": { "via": ["yes", "yes"], "frasi": [["A07-2-1-1", "never says"]] },
+    "A07-first": { "via": ["yes", "no"], "frasi": [["A07-6-1-13", "will catch"], ["A07-9-1-13", "leaves"]] },
+    "A07-signals-real": { "frasi": [["A07-9-1-16", "tonight"], ["A07-1-4-13", "soon"]] },
+    "A07-second": { "via": ["no", "no"], "frasi": [["A07-6-1-7", "left"], ["A07-10-1-20", "would go"]] },
+    "A07-third": { "via": ["no", "yes"], "frasi": [["A07-6-1-18", "would have understood"], ["A07-10-1-13", "had found"]] },
+    "A07-signals-unreal": { "frasi": [["A07-10-1-17", "What would you do if"], ["A07-9-1-2", "had married"]] },
+    "A07-advice": { "frasi": [["A07-2-9-5", "If I were you"], ["A07-1-4-26", "you"]] },
+    "A07-modals": { "frasi": [["A07-8-1-15", "gets"], ["A07-10-1-16", "please"]] }
+  },
+  "esercizi": {
+    "A07-1-1": "A07-first",
+    "A07-1-2": "A07-second",
+    "A07-1-3": "A07-third",
+    "A07-1-10": "A07-third",
+    "A07-1-11": "A07-third",
+    "A07-2-1": "A07-zero",
+    "A07-2-2": "A07-first",
+    "A07-2-3": "A07-second",
+    "A07-2-4": "A07-third",
+    "A07-2-5": "A07-modals",
+    "A07-2-6": "A07-third",
+    "A07-2-7": "A07-third",
+    "A07-3-1": "A07-third",
+    "A07-4-1": "A07-second",
+    "A07-5-1": "A07-first"
+  }
+}
