@@ -24,6 +24,7 @@
    blu, verde, arancio: i segni sulla linea (leggere, esercitarsi, ripassare): anelli e tratti, mai testo (almeno 3,00 su fondo e carta)
    ev-articolo, ev-nome, ev-verbo: i tre evidenziatori dell'inglese (articolo o parola segnale, nome o indizio, verbo); sopra ci sta l'inchiostro
    aus, verbo, segnale, segnale-fondo: i colori scritti nei disegni delle lezioni e nei suggerimenti fra parentesi
+   marchio-fascia: la fascia di evidenziatore del marchio, sotto il tratto in inchiostro (ambra nel tema chiaro, rosso da evidenziatore nel tema scuro)
    Le coppie controllate sono dichiarate in prove/contrasti.test.mjs: chi cambia un colore rifà la prova. */
 :root {
   --fondo: #F4F5F1;
@@ -51,6 +52,7 @@
   --verbo: #0B6B3A;
   --segnale: #A8390A;
   --segnale-fondo: #FDE9D9;
+  --marchio-fascia: #FFC46B;
   color-scheme: light;
 }
 :root[data-tema="scuro"] {
@@ -79,6 +81,7 @@
   --verbo: #5CCF96;
   --segnale: #FF9C5A;
   --segnale-fondo: #3B2416;
+  --marchio-fascia: #C22B3A;
   color-scheme: dark;
 }
 
@@ -107,10 +110,11 @@ button, summary, a { cursor: pointer; }
 #indietro:not([hidden]) + #titolo { margin-left: 2px; }
 .bi { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 22px; background: none; color: var(--testo); }
 
-/* ---------- marchio: una fascia di evidenziatore e la parola scritta con un tratto solo. I colori sono ruoli: segue il tema ---------- */
+/* ---------- marchio: una fascia di evidenziatore e la parola scritta con un tratto solo. I colori sono ruoli: segue il tema.
+   La fascia ha un ruolo suo (marchio-fascia), diverso dagli evidenziatori dei testi ---------- */
 .marchio { display: inline-flex; flex: none; }
 .marchio svg { display: block; height: 36px; width: auto; }
-.fascia { fill: var(--ev-articolo); }
+.fascia { fill: var(--marchio-fascia); }
 .tratto { fill: none; stroke: var(--testo); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- striscia fissa sotto la barra (Regola R10): ciò che non deve sparire da solo ---------- */
@@ -212,20 +216,23 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 .piede .btn { margin-top: 12px; }
 .piede b, .avvio-piede b { color: var(--testo); font-weight: 600; }   /* la firma: minuscola e in grassetto */
 
-/* ---------- schermata di avvio (Regola R1): la fascia passa da sinistra, poi la parola si scrive da sola ----------
-   Lo stato finale sta nello stile degli elementi, i fotogrammi dicono solo da dove si parte: senza animazione il marchio è intero. */
+/* ---------- schermata di avvio (Regola R1): prima la parola si scrive da sola, poi la fascia di evidenziatore le passa dietro da sinistra ----------
+   Lo stato finale sta nello stile degli elementi, i fotogrammi dicono solo da dove si parte: senza animazione il marchio è intero.
+   Il tratto è lungo 496 unità del disegno: un trattino di 500 lo copre tutto, e parte spostato di 504, cioè tutto fuori dal tracciato.
+   Finché non comincia a scriversi il tratto è anche nascosto, così di lui non si vede nulla, nemmeno il cappuccio tondo di un capo.
+   La fascia aspetta nascosta e piatta che la scrittura sia finita. */
 #avvio { display: none; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--fondo); }
 [data-avvio] #avvio { display: flex; }
 [data-avvio="tempo"] body > :not(#avvio), [data-avvio="tocco"] body > :not(#avvio) { visibility: hidden; }   /* sotto, l'app non riceve tocchi né tasti */
 [data-avvio="via"] #avvio { opacity: 0; transition: opacity .16s; }
 #avvio .marchio svg { width: min(264px, 64vw); height: auto; }
-#avvio .fascia { transform-box: fill-box; transform-origin: 0 50%; animation: passa .32s ease-out backwards; }
-#avvio .tratto { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: scrivi .8s .3s ease-in-out backwards; }
+#avvio .tratto { stroke-dasharray: 500 1200; stroke-dashoffset: 0; animation: scrivi .78s .04s ease-in-out backwards; }
+#avvio .fascia { transform-box: fill-box; transform-origin: 0 50%; animation: passa .32s .86s ease-out backwards; }
 .avvio-entra { display: none; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--testo-2); }   /* un invito, non un pulsante: tutto lo schermo risponde */
 [data-avvio="tocco"] .avvio-entra { display: block; }
 .avvio-piede { position: absolute; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 4px; justify-items: center; color: var(--testo-2); }
-@keyframes passa { from { transform: scaleX(0); } }
-@keyframes scrivi { from { stroke-dashoffset: 1.02; } }
+@keyframes scrivi { from { stroke-dashoffset: 504; visibility: hidden; } }
+@keyframes passa { from { transform: scaleX(0); visibility: hidden; } }
 
 /* ---------- riduci movimento (Buona prassi B2): con l'opzione di sistema attiva nulla si muove ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { carica, leggi, prove, RADICE } from './carica.mjs';
 
-const MOTORE = ['../dati/lezioni.js', '20-formati.js', '25-motore.js', '30-archivio.js'];
+const MOTORE = ['../dati/lezioni.js', '../dati/tempi.js', '20-formati.js', '25-motore.js', '30-archivio.js'];
 const PROVE = prove();
 const m = carica(MOTORE, { PROVE });
 const frase = id => m('indiceFrasi')().get(id).frase;
@@ -48,6 +48,37 @@ test('doppia chiave: gli spazi decidono, l\'altra versione è facoltativa e si c
   assert.equal(c([...giuste, f.versione]).versione, 'ok');
   assert.equal(c([...giuste, 'Something else.']).esito, 'vedi');
   assert.equal(c(['xyz', f.versione]).esito, 'no');
+});
+
+test('tempi verbali: dodici forme (tre tempi per quattro aspetti), ognuna con usi, esempi, segnali e passivo; i rimandi portano a regole che esistono', () => {
+  const T = JSON.parse(JSON.stringify(m('TEMPI'))), chiavi = T.tempi.flatMap(([t]) => T.aspetti.map(a => t + '-' + a.id));
+  assert.deepEqual([T.tempi.map(t => t[1]), T.aspetti.map(a => a.nome)], [['Past', 'Present', 'Future'], ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous']]);
+  assert.deepEqual(Object.keys(T.forme), chiavi);
+  const esiste = dove => { const [l, s] = dove.split('/'), lezione = m('lezioneDi')(l); return !!lezione && m('sezioniDi')(lezione).some(x => x.id === s); };
+  const segni = new Set(['x', 'small', 'wave', 'waves', 'bar', 'arrow', 'ref', 'brace', 'dotted', 'tag']);
+  for (const [k, f] of Object.entries(T.forme)) {
+    assert.ok(f.nome && f.forma && f.segnali && f.usi.length >= 1, k);
+    assert.equal(f.usi.length, f.passivo.usi.length, k + ': il passivo ha gli stessi usi, nello stesso ordine');
+    for (const u of f.usi) { assert.ok(u.titolo && u.esempi.length >= 1 && Object.keys(u.disegno).every(s => segni.has(s)), k); for (const e of u.esempi) assert.match(e, /class="v"/, k); }
+    assert.ok(f.passivo.formula.includes('V3') && /class="a"/.test(f.passivo.forma), k);
+    for (const u of f.passivo.usi) for (const e of u.esempi) assert.match(e, /class="a".*class="v"/, k + ': nel passivo c\'è sempre un ausiliare prima del verbo');
+    assert.ok(esiste(f.regola), k + ': ' + f.regola);
+    if (f.passivo.regola) assert.ok(esiste(f.passivo.regola), k + ': ' + f.passivo.regola);
+    assert.equal(/<(?!\/?span\b)|[\u2012-\u2015\u00b7]/.test(JSON.stringify(f)), false, k + ': solo span e nessuna lineetta');
+  }
+  assert.deepEqual(Object.keys(T.forme).filter(k => !T.forme[k].passivo.regola), ['past-perfcont', 'present-perfcont', 'future-cont', 'future-perfcont'], 'senza rimando solo i passivi che le lezioni non hanno');
+  assert.equal(T.segni.length, 7);
+});
+
+test('inglese britannico: il suono britannico viene prima, le altre varietà hanno sempre la loro etichetta', () => {
+  const r = m('raccoltaParole')(), VARIETA = ['British', 'American', 'Australian', 'Canadian', 'Irish', 'Scottish'];
+  for (const v of r.words) {
+    const quali = v.suoni.map(s => s[0]), varieta = quali.filter(q => VARIETA.includes(q));
+    if (varieta.length) assert.equal(varieta[0], 'British', v.p + ': la prima varietà è la britannica');
+    // un suono senza etichetta non usa segni che sono solo dell'americano (r colorata, t battuta)
+    for (const [quale, ipa] of v.suoni) if (quale !== 'American') assert.equal(/[\u025a\u025d\u027e]/.test(ipa), false, v.p + ' ' + ipa);
+  }
+  assert.deepEqual([...r.words.filter(v => v.suoni.some(s => s[0] === 'American')).map(v => v.p)], ['chance', 'maths', 'vase']);
 });
 
 test('parole: ogni parola una volta sola, con suoni e significati insieme; ricerca per testo e lezione', () => {

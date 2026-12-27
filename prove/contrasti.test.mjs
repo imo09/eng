@@ -16,8 +16,10 @@ const COPPIE = [
   ...PIANI.map(p => ['no', p, TESTO]),
   ['su-accento', 'accento', TESTO],                 // pulsante principale, segmento scelto, pallino dell'interruttore acceso
   ...PIANI.map(p => ['contorno', p, SEGNO]),        // bordi di pulsanti, caselle, segmenti, interruttore; pallino spento
-  // eng, identità Linea: l'inchiostro sopra i tre evidenziatori (anche il marchio: tratto su fascia)
+  // eng, identità Linea: l'inchiostro sopra i tre evidenziatori
   ...['ev-articolo', 'ev-nome', 'ev-verbo'].map(f => ['testo', f, TESTO]),
+  // il marchio: il tratto in inchiostro sulla sua fascia (ambra nel chiaro, rosso da evidenziatore nello scuro). La fascia è una campitura, come gli evidenziatori: non ha una soglia sul fondo
+  ['testo', 'marchio-fascia', TESTO],
   // i segni sulla linea (anelli e tratti di leggere, esercitarsi, ripassare): mai testo, quindi soglia dei segni, sui piani dove stanno
   ...['blu', 'verde', 'arancio'].flatMap(s => ['fondo', 'carta'].map(p => [s, p, SEGNO])),
   // i colori scritti nei disegni delle lezioni e i suggerimenti fra parentesi nelle frasi
@@ -70,6 +72,17 @@ test('ogni variabile usata nello stile è un ruolo dichiarato, e fuori dai temi 
   // trasparenze: solo tutto o niente (dissolvenze e segnaposto), mai un testo attenuato; nessun filtro sui colori
   for (const m of fuori.matchAll(/opacity\s*:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^[01]$/, 'opacity: ' + m[1]);
   assert.equal(/[^-]filter\s*:|mix-blend-mode/.test(fuori), false, 'niente filtri');
+});
+
+test('il marchio ha un ruolo suo per la fascia: non prende il colore di un evidenziatore dei testi', () => {
+  assert.match(CSS, /\.fascia \{ fill: var\(--marchio-fascia\); \}/);
+  assert.match(CSS, /\.tratto \{[^}]*stroke: var\(--testo\)/);
+  for (const tema of Object.values(TEMI)) for (const ev of ['ev-articolo', 'ev-nome', 'ev-verbo']) assert.ok(tema[ev], ev);
+  assert.equal(TEMI.chiaro['marchio-fascia'], TEMI.chiaro['ev-articolo'], 'nel tema chiaro la fascia resta ambra');
+  assert.notEqual(TEMI.scuro['marchio-fascia'], TEMI.scuro['ev-articolo'], 'nel tema scuro la fascia non è il bruno dell\'evidenziatore');
+  // rosso: il canale rosso domina nettamente gli altri due
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(TEMI.scuro['marchio-fascia'].slice(i, i + 2), 16));
+  assert.ok(r > 150 && r > 2.5 * g && r > 2.5 * b, 'fascia scura rossa: ' + TEMI.scuro['marchio-fascia']);
 });
 
 test('i colori che il browser metterebbe di suo sono ruoli del tema: il segnaposto dei campi', () => {

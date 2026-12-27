@@ -1,10 +1,10 @@
 // Prove a schermo delle schermate di eng, identità "Linea": Today e scelta della lezione, numerazione 1-17, marchio, Study con le regole
-// sulla linea, Decide dai dati, Try che segna la regola letta, Words, Practice, sessioni con striscia e fine, feedback con indizio, perché,
+// sulla linea (comandi sulla riga del titolo), Tenses attivo e passivo, British English in Words, Decide dai dati, Try che segna la regola letta, Words, Practice, sessioni con striscia e fine, feedback con indizio, perché,
 // percorso e rimando alla regola, ripasso misto, esercizi interi, dati salvati dalla versione 0.3. Stesse misure e temi della dotazione.
 import assert from 'node:assert/strict';
-import { giri, apri, finche, composta, CHIAVE, NOME } from './banco.mjs';
+import { giri, apri, finche, composta, ruolo, rgb, CHIAVE, NOME } from './banco.mjs';
 
-giri('schermate di eng', async ({ t, p, largo, immagine }) => {
+giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
   const stretto = largo < 700;   // telefono: anche un esercizio intero va una frase alla volta
   const aLato = largo >= 900;    // sezioni a sinistra, prova accanto alla regola
   const a = async (percorso, selettore) => { await p.evaluate(h => { location.hash = h; }, percorso); await p.waitForSelector(selettore); };
@@ -35,7 +35,7 @@ giri('schermate di eng', async ({ t, p, largo, immagine }) => {
     assert.equal(marchio.length, 1, 'un marchio solo a vista');
     assert.deepEqual([marchio[0].dove, marchio[0].nome, marchio[0].ruolo, marchio[0].alto, marchio[0].largo], [aLato ? 'sezioni' : 'testata', NOME, 'img', true, true]);
     assert.equal(marchio[0].tratto, marchio[0].testo, 'il tratto ha il colore del testo, quindi segue il tema');
-    assert.equal(marchio[0].fascia, await p.evaluate(() => { const s = document.createElement('span'); s.className = 's'; document.body.append(s); const c = getComputedStyle(s).boxShadow.match(/rgb\([^)]+\)/)[0]; s.remove(); return c; }), 'la fascia è l\'evidenziatore dell\'articolo');
+    assert.equal(marchio[0].fascia, rgb(ruolo('marchio-fascia')[tema]), 'la fascia ha il suo ruolo: ambra nel tema chiaro, rosso da evidenziatore nel tema scuro');
     await composta(p, 'Today');
     await immagine('eng-today');
   });
@@ -251,6 +251,151 @@ giri('schermate di eng', async ({ t, p, largo, immagine }) => {
     assert.deepEqual([await p.$('.alla-regola'), await p.$('.via'), await p.$('.indizio')], [null, null, null]);
     await p.reload({ waitUntil: 'domcontentloaded' });   // i dati tornano com'erano
     await finche(p, () => typeof PROVE !== 'undefined' && PROVE.A17 && document.querySelector('#vista > *'));
+  });
+
+  await t.test('Study: i comandi di una regola stanno sulla riga del suo titolo, piccoli ma da 44 px; i titoletti dei casi pesano più del testo', async () => {
+    await a('study/A02', '.regola');
+    await p.evaluate(() => { pieneAperte.clear(); prova = null; disegna(); });
+    const righe = await p.$$eval('.regola', v => v.map(r => {
+      const q = s => r.querySelector(s), box = e => e && e.getBoundingClientRect(), h = box(q('h3')), t = box(q('[id^="try-"]')), f = box(q('[id^="piena-"]')), anello = box(q('.tocco .anello')), testa = box(q('.regola-testa'));
+      return { id: r.id, alta: Math.round(box(r).height), unaRiga: !t || Math.abs(t.top - f.top) < 1, accanto: f.left >= h.right - 1 && f.top < h.bottom && f.bottom > h.top, aDestra: Math.abs(f.right - testa.right) <= 6,
+        bersagli: [t, f].filter(Boolean).every(b => b.height >= 44 && b.width >= 44), pillola: t ? Math.round(q('[id^="try-"] > span').getBoundingClientRect().height) : 32,
+        centro: h.height > 36 ? anello.top >= h.top - 1 && anello.bottom <= h.bottom + 1 : Math.abs((anello.top + anello.bottom) / 2 - (h.top + h.bottom) / 2) <= 3, anteprima: !!q('.anteprima'), nomi: [q('[id^="try-"]'), q('[id^="piena-"]')].map(b => b && b.textContent) };
+    }));
+    assert.ok(righe.length >= 10);
+    for (const r of righe) {
+      assert.deepEqual([r.unaRiga, r.accanto, r.aDestra, r.bersagli, r.pillola, r.centro], [true, true, true, true, 32, true], 'riga della regola ' + r.id + ': ' + JSON.stringify(r));
+      if (!r.anteprima) assert.ok(r.alta <= (largo < 360 ? 88 : 72), r.id + ': chiusa, una regola è poco più alta della sua riga (' + r.alta + ' px)');
+    }
+    const quante = await p.evaluate(() => frasiDiProva('A02', 'A02-one-negative').length), parola = quante === 1 ? ' sentence' : ' sentences';
+    assert.ok(quante >= 1);
+    assert.deepEqual(righe.find(r => r.id === 'A02-one-negative').nomi, ['Try ' + quante + parola, 'Full rule'], 'il nome intero resta, a schermo si legge la forma breve');
+    assert.deepEqual(await p.$eval('[id="try-A02-one-negative"]', b => [...b.querySelectorAll('.sv')].map(x => x.textContent)), [parola]);
+    // aperta, la regola completa sta sotto la riga; il comando lo dice
+    await p.click('[id="piena-A02-present-simple"]');
+    const aperta = await p.$eval('[id="A02-present-simple"]', r => { const riga = r.querySelector('.regola-testa').getBoundingClientRect(), piena = r.querySelector('.piena').getBoundingClientRect(), b = r.querySelector('[id^="piena-"]');
+      return [piena.top >= riga.bottom, b.getAttribute('aria-expanded'), b.textContent]; });
+    assert.deepEqual(aperta, [true, 'true', 'Close the full rule']);
+    // gerarchia: titolo della regola > titoletto di un caso > esempio; il titoletto è in inchiostro pieno, non nel grigio del testo secondario
+    const g = await p.$eval('[id="A02-present-simple"]', r => { const st = e => getComputedStyle(e), h = st(r.querySelector('h3')), k = st(r.querySelector('.piena .uses .k')), li = st(r.querySelector('.piena .uses li + li'));
+      return { h3: parseFloat(h.fontSize), k: parseFloat(k.fontSize), peso: +k.fontWeight, pieno: k.color === getComputedStyle(document.body).color, sopra: parseFloat(li.paddingTop) + parseFloat(li.borderTopWidth), testo: r.querySelector('.piena .uses .k').childNodes[0].textContent }; });
+    assert.ok(g.h3 > g.k && g.k >= 18 && g.peso >= 600 && g.pieno && g.sopra >= 12, JSON.stringify(g));
+    assert.equal(g.testo, 'Habit or routine');
+    await p.click('[id="piena-A02-present-simple"]');
+    // le domande della sintesi hanno lo stesso rango
+    const d = await p.$eval('#sintesi .uses.ov .k', k => [k.childNodes[0].textContent, parseFloat(getComputedStyle(k).fontSize), getComputedStyle(k).color === getComputedStyle(document.body).color]);
+    assert.deepEqual(d, ['Habit, routine or fact?', 18, true]);
+    await compostaStudio('Study, regole chiuse');
+    await immagine('eng-regole');
+    // forma ricca (A17): la domanda sta sotto il titolo, in inchiostro pieno
+    await a('study/A17', '.regola .domanda-k');
+    const ricca = await p.$eval('[id="A17-a-meaning"]', r => { const k = r.querySelector('.domanda-k'), h = r.querySelector('h3'); return [k.getBoundingClientRect().top >= h.getBoundingClientRect().bottom - 1, getComputedStyle(k).color === getComputedStyle(document.body).color, parseFloat(getComputedStyle(k).fontSize) >= 17]; });
+    assert.deepEqual(ricca, [true, true, true]);
+  });
+
+  await t.test('Tenses: dall\'icona nella testata, i dodici tempi attivi e passivi, il rimando alla regola, il ritorno dov\'eri', async () => {
+    await a('practice/A02', '#dieci');
+    const icona = await p.$eval('#tempi', b => { const r = b.getBoundingClientRect(), g = document.getElementById('ingranaggio').getBoundingClientRect(); return [b.getAttribute('aria-label'), b.getAttribute('href'), r.width, r.height, Math.round(g.left - r.right), !!b.querySelector('svg.ic'), r.right <= innerWidth]; });
+    assert.deepEqual(icona, ['Tenses timeline', '#tenses', 44, 44, 0, true, true], 'accanto all\'ingranaggio');
+    await composta(p, 'Practice con le due icone nella testata');
+    await p.click('#tempi');
+    await p.waitForSelector('.t-cella');
+    assert.deepEqual([await testo('#titolo'), await p.title(), await p.$eval('#tempi', b => b.hidden), await p.$eval('#ingranaggio', b => b.hidden), await p.$eval('#indietro', b => b.hidden)], ['Tenses', 'Tenses - ' + NOME, true, false, false]);
+    assert.deepEqual(await p.$$eval('#sezioni a', v => v.map(x => x.getAttribute('aria-current'))), [null, 'page', null]);
+    const griglia = largo >= 1100;
+    // in partenza: tutti i tempi nella griglia sullo schermo largo, un tempo alla volta altrove
+    assert.deepEqual(await p.$$eval('#tempo-all, #tempo-past', v => v.map(b => b.getAttribute('aria-pressed'))), griglia ? ['true', 'false'] : ['false', 'true']);
+    assert.equal(await p.$$eval('.t-cella', v => v.length), griglia ? 12 : 4);
+    assert.deepEqual(await p.$$eval('#tempi-past .t-nome', v => v.map(x => x.textContent)), ['Past simple', 'Past continuous', 'Past perfect', 'Past perfect continuous']);
+    const cella = () => p.$eval('#tempo-past-perf', c => ({ forma: c.querySelector('.t-forma').textContent, segni: [...c.querySelectorAll('.t-forma span')].map(x => x.className), formula: (c.querySelector('.t-formula') || {}).textContent,
+      usi: [...c.querySelectorAll('.t-usi .k')].map(x => x.textContent), disegni: c.querySelectorAll('.t-usi svg[role="img"]').length, esempi: [...c.querySelectorAll('.t-usi .eg')].map(x => x.textContent),
+      segnali: [...c.querySelectorAll('.t-segnali .s')].map(x => x.textContent), nota: (c.querySelector('.t-avviso') || {}).textContent, regola: c.querySelector('.t-rimando').getAttribute('href'), serif: getComputedStyle(c.querySelector('.eg')).fontFamily.includes('Newsreader') }));
+    const attiva = await cella();
+    assert.deepEqual([attiva.forma, attiva.segni, attiva.formula, attiva.usi.length, attiva.disegni, attiva.esempi.length, attiva.nota, attiva.regola, attiva.serif], ['I had eaten', ['a', 'v'], undefined, 3, 3, 4, undefined, '#study/A01/A01-past-perfect', true]);
+    assert.deepEqual(attiva.segnali, ['by', 'by the time', 'already', 'never ... before', 'because']);
+    assert.equal(attiva.esempi[0], 'I had eaten before she arrived.');
+    // la griglia: una riga per aspetto, una colonna per tempo; stretta: le fermate in colonna, dentro lo schermo
+    const posti = await p.$$eval('.t-cella', v => v.map(c => { const r = c.getBoundingClientRect(); return [c.id.slice(6), Math.round(r.left), Math.round(r.top), Math.round(r.right)]; }));
+    if (griglia) {
+      const di = k => posti.find(x => x[0] === k);
+      assert.ok(di('past-simple')[2] === di('present-simple')[2] && di('present-simple')[2] === di('future-simple')[2] && di('past-perf')[2] === di('future-perf')[2], 'gli aspetti stanno sulla stessa riga');
+      assert.ok(di('past-simple')[1] === di('past-perfcont')[1] && di('past-simple')[3] <= di('present-simple')[1] && di('present-simple')[3] <= di('future-simple')[1], 'un tempo per colonna');
+      assert.deepEqual(await p.$$eval('.t-riga', v => v.filter(x => x.checkVisibility()).map(x => x.querySelector('b').textContent)), ['Simple', 'Continuous', 'Perfect', 'Perfect Continuous']);
+    } else {
+      assert.ok(posti.every((x, i) => i === 0 || (x[1] === posti[0][1] && x[2] > posti[i - 1][2])), 'in colonna');
+      assert.equal(await p.$$eval('.t-riga', v => v.filter(x => x.checkVisibility()).length), 0);
+      assert.equal(await testo('#tempo-past-perf .t-nota'), 'have / had + V3: done before a point');
+    }
+    await composta(p, 'Tenses, attivo');
+    await immagine('eng-tenses');
+    // il passivo: stessa vista, cambiano forma, esempi e nota; gli usi restano gli stessi con le loro linee del tempo
+    await p.click('#voce-passive');
+    assert.deepEqual([await p.getAttribute('#voce-passive', 'aria-pressed'), await p.getAttribute('#voce-active', 'aria-pressed')], ['true', 'false']);
+    assert.match(await testo('#nota-passivo'), /^Passive voice: object \+ be/);
+    const passiva = await cella();
+    assert.deepEqual([passiva.forma, passiva.segni, passiva.formula, passiva.usi.length, passiva.disegni, passiva.esempi.length, passiva.regola], ['The cake had been eaten', ['a', 'v'], 'had been + V3', 3, 3, 4, '#study/A05/A05-past-perfect-passive']);
+    assert.equal(passiva.esempi[0], 'The cake had been eaten before she arrived.');
+    assert.match(passiva.nota, /^be has no object/);
+    assert.deepEqual(passiva.segnali, attiva.segnali);
+    assert.equal(await testo('#tempo-past-perf .t-nome'), 'Past perfect passive');
+    assert.equal(await p.$('#tempo-past-perfcont .t-rimando'), null, 'un passivo che le lezioni non hanno non ha rimando');
+    await composta(p, 'Tenses, passivo');
+    await immagine('eng-tenses-passivo');
+    // un altro tempo, e tutti insieme
+    await p.click('#tempo-future');
+    assert.deepEqual(await p.$$eval('.t-cella', v => v.map(c => c.id)), ['tempo-future-simple', 'tempo-future-cont', 'tempo-future-perf', 'tempo-future-perfcont']);
+    assert.match(await testo('#tempo-future-perfcont .t-formula'), /very rare/);
+    await composta(p, 'Tenses, un tempo solo');
+    await p.click('#tempo-all');
+    assert.equal(await p.$$eval('.t-cella', v => v.length), 12);
+    assert.deepEqual(await p.$$eval('.t-col', v => v.map(x => x.textContent)), ['Past', 'Present', 'Future']);
+    await composta(p, 'Tenses, tutti i tempi');
+    // la legenda dei segni
+    assert.deepEqual(await p.$$eval('#segni-tempi li', v => [v.length, v[0].textContent, !!v[0].querySelector('svg')]), [7, 'single finished action', true]);
+    // il rimando porta alla regola, aperta; Indietro riporta ai tempi com'erano, e ancora Indietro a dove si era partiti
+    await p.click('#voce-active');
+    await p.click('#regola-present-cont');
+    await finche(p, () => location.hash === '#study/A02/A02-present-continuous' && document.querySelector('[id="A02-present-continuous"] .piena'));
+    await p.click('#indietro');
+    await finche(p, () => location.hash === '#tenses' && document.querySelectorAll('.t-cella').length === 12);
+    assert.equal(await p.getAttribute('#voce-active', 'aria-pressed'), 'true');
+    await p.click('#indietro');
+    await finche(p, () => location.hash === '#practice/A02' && document.getElementById('dieci'));
+    assert.equal(await p.$eval('#tempi', b => b.hidden), false);
+    // da Today, nella parte Grammar, c'è il rimando visibile; la Guida ha la sua voce
+    await a('', '#apri-tempi');
+    assert.deepEqual(await p.$eval('#apri-tempi', b => [b.getAttribute('href'), b.closest('.una-linea').querySelector('h2').textContent, b.textContent.startsWith('Tenses timeline'), b.getBoundingClientRect().height >= 44]), ['#tenses', 'Grammar', true, true]);
+    await p.click('#apri-tempi');
+    await p.waitForSelector('.t-cella');
+    assert.equal(await p.$eval('[data-i="tempi"]', b => b.getAttribute('aria-label')), 'About: Tenses timeline');
+    await p.evaluate(() => { tempi.fuoco = ''; tempi.voce = 'active'; });
+    await p.click('#indietro');
+    await finche(p, () => location.hash === '' && document.getElementById('continua'));
+    await composta(p, 'Today con il rimando ai tempi');
+  });
+
+  await t.test('British English: il suono britannico per primo, le altre varietà con la loro etichetta in evidenza, la riga che lo dice', async () => {
+    await a('words', '.parola');
+    assert.equal(await testo('#varieta-parole'), 'British English');
+    assert.equal(await p.$eval('.varieta-riga [data-i]', b => b.dataset.i), 'britannico');
+    for (const [parola, attesi] of [['maths', [['British', false], ['American', true]]], ['vase', [['British', false], ['American', true]]], ['chance', [['British', false], ['American', true]]]]) {
+      await p.fill('#cerca', parola);
+      await finche(p, () => document.querySelectorAll('.parola').length === 1);
+      assert.deepEqual(await p.$$eval('.parola .suoni li', v => v.map(x => { const e = x.querySelector('.varieta'); return [e.textContent, e.classList.contains('altra')]; })), attesi, parola);
+    }
+    const colori = await p.$$eval('.parola .varieta', v => v.map(e => getComputedStyle(e).backgroundColor));
+    assert.notEqual(colori[0], colori[1], 'l\'etichetta di un\'altra varietà è piena');
+    await composta(p, 'Words, una parola con due pronunce');
+    await immagine('eng-varieta');
+    // l'ordine non dipende dai dati: anche con l'americano scritto per primo, il britannico esce per primo; le etichette che non sono varietà restano dove sono
+    assert.deepEqual(await p.evaluate(() => [suoniInOrdine([['American', 'b'], ['', 'c'], ['British', 'a']]).map(s => s[1]).join(''), suoniInOrdine([['weak', 'a'], ['strong', 'b']]).map(s => s[1]).join(''), altraVarieta('American'), altraVarieta('British'), altraVarieta('weak')]), ['acb', 'ab', true, false, false]);
+    // un suono senza etichetta resta senza etichetta: è britannico, come dice la Guida
+    await p.fill('#cerca', 'honour');
+    await finche(p, () => document.querySelectorAll('.parola').length === 1);
+    assert.deepEqual(await p.$$eval('.parola .suoni li', v => v.map(x => [!!x.querySelector('.varieta'), x.textContent])), [[false, '/\u02c8\u0252n\u0259/']]);
+    assert.match(await testo('.parola .nota'), /American spelling: honor/);
+    await p.fill('#cerca', '');
+    assert.match(await p.evaluate(() => AIUTO.britannico.breve), /follows British English/);
   });
 
   await t.test('Words: vocaboli, pronunce e verbi di tutte le lezioni, con ricerca e filtro; le lezioni hanno il numero', async () => {

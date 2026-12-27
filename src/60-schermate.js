@@ -77,7 +77,9 @@ function vistaOggi() {
             onclick: () => { D.imp.lezione = l.id; poi(); } }, el('span.num', { testo: numeroLezione(l) }));
         })),
         el('div.didascalia', { id: 'lezione-di-oggi' }, el('b', { testo: numeroLezione(lezione) }),
-          el('div', {}, el('strong', { lang: 'en-GB', testo: lezione.titolo }), el('span.tenue', { testo: c.lette + ' / ' + c.sezioni + ' rules read, ' + c.giuste + ' / ' + c.frasi + ' sentences right' })))),
+          el('div', {}, el('strong', { lang: 'en-GB', testo: lezione.titolo }), el('span.tenue', { testo: c.lette + ' / ' + c.sezioni + ' rules read, ' + c.giuste + ' / ' + c.frasi + ' sentences right' }))),
+        // i tempi verbali, tutti insieme: una vista di consultazione della parte Grammar, la stessa che apre l'icona nella testata
+        el('a.alla-regola', { id: 'apri-tempi', href: '#tenses' }, icona('tempi'), el('span.cresce', {}, 'Tenses timeline', el('span.tenue', { testo: 'All twelve tenses, active and passive' })), icona('apri'))),
       el('div.una-linea', {},
         el('div.linea-testa', {}, el('h2', { testo: 'Exam' }), el('span.mono', { testo: 'IELTS' })),
         el('div.tratteggio', { 'aria-hidden': 'true' }),
@@ -164,25 +166,28 @@ function decide(lezione) {
       : el('p.tenue', { testo: albero.guida || 'Answer the questions: the line shows the way.' })));
 }
 
-// Una regola è una fermata: l'anello dice se è letta (si tocca per segnarla a mano), poi numero e titolo, la forma ricca o la prima frase,
-// "Try" dove ci sono frasi semplici, la regola completa apribile.
+// Una regola è una fermata: l'anello dice se è letta (si tocca per segnarla a mano); sulla stessa riga numero e titolo a sinistra e i due comandi
+// piccoli a destra ("Try" dove ci sono frasi semplici, e la regola completa); sotto, la forma ricca o la prima frase. Chiusa, una regola è una riga.
+// I comandi mostrano poche lettere ("Try 2", "Rule"): il resto del nome è scritto per chi ascolta (.sv), così il nome intero resta "Try 2 sentences", "Full rule".
 function fermataRegola(lezione, s, parole) {
   const riga = sintesiDi(lezione).righe.get(s.id), nome = nomeRegola(lezione, s), frasi = frasiDiProva(lezione.id, s.id);
   const provate = frasi.filter(x => D.esiti[x.voce.frase.id]).length, aperta = pieneAperte.has(s.id), inProva = !!prova && prova.sezione === s.id;
   const primo = !riga && !aperta && /^\s*<p>([\s\S]*?)<\/p>/.exec(s.html), anteprima = primo && primo[1].replace(/<[^>]+>/g, '').length <= 220 ? primo[1] : '';
-  const etichette = parole ? ['Show', 'Hide'] : ['Full rule', 'Close the full rule'];
+  const sv = testo => el('span.sv', { testo });
   return el('article.fermata.regola', { id: s.id },
     el('button.tocco', { type: 'button', id: 'letta-' + s.id, 'aria-pressed': String(letta(D, s.id)), 'aria-label': 'Read: ' + [nome.n, nome.titolo].filter(Boolean).join(' '),
       onclick: () => { leggi(D, s.id, !letta(D, s.id)); poi(); } }, anello(letta(D, s.id) ? 'pieno' : provate ? 'mezzo' : '')),
     el('div.corpo', { lang: 'en-GB' },
+      el('div.regola-testa', {},
+        el('h3', {}, nome.n && el('span.mono', { testo: nome.n }), nome.titolo),
+        el('div.comandi', {},
+          frasi.length > 0 && el('button.comando.pieno', { type: 'button', id: 'try-' + s.id, 'aria-expanded': String(inProva),
+            onclick: () => { if (inProva && !largo()) { prova = null; disegna(); } else apriProva(lezione, s.id); } }, el('span', {}, 'Try ' + frasi.length, sv(frasi.length === 1 ? ' sentence' : ' sentences'))),
+          el('button.comando', { type: 'button', id: 'piena-' + s.id, 'aria-expanded': String(aperta), onclick: () => { aperta ? pieneAperte.delete(s.id) : pieneAperte.add(s.id); disegna(); } },
+            el('span', {}, !parole && sv(aperta ? 'Close the full ' : 'Full '), el('span.dicitura', { testo: parole ? (aperta ? 'Hide' : 'Show') : 'rule' }), icona('freccia'))))),
       riga && riga.domanda && pezzo('p.domanda-k', riga.domanda),
-      el('h3', {}, nome.n && el('span.mono', { testo: nome.n }), nome.titolo),
       riga && riga.formula && pezzo('p.f', riga.formula),
       riga ? riga.esempi.map(e => pezzo('span.en', e)) : anteprima && pezzo('p.en.anteprima', anteprima),
-      el('div.azioni', {},
-        frasi.length > 0 && el('button.btn.piccolo', { type: 'button', id: 'try-' + s.id, 'aria-expanded': String(inProva), testo: 'Try ' + conta(frasi.length, 'sentence', 'sentences'),
-          onclick: () => { if (inProva && !largo()) { prova = null; disegna(); } else apriProva(lezione, s.id); } }),
-        el('button.testo-btn', { type: 'button', id: 'piena-' + s.id, 'aria-expanded': String(aperta), testo: etichette[aperta ? 1 : 0], onclick: () => { aperta ? pieneAperte.delete(s.id) : pieneAperte.add(s.id); disegna(); } })),
       inProva && !largo() && pannelloProva(lezione),
       aperta && teoria(s.html, '.piena')));
 }
@@ -228,6 +233,7 @@ function vistaParole() {
   riempi();
   return [
     el('div.capo-lezione', {}, el('p.mono', { testo: 'Words, sounds, irregular verbs' }), el('h2.grande', { testo: 'Words' })),
+    el('div.riga.varieta-riga', {}, el('span.etichetta', { id: 'varieta-parole', testo: 'British English' }), info('britannico'), el('span.cresce')),
     segmenti('parole', 'List', [['words', 'Words and sounds'], ['verbs', 'Irregular verbs']], parole.quali, v => cambia('quali', v)),
     el('div.scelta-lezione', {},
       el('input.casella', { type: 'search', id: 'cerca', 'aria-label': 'Search', placeholder: 'Search', value: parole.testo, autocomplete: 'off', autocapitalize: 'none', oninput: e => { parole.testo = e.target.value; riempi(); } }),

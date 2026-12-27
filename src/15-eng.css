@@ -30,6 +30,7 @@ body[data-vista="impostazioni"], body[data-vista="guida"] { padding-bottom: 0; }
   [data-vista="today"] #vista, [data-vista="today"] .barra, [data-vista="today"] #striscia { max-width: 800px; }
   [data-vista="study"] #vista, [data-vista="study"] .barra, [data-vista="study"] #striscia { max-width: 1040px; }
   [data-vista="ex"] #vista, [data-vista="ex"] .barra, [data-vista="ex"] #striscia { max-width: 1040px; }
+  [data-vista="tenses"] #vista, [data-vista="tenses"] .barra, [data-vista="tenses"] #striscia { max-width: 760px; }
   .due { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
   .due.esercizio { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
   .lato { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; display: grid; gap: 10px; }
@@ -150,11 +151,27 @@ span.v { box-shadow: inset 0 -.62em 0 var(--ev-verbo); }
 .gruppo > h2 { font: 700 24px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
 .gruppo > .intro { margin-bottom: 4px; color: var(--testo-2); font-size: 16px; }
 .regola { scroll-margin-top: 68px; }
-.regola .domanda-k { color: var(--testo-2); font-size: 15px; font-weight: 600; }
+/* la riga di una regola: titolo a sinistra, i due comandi piccoli a destra; chiusa, la regola è alta quanto questa riga (44 px, come l'anello accanto).
+   Con un titolo lungo il titolo va a capo accanto ai comandi; se non c'è posto nemmeno così i comandi scendono sotto, a destra */
+.regola > .corpo { padding: 0 0 10px; }
+.regola-testa { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 8px; min-height: 44px; }
+.regola h3 { flex: 1 1 7.5rem; min-width: 0; padding: 4px 0; font: 600 20px/1.15 "Barlow", system-ui, sans-serif; }
+.regola h3 .mono { margin-right: 8px; font-size: 13px; }
+.comandi { display: flex; flex: none; align-items: center; gap: 2px; margin-right: -4px; }
+/* un comando è un bersaglio di 44 px con dentro una pillola più bassa: si tocca tutto il bersaglio, si vede la pillola */
+.comando { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; color: var(--testo); font: 600 14px/1 "Barlow", system-ui, sans-serif; white-space: nowrap; }
+.comando > span { display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 6px; border: 2px solid transparent; border-radius: 16px; text-transform: capitalize; }
+.comando.pieno > span { padding: 0 11px; border-color: var(--testo); background: var(--carta); }
+.comando[aria-expanded="true"] > span { background: var(--accento); border-color: var(--accento); color: var(--su-accento); }
+.comando .ic { width: 18px; height: 18px; transition: transform .15s; }
+.comando[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.comando:not(.pieno)[aria-expanded="true"] > span { padding: 0 6px 0 10px; }
+/* sugli schermi più stretti del comando della regola resta la freccia: la parola c'è ancora, per chi ascolta */
+@media (max-width: 359px) { .comando .dicitura { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .comando:not(.pieno) > span, .comando:not(.pieno)[aria-expanded="true"] > span { padding: 0 5px; } }
+/* la domanda della forma ricca ha il rango dei titoletti dei casi: sotto il titolo della regola, sopra formula ed esempi */
+.regola .domanda-k { color: var(--testo); font: 600 17px/1.25 "Barlow", system-ui, sans-serif; }
 .regola .domanda-k .mini { display: block; margin-top: 4px; }
 .regola .domanda-k svg { display: block; width: 180px; max-width: 100%; height: auto; }
-.regola h3 { font: 600 19px/1.2 "Barlow", system-ui, sans-serif; padding-top: 2px; }
-.regola h3 .mono { margin-right: 8px; font-size: 13px; }
 .regola .corpo > .en { display: block; }
 .regola .anteprima { color: var(--testo-2); font-size: 17px; line-height: 1.45; }
 .piena { padding: 12px 0 4px; margin-top: 6px; border-top: 1px dashed var(--contorno); }
@@ -286,9 +303,13 @@ span.v { box-shadow: inset 0 -.62em 0 var(--ev-verbo); }
 .teoria .ok { font-weight: 700; }
 .teoria del { color: var(--testo-2); }
 .teoria .small, .teoria .gl, .teoria figcaption { font-size: .9em; color: var(--testo-2); }
-.teoria .uses { list-style: none; padding: 0; display: grid; gap: 12px; }
-.teoria .uses li { display: grid; gap: 2px; }
-.teoria .uses .k { color: var(--testo-2); font: 600 15px/1.4 "Barlow", system-ui, sans-serif; }
+/* i casi di una regola e le domande della sintesi: ogni caso comincia con il suo titoletto, in inchiostro pieno e staccato da ciò che lo precede.
+   Rango: sotto il titolo della regola (20 px), sopra formule ed esempi */
+.teoria .uses { list-style: none; padding: 0; display: grid; gap: 16px; }
+.teoria .uses li { display: grid; gap: 4px; }
+.teoria .uses li + li { padding-top: 14px; border-top: 1px solid var(--linea); }
+.teoria .uses .k { color: var(--testo); font: 600 18px/1.25 "Barlow", system-ui, sans-serif; }
+.teoria .uses .k .mini { display: block; margin-top: 6px; }
 .teoria .eg { display: block; margin-top: 4px; padding: 1px 0 1px 11px; border-left: 3px solid var(--linea); }
 .teoria .tbl, .teoria figure { margin: 0; overflow-x: auto; border: 1px solid var(--contorno); border-radius: 8px; background: var(--carta); }
 .teoria table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .92em; overflow-wrap: normal; }
@@ -336,8 +357,82 @@ span.v { box-shadow: inset 0 -.62em 0 var(--ev-verbo); }
 .suoni li, .elenco .suoni li { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; }
 .suoni .ipa { white-space: normal; color: var(--testo); }
 .varieta { padding: 1px 7px; border: 1px solid var(--contorno); border-radius: 6px; color: var(--testo-2); font: 500 12px/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace; text-transform: uppercase; }
+.varieta.altra { border-color: var(--accento); background: var(--accento); color: var(--su-accento); }   /* una varietà che non è la britannica: si deve vedere subito */
+.varieta-riga { min-height: 32px; margin-bottom: -8px; }
+.varieta-riga .i { margin: -6px 0; }
 .senso { display: grid; gap: 2px; }
 .senso .en { font-size: 18px; line-height: 1.4; }
 .nota { font-size: 15px; color: var(--testo-2); }
 .lezioni { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 @media (prefers-reduced-motion: no-preference) { .scelta, .tasto, .btn { transition: background-color .12s, color .12s; } }
+
+/* ---------- Tenses: i dodici tempi. Stretta: un tempo alla volta, i quattro aspetti sono fermate di una linea. Da 1100 px, con "All": la griglia tempi per aspetti ---------- */
+.alla-regola .cresce { display: grid; gap: 1px; }
+.una-linea .alla-regola { margin-top: 10px; }
+.alla-regola .tenue { font-weight: 400; font-size: 14px; }
+.t-comandi { display: grid; gap: 8px; }
+.t-comandi .riga > .i { margin-right: -6px; }
+.t-passivo { padding-left: 12px; border-left: 4px solid var(--testo); font-size: 16px; line-height: 1.4; }
+.t-segni { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 16px; }
+.t-segni li { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; }
+.t-segni .tl svg { width: 46px; }
+.tl svg { display: block; width: 240px; max-width: 100%; height: auto; overflow: visible; }
+.tl path { fill: none; stroke-linecap: round; }
+.tl text { font: 500 9px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+.t-asse { stroke: var(--testo-2); stroke-width: 1.4; }
+.tl .t-punta { fill: var(--testo-2); }
+.t-ora { stroke: var(--segnale); stroke-width: 1.4; stroke-dasharray: 3 3; stroke-linecap: butt; }
+.t-ora-testo { fill: var(--segnale); }
+.t-barra { stroke: var(--verbo); stroke-width: 5; }
+.t-onda { stroke: var(--verbo); stroke-width: 2.6; }
+.t-piano { stroke: var(--aus); stroke-width: 1.6; stroke-dasharray: 2 3; stroke-linecap: butt; }
+.t-arco { stroke: var(--aus); stroke-width: 1.8; }
+.t-durata { stroke: var(--aus); stroke-width: 1.4; stroke-linecap: butt; }
+.t-riferimento { stroke: var(--aus); stroke-width: 3.2; }
+.tl .t-aus-pieno { fill: var(--aus); }
+.t-aus-testo { fill: var(--aus); }
+.t-x { stroke: var(--testo); stroke-width: 2.6; }
+
+.tempi { display: grid; gap: 26px; }
+.t-angolo, .t-riga { display: none; }
+.t-tempo { display: grid; }
+.t-col { display: flex; align-items: center; gap: 11px; min-height: 44px; font: 700 30px/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.t-col .anello { margin-left: 11px; border-color: var(--blu); }
+.t-cella::before { background: var(--testo); }
+.t-cella.prima::before { top: -11px; }
+.t-cella.ultima::before { bottom: calc(100% - 22px); }
+.t-cella > .corpo { padding: 6px 0 22px; gap: 6px; }
+.t-nome { font: 700 26px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; padding-top: 4px; }
+.t-nota { color: var(--testo-2); font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .04em; }
+.t-formula { color: var(--testo); font-size: 15px; }
+.en.t-forma { font-size: 24px; line-height: 1.35; font-weight: 500; }
+.t-usi { list-style: none; display: grid; gap: 14px; margin-top: 6px; }
+.t-usi li { display: grid; gap: 5px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.t-usi .k { font: 600 17px/1.25 "Barlow", system-ui, sans-serif; }
+.t-usi .eg { display: block; padding: 1px 0 1px 11px; border-left: 3px solid var(--linea); font-size: 19px; line-height: 1.45; }
+.t-segnali { display: grid; gap: 2px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--contorno); }
+.t-segnali .en { font-size: 17px; line-height: 1.7; }
+.t-avviso { color: var(--testo-2); font: italic 16px/1.4 "Newsreader", Georgia, "Times New Roman", serif; }
+.t-rimando { gap: 4px; font-size: 15px; }
+.t-rimando .ic { width: 18px; height: 18px; }
+@media (min-width: 1100px) {
+  [data-vista="tenses"]:has(.tempi[data-fuoco="all"]) :is(#vista, .barra, #striscia) { max-width: 1240px; }
+  [data-vista="tenses"] #vista > :not(.tempi) { max-width: 728px; }
+  /* la griglia: una colonna per le righe degli aspetti, poi un tempo per colonna; le celle si dispongono colonna per colonna e ogni aspetto resta su una riga */
+  .tempi[data-fuoco="all"] { grid-template-columns: 126px repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); grid-auto-flow: column; gap: 12px; }
+  .tempi[data-fuoco="all"] .t-angolo { display: block; }
+  .tempi[data-fuoco="all"] .t-riga { display: grid; align-content: start; gap: 4px; padding: 14px 0 0; }
+  .t-riga b { font: 700 23px/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; overflow-wrap: normal; }
+  .t-riga span { color: var(--testo-2); font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  .tempi[data-fuoco="all"] .t-tempo { display: contents; }
+  .tempi[data-fuoco="all"] .t-col { position: relative; }
+  .tempi[data-fuoco="all"] .t-col::before { content: ""; position: absolute; left: -12px; right: 0; top: 19px; height: 6px; background: var(--testo); }
+  .tempi[data-fuoco="all"] #tempi-past .t-col::before { left: 22px; }
+  .tempi[data-fuoco="all"] .t-col > * { position: relative; z-index: 1; }
+  .tempi[data-fuoco="all"] .t-col span:last-child { padding: 0 10px; margin-left: -10px; background: var(--fondo); }
+  .tempi[data-fuoco="all"] .t-cella { display: block; }
+  .tempi[data-fuoco="all"] .t-cella::before, .tempi[data-fuoco="all"] .t-cella > .anello, .tempi[data-fuoco="all"] .t-nota { display: none; }
+  .tempi[data-fuoco="all"] .t-cella > .corpo { height: 100%; align-content: start; padding: 12px 14px 8px; background: var(--carta); border: 2px solid var(--testo); border-radius: 10px; }
+  .tempi[data-fuoco="all"] .en.t-forma { font-size: 22px; }
+  .tempi[data-fuoco="all"] .t-usi .eg { font-size: 18px; }
+}

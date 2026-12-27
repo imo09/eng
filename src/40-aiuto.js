@@ -58,6 +58,20 @@ const AIUTO = {
     breve: 'All the words, sounds and irregular verbs of the lessons in one list, with search. In lessons and exercises, tap a word with a dotted underline to see its card.',
     come: 'Each word appears once, with its sounds and meanings together, even when more than one lesson has it. The numbers on the right open its lessons. Unless the label says American, sounds are in British English, written in the International Phonetic Alphabet.'
   },
+  britannico: {
+    titolo: 'British English',
+    breve: 'The app follows British English: spelling, words and sounds. What belongs to another variety always carries its label, such as American.',
+    come: 'In Words the British sound comes first. A sound with no label is British. A word or a meaning that is mainly British says so in its description, and American spellings are given in the notes.',
+    esempio: 'maths: British /m\u00e6\u03b8s/, then American /m\u00e6\u03b8/. honour: the note gives the American spelling, honor.',
+    attenzione: 'In the exercises both -ise and -ize are accepted, as in realise and realize.'
+  },
+  tempi: {
+    titolo: 'Tenses timeline',
+    breve: 'All twelve tenses in one view: form, uses with a timeline and examples, and signal words. Active and Passive switch the voice.',
+    serve: 'To look up a tense at any moment: the icon with the timeline, next to the Settings, opens it from every screen, and Back returns to where you were.',
+    come: 'Time chooses Past, Present or Future, or All. On a wide screen All is a grid: time across, aspect down. Rule opens the rule of that tense in its lesson.',
+    attenzione: 'Some passive forms are rare: the note under the examples says which form is normally used instead.'
+  },
 
   sync: {
     titolo: 'Sync with Dropbox',

@@ -2,7 +2,7 @@
   "name": "eng",
   "short_name": "eng",
   "description": "English grammar: theory, words and typed exercises, lesson by lesson",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "lang": "en",
   "dir": "ltr",
   "id": "./",
