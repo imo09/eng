@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Niente dalla rete (Buona prassi B28), tranne Dropbox quando c'è la sua chiave: la pagina esegue solo il proprio codice, riconosciuto dall'impronta che la build scrive qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OMHC+2lIMNSta8WXCQXzxxvxsGLVQROObt4o7hDWeII=' 'sha256-R/af4mup19KSYEqacyJd+86O/uFEduIPMLalnzCHIGg='; style-src 'sha256-2U6I8IJaVyk7SH+EqeJoHKXC9QTNYh1DWZNLpcZA6X8='; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OMHC+2lIMNSta8WXCQXzxxvxsGLVQROObt4o7hDWeII=' 'sha256-khFxai4Fk1AlEz2j7tU3TVuNMpzOhsT0kGKl120lQOo='; style-src 'sha256-T9oJ015p7JC62biCR348RrFzyF9L9kkt/vYWbYr/Vqw='; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>eng</title>
 <meta name="description" content="English grammar: theory, words and typed exercises, lesson by lesson">
 <meta name="theme-color" content="#EEF2F6">
@@ -339,7 +339,13 @@ select.casella { appearance: auto; font-size: 16px; }
 .teoria > * { min-width: 0; }
 .teoria p, .teoria ul, .teoria ol { margin: 0; }
 .teoria h4 { margin: 6px 0 0; font: 600 16px/1.3 "Space Grotesk", system-ui, sans-serif; }
-.teoria { --mark: var(--testo); --muted: var(--testo-2); --sig: var(--segnale); --aux: var(--aus); --verb: var(--verbo); --line: var(--linea); }   /* i nomi usati dai disegni delle mini timeline */
+/* I nomi usati dai disegni delle lezioni (timeline, schemi a riquadri): ognuno rimanda a un ruolo dei temi.
+   Un nome che manca qui lascia il disegno nero su nero: la prova "disegni" in eng-motore.test.mjs li confronta con i dati. */
+.teoria { --mark: var(--testo); --fg: var(--testo); --muted: var(--testo-2); --sig: var(--segnale); --sig-bg: var(--segnale-fondo); --aux: var(--aus); --verb: var(--verbo); --line: var(--linea);
+  --surface: var(--carta); --head: var(--fondo); --w1: var(--tinta); --w2: var(--ok-fondo); --w3: var(--segnale-fondo); }
+/* i caratteri scritti nei disegni sono quelli delle schede di partenza: qui diventano quelli dell'app */
+.teoria svg [font-family^="Familjen"] { font-family: "Space Grotesk", system-ui, sans-serif; }
+.teoria svg [font-family^="Source Serif"] { font-family: Georgia, "Times New Roman", serif; }
 .teoria svg { display: block; width: 220px; max-width: 100%; height: auto; }
 .teoria .mini svg, .teoria td svg { width: 160px; }
 .teoria figure { padding: 12px; }
@@ -502,7 +508,7 @@ function applicaTema(nuovo) {
   <svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><circle class="cerchio" cx="32" cy="32" r="22" pathLength="100" transform="rotate(-90 32 32)"/></svg>
   <span class="nome-app">eng</span>
   <button type="button" class="avvio-entra">Tap to continue</button>
-  <p class="avvio-piede"><span class="mono">version 0.3.0</span><b>nautargo</b></p>
+  <p class="avvio-piede"><span class="mono">version 0.3.1</span><b>nautargo</b></p>
 </div>
 <script>
 // ---- dati/lezioni.js ----
@@ -768,7 +774,7 @@ function datiDaParte() { try { return localStorage.getItem(CHIAVE_DA_PARTE); } c
 
 // pacchetto(dati) -> il testo del file .json da scaricare: si legge anche fuori dall'app
 function pacchetto(dati, quando = new Date()) {
-  return JSON.stringify({ app: 'eng', versione: '0.3.0', esportato: quando.toISOString(), dati }, null, 2);
+  return JSON.stringify({ app: 'eng', versione: '0.3.1', esportato: quando.toISOString(), dati }, null, 2);
 }
 
 // apriPacchetto(testo) -> i dati contenuti, controllati. Se il file non va bene lancia un errore il cui messaggio dice perché,
@@ -1522,7 +1528,7 @@ function vistaImpostazioni() {
 
     // versione e firma in fondo (R2, R7): lo stesso numero della schermata di avvio, perché arriva dalla stessa fonte (R11).
     // Se una versione nuova aspetta, qui resta il pulsante per passarci anche dopo che l'avviso è andato via (R9).
-    el('footer.piede', {}, el('span', { testo: 'eng' }), el('span.mono', { id: 'versione', testo: 'version 0.3.0' }), el('b', { testo: 'nautargo' }),
+    el('footer.piede', {}, el('span', { testo: 'eng' }), el('span.mono', { id: 'versione', testo: 'version 0.3.1' }), el('b', { testo: 'nautargo' }),
       aggiorna && el('button.btn', { type: 'button', id: 'aggiorna', testo: 'Update to the new version', onclick: aggiorna }))
   ];
 }
@@ -1800,7 +1806,7 @@ let aggiorna = null;   // quando una versione nuova è pronta: la funzione che c
 function servizio() {
   // dopo un aggiornamento chiesto da qui, la pagina ricaricata lo conferma
   try {
-    if (sessionStorage.getItem('eng-aggiornata')) { sessionStorage.removeItem('eng-aggiornata'); avviso('Updated to version 0.3.0'); }
+    if (sessionStorage.getItem('eng-aggiornata')) { sessionStorage.removeItem('eng-aggiornata'); avviso('Updated to version 0.3.1'); }
   } catch (e) {}
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   const sw = navigator.serviceWorker;

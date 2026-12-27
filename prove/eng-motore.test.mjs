@@ -2,7 +2,7 @@
 // I contenuti veri (dati/lezioni.js) entrano nelle prove: così si controlla anche che ogni chiave accetti se stessa.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { carica } from './carica.mjs';
+import { carica, leggi } from './carica.mjs';
 
 const MOTORE = ['../dati/lezioni.js', '20-formati.js', '25-motore.js', '30-archivio.js'];
 const m = carica(MOTORE);
@@ -77,6 +77,17 @@ test('teoria: ogni sezione ha un id unico e i rimandi interni portano a una sezi
   const ids = new Set(m('LEZIONI').flatMap(l => m('sezioniDi')(l)).map(s => s.id)), tutte = m('LEZIONI').flatMap(l => m('sezioniDi')(l));
   assert.equal(ids.size, tutte.length);
   for (const l of m('LEZIONI')) for (const [, meta] of JSON.stringify(l.parti).matchAll(/#study\/[\w-]+\/([\w-]+)/g)) assert.ok(ids.has(meta), 'rimando perso: ' + meta);
+});
+
+test('disegni: ogni colore scritto nei disegni delle lezioni è un nome che lo stile della teoria conosce', () => {
+  // un nome senza valore non dà errore: il browser riempie di nero, e riquadri e scritte spariscono
+  const regola = leggi('src/15-eng.css').match(/\n\.teoria \{ --mark:[^}]+\}/);
+  assert.ok(regola, 'in 15-eng.css manca la regola con i nomi dei disegni');
+  const noti = new Set([...regola[0].matchAll(/(--[\w-]+):/g)].map(x => x[1]));
+  const dati = leggi('dati/lezioni.js');
+  assert.deepEqual([...new Set([...dati.matchAll(/var\((--[\w-]+)/g)].map(x => x[1]))].filter(n => !noti.has(n)), [], 'nomi senza valore');
+  // nei disegni nessun colore scritto a mano: sfuggirebbe ai temi
+  assert.deepEqual([...new Set([...dati.matchAll(/(?:fill|stroke)=\\"(?!none|var\(|currentColor)([^"\\]+)/g)].map(x => x[1]))], []);
 });
 
 test('riscritture: uguale alla chiave è giusta, diversa si confronta, vuota è sbagliata', () => {

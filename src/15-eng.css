@@ -120,7 +120,13 @@ select.casella { appearance: auto; font-size: 16px; }
 .teoria > * { min-width: 0; }
 .teoria p, .teoria ul, .teoria ol { margin: 0; }
 .teoria h4 { margin: 6px 0 0; font: 600 16px/1.3 "Space Grotesk", system-ui, sans-serif; }
-.teoria { --mark: var(--testo); --muted: var(--testo-2); --sig: var(--segnale); --aux: var(--aus); --verb: var(--verbo); --line: var(--linea); }   /* i nomi usati dai disegni delle mini timeline */
+/* I nomi usati dai disegni delle lezioni (timeline, schemi a riquadri): ognuno rimanda a un ruolo dei temi.
+   Un nome che manca qui lascia il disegno nero su nero: la prova "disegni" in eng-motore.test.mjs li confronta con i dati. */
+.teoria { --mark: var(--testo); --fg: var(--testo); --muted: var(--testo-2); --sig: var(--segnale); --sig-bg: var(--segnale-fondo); --aux: var(--aus); --verb: var(--verbo); --line: var(--linea);
+  --surface: var(--carta); --head: var(--fondo); --w1: var(--tinta); --w2: var(--ok-fondo); --w3: var(--segnale-fondo); }
+/* i caratteri scritti nei disegni sono quelli delle schede di partenza: qui diventano quelli dell'app */
+.teoria svg [font-family^="Familjen"] { font-family: "Space Grotesk", system-ui, sans-serif; }
+.teoria svg [font-family^="Source Serif"] { font-family: Georgia, "Times New Roman", serif; }
 .teoria svg { display: block; width: 220px; max-width: 100%; height: auto; }
 .teoria .mini svg, .teoria td svg { width: 160px; }
 .teoria figure { padding: 12px; }
