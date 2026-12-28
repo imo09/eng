@@ -57,10 +57,25 @@ giri('sincronizzazione', async ({ t, p, contesto, ascolta, immagine }) => {
   };
   const rispondi = (p, id, giusta, t) => p.evaluate(([id, giusta, t]) => { registra(D, id, giusta, {}); if (t) D.esiti[id].t = t; return salva(); }, [id, giusta, t]);
 
+  const ciclo = p => p.evaluate(() => { const b = document.getElementById('ciclo'), r = b.getBoundingClientRect(), g = document.getElementById('ingranaggio').getBoundingClientRect(); return { stato: b.firstElementChild.dataset.ciclo, nome: b.getAttribute('aria-label'), visibile: r.width >= 44 && r.right <= innerWidth && (!g.width || r.right <= g.left + 1), destra: r.left > innerWidth / 2 }; });
+  const detto = (p, testo) => finche(p, x => [...document.querySelectorAll('.avviso')].some(a => a.textContent.includes(x)), testo);
+
+  await t.test('icona in barra: prima di collegare dice che manca Dropbox e porta alle Impostazioni', async () => {
+    await apri(p);
+    const c = await ciclo(p);
+    assert.deepEqual([c.stato, c.visibile, c.destra], ['spenta', true, true]);
+    assert.match(c.nome, /not connected/);
+    await p.click('#ciclo');
+    await detto(p, 'Dropbox is not connected');
+    await p.waitForSelector('#collega');
+  });
+
   await t.test('collegamento: PKCE senza segreto, indirizzo ripulito, primo file creato senza le preferenze', async () => {
     await apri(p);
     await rispondi(p, 'A20-2-1-1', true);
     await collegaDa(p);
+    await detto(p, 'Synced with Dropbox');
+    assert.equal((await ciclo(p)).stato, 'ok');
     assert.equal(d.chiesto.code_challenge_method, 'S256');
     assert.equal(d.chiesto.token_access_type, 'offline');
     assert.equal(d.chiesto.redirect_uri, INDIRIZZO);
@@ -70,6 +85,23 @@ giri('sincronizzazione', async ({ t, p, contesto, ascolta, immagine }) => {
     assert.equal(await p.evaluate(k => localStorage.getItem(k).includes('token'), CHIAVE), false, 'il collegamento non entra nei dati esportabili');
     await composta(p, 'Settings con Dropbox collegato');
     await immagine('eng-sync');
+  });
+
+  await t.test('icona in barra: un tocco fa un giro e lo dice; una modifica la mette in attesa; alla riapertura si allinea e lo dice', async () => {
+    await p.evaluate(() => { location.hash = ''; for (const a of document.querySelectorAll('.avviso')) a.remove(); });
+    const prima = d.chiamate.length;
+    await p.click('#ciclo');
+    await detto(p, 'Synced with Dropbox');
+    assert.ok(d.chiamate.length > prima);
+    await rispondi(p, 'A20-2-1-1', true);
+    assert.equal((await ciclo(p)).stato, 'attesa');
+    await finche(p, () => document.querySelector('#ciclo svg').dataset.ciclo === 'ok', null, 12000);
+    await immagine('eng-ciclo');
+    await p.reload();
+    await detto(p, 'Synced with Dropbox');
+    await p.evaluate(() => { location.hash = '#impostazioni'; });
+    await p.waitForSelector('#sync');
+    if (!await p.$eval('#sync', s => s.open)) await p.click('#sync > summary');
   });
 
   const altro = await p.context().browser().newContext({ viewport: p.viewportSize() });
@@ -112,6 +144,8 @@ giri('sincronizzazione', async ({ t, p, contesto, ascolta, immagine }) => {
     await p.waitForSelector('#sync .errore');
     assert.equal(d.file, '{"rotto');
     assert.match(await p.textContent('#sync .errore'), /was not changed/);
+    assert.equal((await ciclo(p)).stato, 'errore');
+    await detto(p, 'Not synced');
     await composta(p, 'Settings con errore di sincronizzazione');
     d.file = buono;
     d.guasto = 503;
@@ -123,6 +157,7 @@ giri('sincronizzazione', async ({ t, p, contesto, ascolta, immagine }) => {
     await contesto.setOffline(true);
     await finche(p, () => sync.fase === 'rete');
     assert.equal(await stato(p), 'Offline');
+    assert.equal((await ciclo(p)).stato, 'rete');
     await contesto.setOffline(false);
     await finche(p, () => sync.fase === 'fermo');
   });

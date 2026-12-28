@@ -295,8 +295,8 @@ giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
 
   await t.test('Tenses: dall\'icona nella testata, i dodici tempi attivi e passivi, il rimando alla regola, il ritorno dov\'eri', async () => {
     await a('practice/A02', '#dieci');
-    const icona = await p.$eval('#tempi', b => { const r = b.getBoundingClientRect(), g = document.getElementById('ingranaggio').getBoundingClientRect(); return [b.getAttribute('aria-label'), b.getAttribute('href'), r.width, r.height, Math.round(g.left - r.right), !!b.querySelector('svg.ic'), r.right <= innerWidth]; });
-    assert.deepEqual(icona, ['Tenses timeline', '#tenses', 44, 44, 0, true, true], 'accanto all\'ingranaggio');
+    const icona = await p.$eval('#tempi', b => { const r = b.getBoundingClientRect(), g = document.getElementById('ciclo').getBoundingClientRect(); return [b.getAttribute('aria-label'), b.getAttribute('href'), r.width, r.height, Math.round(g.left - r.right), !!b.querySelector('svg.ic'), r.right <= innerWidth]; });
+    assert.deepEqual(icona, ['Tenses timeline', '#tenses', 44, 44, 0, true, true], 'accanto alla sincronizzazione');
     await composta(p, 'Practice con le due icone nella testata');
     await p.click('#tempi');
     await p.waitForSelector('.t-cella');

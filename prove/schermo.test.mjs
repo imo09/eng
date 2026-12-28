@@ -110,7 +110,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.deepEqual(firme, [['nautargo', 600], ['nautargo', 600]]);
     await vai(p, 'impostazioni');
     await composta(p, 'impostazioni');
-    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.sezione-riassunto')].map(r => [r.textContent, r.scrollWidth <= r.clientWidth])), [['Theme: automatic', true], ['Icons on', true], ['Not set up yet', true], [await p.evaluate(() => riassuntoDati(D)), true]], 'i riassunti stanno nella riga');
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.sezione-riassunto')].map(r => [r.textContent, r.scrollWidth <= r.clientWidth])), [['Theme: automatic', true], ['Icons on', true], [CONF.dropbox ? 'Off' : 'Not set up yet', true], [await p.evaluate(() => riassuntoDati(D)), true]], 'i riassunti stanno nella riga');
     if (largo === 390 && tema === 'scuro') { await pausa(300); await immagine('impostazioni'); }
     await p.click('#indietro');
     await finche(p, () => location.hash === '');

@@ -48,6 +48,8 @@ Le parole nuove entrano da sole in Words e diventano toccabili nei testi. Se una
 
 ## Accendere la sincronizzazione
 
+Accesa dalla 0.5.0: la chiave è in `versione.json`. L'icona con le due frecce in barra (`iconaCiclo`, `statoCiclo`, `toccaCiclo`) dice lo stato, con un tocco fa un giro e un avviso ne dice l'esito; all'apertura l'esito del primo giro si dice una volta. I passi qui sotto servono solo per rifare la chiave.
+
 1. Nella console sviluppatori di Dropbox: Create app, Scoped access, App folder.
 2. Permissions: `files.content.read` e `files.content.write`, poi salvare.
 3. Settings, OAuth 2, Redirect URIs: l'indirizzo esatto dell'app, barra finale compresa (`https://eng.nautargo.com/`). Lasciare attivo Allow public clients.
@@ -102,7 +104,7 @@ L'identità di una frase è la sua posizione (lezione, blocco, esercizio, posto)
 5. Esercizi sui vocaboli: previsti più avanti, i dati ci sono già.
 6. Try: non tutte le regole hanno frasi semplici adatte (vedi il conto stampato da `node tools/controlla-prove.mjs`); quelle senza si segnano lette a mano. Gli alberi di Decide ci sono per A01, A02, A03, A07, A08, A17.
 7. Spiegazioni "Why": ci sono per 1197 frasi, nelle lezioni che le hanno (A16, A17, A18, A20).
-8. Sincronizzazione: provata con un Dropbox finto (`prove/eng-sync-schermo.test.mjs`), non ancora con uno vero, perché manca la chiave. Da provare anche il ritorno da Dropbox nell'app installata su iPhone e iPad.
+8. Sincronizzazione: provata con un Dropbox finto (`prove/eng-sync-schermo.test.mjs`), non ancora con uno vero. Da provare anche il ritorno da Dropbox nell'app installata su iPhone e iPad.
 9. La 0.4.1 è provata in Chromium (Playwright), non ancora su un telefono vero: da guardare lì la schermata di avvio (il punto che compariva all'inizio dell'animazione non si è potuto riprodurre in Chromium: è stato tolto alla radice, ma va visto in Safari), la fascia rossa del marchio e gli evidenziatori del tema scuro.
 10. Tenses: quattro passivi (past perfect continuous, present perfect continuous, future continuous, future perfect continuous) non hanno il rimando a una regola, perché le lezioni non li trattano. Le linee del tempo del passivo sono quelle dell'attivo. Le icone in `icone/` restano quelle chiare su carta.
 11. British English: le etichette delle varietà riguardano i suoni; parole e grafie di altre varietà sono segnalate a parole nei testi delle voci ("US criticize", "American spelling: honor"), come nelle fonti, non con un'etichetta a parte.

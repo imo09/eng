@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Niente dalla rete (Buona prassi B28), tranne Dropbox quando c'è la sua chiave: la pagina esegue solo il proprio codice, riconosciuto dall'impronta che la build scrive qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OMHC+2lIMNSta8WXCQXzxxvxsGLVQROObt4o7hDWeII=' 'sha256-wZnz+U+GRTrCx93+w78n/m3SWI35QTKsRqLiJpBstVg='; style-src 'sha256-WcjT2uMtAWmHXkqL+1z6Aq+G13XaZOGiv9G8UhmGuCU='; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OMHC+2lIMNSta8WXCQXzxxvxsGLVQROObt4o7hDWeII=' 'sha256-TpZ7cdb50OZKKcp6Lhlr7Q26tzHpRTY4P5xC7nQH+7c='; style-src 'sha256-Vl+t3waFRe+zTtPP1wM1hmKIKhJdazBNYB/TkaSQn4o='; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://api.dropboxapi.com https://content.dropboxapi.com; base-uri 'none'; form-action 'none'">
 <title>eng</title>
 <meta name="description" content="English grammar: theory, words and typed exercises, lesson by lesson">
 <meta name="theme-color" content="#F4F5F1">
@@ -131,6 +131,17 @@ button, summary, a { cursor: pointer; }
 .marchio svg { display: block; height: 36px; width: auto; }
 .fascia { fill: var(--marchio-fascia); }
 .tratto { fill: none; stroke: var(--testo); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- icona della sincronizzazione in barra: due frecce in cerchio e un bollo con il segno dello stato ---------- */
+.ciclo { width: 26px; height: 26px; }
+.ciclo-bollo { fill: var(--testo-2); stroke: var(--fondo); stroke-width: 1.6; }
+.ciclo-segno { stroke: var(--fondo); stroke-width: 1.7; }
+[data-ciclo="ok"] .ciclo-bollo { fill: var(--ok); }
+[data-ciclo="errore"] .ciclo-bollo { fill: var(--no); }
+[data-ciclo="attesa"] .ciclo-bollo { fill: var(--fondo); stroke: var(--testo); r: 3.6px; }
+[data-ciclo="giro"] .ciclo-giro { transform-origin: 12px 12px; animation: ciclo 1.1s linear infinite; }
+@keyframes ciclo { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-ciclo="giro"] .ciclo-giro { animation: none; } }
 
 /* ---------- striscia fissa sotto la barra (Regola R10): ciò che non deve sparire da solo ---------- */
 #striscia:empty { display: none; }
@@ -754,6 +765,7 @@ function applicaTema(nuovo) {
     <a class="bi" id="indietro" href="#" aria-label="Back" hidden></a>
     <h1 class="nome-app" id="titolo">eng</h1>
     <a class="bi" id="tempi" href="#tenses" aria-label="Tenses timeline"></a>
+    <button type="button" class="bi" id="ciclo" hidden></button>
     <a class="bi" id="ingranaggio" href="#impostazioni" aria-label="Settings"></a>
   </div>
   <div id="striscia" role="alert"></div>
@@ -775,7 +787,7 @@ function applicaTema(nuovo) {
 <div id="avvio">
   <span class="nome-app marchio" role="img" aria-label="eng"><svg viewBox="8 20 164 96" aria-hidden="true"><g transform="rotate(-4 90 56)"><rect class="fascia" x="14" y="31" width="150" height="50" rx="5"/></g><path class="tratto" d="M22 64 C36 62 50 54 48 46 C46 37 31 38 29 52 C27 64 36 71 46 70 C56 69 62 60 66 50 C68 45 73 42 74 46 C75 52 71 62 69 70 C72 58 81 43 91 43 C101 43 96 58 95 64 C94 70 100 71 105 67 C108 65 110 61 111 56 C114 41 131 39 136 47 C131 39 114 41 111 56 C108 67 115 72 123 68 C131 64 135 55 136 47 C135 60 134 82 131 96 C128 110 113 110 111 100 C109 90 129 82 153 68"/></svg><span class="sv">eng</span></span>
   <button type="button" class="avvio-entra">Tap to continue</button>
-  <p class="avvio-piede"><span class="mono">version 0.4.1</span><b>nautargo</b></p>
+  <p class="avvio-piede"><span class="mono">version 0.5.0</span><b>nautargo</b></p>
 </div>
 <script>
 // ---- dati/lezioni.js ----
@@ -1289,7 +1301,7 @@ function datiDaParte() { try { return localStorage.getItem(CHIAVE_DA_PARTE); } c
 
 // pacchetto(dati) -> il testo del file .json da scaricare: si legge anche fuori dall'app
 function pacchetto(dati, quando = new Date()) {
-  return JSON.stringify({ app: 'eng', versione: '0.4.1', esportato: quando.toISOString(), dati }, null, 2);
+  return JSON.stringify({ app: 'eng', versione: '0.5.0', esportato: quando.toISOString(), dati }, null, 2);
 }
 
 // apriPacchetto(testo) -> i dati contenuti, controllati. Se il file non va bene lancia un errore il cui messaggio dice perché,
@@ -1395,7 +1407,7 @@ const AIUTO = {
     breve: 'Keeps your answers, marks and sections read the same on all your devices, through a file in your Dropbox.',
     serve: 'To start on the phone and go on with the tablet without exporting and importing copies.',
     come: 'Tap Connect on each device and allow the app on the Dropbox page. After that it syncs by itself: when the app opens, a few seconds after a change, and when the network is back. For every sentence the most recent answer stays.',
-    opzioni: 'Sync now: does it at once. Disconnect: this device stops syncing; the answers stay here and in the file.',
+    opzioni: 'The two arrows at the top show the state: a tick when everything is synced, a ring when changes are waiting, a dash when you are offline, an exclamation mark when something is wrong. Tap them to sync at once. Sync now: does the same. Disconnect: this device stops syncing; the answers stay here and in the file.',
     attenzione: 'The app sees only its own folder in your Dropbox. Theme and other preferences stay on each device. After an import with Replace, the answers that are on Dropbox come back at the next sync. "Not set up yet" means that this copy of the app has no Dropbox key.'
   },
 
@@ -1480,6 +1492,15 @@ const ICONE = {
 function icona(nome) {
   const stampo = document.createElement('template');
   stampo.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[nome]}"/></svg>`;
+  return stampo.content.firstChild;
+}
+
+// Icona della sincronizzazione: due frecce in cerchio e un bollo che dice lo stato con un segno, mai solo con il colore.
+// 'spenta' (+), 'giro' (gira, tre punti), 'ok' (spunta), 'attesa' (anello vuoto), 'rete' (trattino), 'errore' (punto esclamativo)
+const SEGNI_CICLO = { spenta: 'M18.5 16.3v4.4M16.3 18.5h4.4', giro: 'M16.4 18.5v.01M18.5 18.5v.01M20.6 18.5v.01', ok: 'M16.4 18.7l1.5 1.5l2.7-3.2', attesa: '', rete: 'M16.4 18.5h4.2', errore: 'M18.5 15.9v3M18.5 21v.01' };
+function iconaCiclo(stato) {
+  const stampo = document.createElement('template');
+  stampo.innerHTML = `<svg class="ic ciclo" viewBox="0 0 24 24" aria-hidden="true" data-ciclo="${stato}"><path class="ciclo-giro" d="M4.5 9.3A8 8 0 0 1 18.9 8M19 3.8V8h-4.2M19.5 14.7A8 8 0 0 1 5.1 16M5 20.2V16h4.2"/><circle class="ciclo-bollo" cx="18.5" cy="18.5" r="5.2"/><path class="ciclo-segno" d="${SEGNI_CICLO[stato]}"/></svg>`;
   return stampo.content.firstChild;
 }
 
@@ -2359,7 +2380,7 @@ function vistaImpostazioni() {
 
     // versione e firma in fondo (R2, R7): lo stesso numero della schermata di avvio, perché arriva dalla stessa fonte (R11).
     // Se una versione nuova aspetta, qui resta il pulsante per passarci anche dopo che l'avviso è andato via (R9).
-    el('footer.piede', {}, el('span', { testo: 'eng' }), el('span.mono', { id: 'versione', testo: 'version 0.4.1' }), el('b', { testo: 'nautargo' }),
+    el('footer.piede', {}, el('span', { testo: 'eng' }), el('span.mono', { id: 'versione', testo: 'version 0.5.0' }), el('b', { testo: 'nautargo' }),
       aggiorna && el('button.btn', { type: 'button', id: 'aggiorna', testo: 'Update to the new version', onclick: aggiorna }))
   ];
 }
@@ -2432,7 +2453,7 @@ function applicaImportazione(nuovi, sostituisci) {
 // Quando: all'avvio, 5 secondi dopo una modifica, al ritorno della rete, tornando sull'app dopo almeno un minuto.
 // Un file su Dropbox che non si legge non viene mai sovrascritto. Se due dispositivi caricano insieme, il secondo scarica di nuovo e riunisce.
 
-const DROPBOX = { chiave: '', api: 'https://api.dropboxapi.com', file: 'https://content.dropboxapi.com/2/files/', accesso: 'https://www.dropbox.com/oauth2/authorize', nome: '/eng-dati.json' };
+const DROPBOX = { chiave: '4ogphxfne1dijgz', api: 'https://api.dropboxapi.com', file: 'https://content.dropboxapi.com/2/files/', accesso: 'https://www.dropbox.com/oauth2/authorize', nome: '/eng-dati.json' };
 const ATTESA = 5000, SCADENZA = 30000, RIPROVA_MIN = 60000, RIPROVA_MAX = 900000, FERMO_DA = 60000;
 const CHIAVE_DROPBOX = 'eng-dropbox', CHIAVE_RITORNO = 'eng-dropbox-attesa';
 
@@ -2441,6 +2462,7 @@ const memoria = {   // il collegamento sta fuori dai dati dell'app: non finisce 
   scrivi(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 let sync = { fase: 'fermo', errore: '' };   // fase: 'fermo' | 'giro' | 'rete' | 'errore'
+let giroChiesto = '';   // chi aspetta di sapere com'è andata: 'tocco' (un pulsante), 'apertura' (il primo giro), '' nessuno
 let giroInCorso = null, timerGiro = null, attesaGuasto = 0, firmaInviata = '', generazione = 0;
 
 class Guasto extends Error { constructor(tipo, messaggio, attendi = 0) { super(messaggio); this.tipo = tipo; this.attendi = attendi; } }
@@ -2462,14 +2484,58 @@ function riassuntoSync() {
 }
 function statoSync(fase, errore = '') {
   sync = { fase, errore };
+  segnaCiclo();
   if (percorso()[0] === 'impostazioni' && !document.querySelector('dialog[open]')) disegna();
 }
+
+// ---------- icona in barra ----------
+// statoCiclo() -> [stato dell'icona, frase]: la stessa frase sta nell'etichetta dell'icona e nelle Impostazioni
+function statoCiclo() {
+  if (!collegato()) return sync.fase === 'errore' ? ['errore', sync.errore] : ['spenta', 'Dropbox is not connected: your answers stay on this device.'];
+  if (sync.fase === 'giro') return ['giro', 'Syncing with Dropbox.'];
+  if (sync.fase === 'rete') return ['rete', 'You are offline: changes wait here and leave when the network is back.'];
+  if (sync.fase === 'errore') return ['errore', sync.errore];
+  if (timerGiro) return ['attesa', 'New changes: they leave in a few seconds.'];
+  return ['ok', riassuntoSync() + '.'];
+}
+function segnaCiclo() {
+  const pulsante = document.getElementById('ciclo'), [stato, frase] = statoCiclo();
+  pulsante.hidden = !syncPossibile() || !D;
+  const vecchia = pulsante.firstElementChild;
+  if (!vecchia || vecchia.dataset.ciclo !== stato) pulsante.replaceChildren(iconaCiclo(stato));
+  pulsante.title = 'Sync: ' + frase;
+  pulsante.setAttribute('aria-label', 'Sync: ' + frase);
+}
+// un tocco: collegata fa un giro e dice com'è andata, altrimenti porta dove ci si collega
+function toccaCiclo() {
+  if (collegato()) { chiediGiro(); return; }
+  sezioniAperte.add('sync');
+  if (percorso()[0] === 'impostazioni') disegna(); else location.hash = '#impostazioni';
+  avviso('Dropbox is not connected');
+  setTimeout(() => { const s = document.getElementById('sync'); if (s) s.scrollIntoView({ block: 'center' }); }, 60);
+}
+function chiediGiro() {
+  giroChiesto = 'tocco';
+  if (navigator.onLine !== false) avviso('Syncing with Dropbox');
+  return giraSync();
+}
+// alla fine di un giro: chi lo ha chiesto lo sa sempre; all'apertura si dice solo se è andato bene o se c'è da fare qualcosa
+function diEsito() {
+  const chi = giroChiesto;
+  giroChiesto = '';
+  if (!chi) return;
+  for (const a of document.querySelectorAll('.avviso:not(.con-azione)')) if (/^Syncing/.test(a.textContent)) a.remove();
+  if (sync.fase === 'fermo') avviso('Synced with Dropbox');
+  else if (sync.fase === 'rete') { if (chi === 'tocco') avviso('Offline: sync waits'); }
+  else if (sync.fase === 'errore') avviso('Not synced: see Settings', { durata: 6 });
+}
+
 function sezioneSync() {
   return sezione('sync', 'Sync', riassuntoSync(),
     el('div.riga', {}, el('span.etichetta', { testo: 'Dropbox' }), info('sync'), el('span.cresce'),
       syncPossibile() && !collegato() && el('button.btn', { type: 'button', id: 'collega', testo: 'Connect', onclick: collega })),
     collegato() && el('div.azioni', {},
-      el('button.btn', { type: 'button', id: 'sincronizza', testo: 'Sync now', onclick: () => giraSync() }),
+      el('button.btn', { type: 'button', id: 'sincronizza', testo: 'Sync now', onclick: chiediGiro }),
       el('button.btn', { type: 'button', id: 'scollega', testo: 'Disconnect', onclick: scollega })),
     sync.errore && el('p.errore', { role: 'status', testo: sync.errore }));
 }
@@ -2542,13 +2608,13 @@ async function scambio(mia) {
   }
   throw new Guasto('attesa', 'Another device is writing on Dropbox. The app tries again soon.');
 }
-function programma(fra) { clearTimeout(timerGiro); timerGiro = setTimeout(giraSync, fra); }
+function programma(fra) { clearTimeout(timerGiro); timerGiro = setTimeout(giraSync, fra); segnaCiclo(); }
 function giraSync() {
   if (!D || !collegato()) return Promise.resolve();
   if (giroInCorso) return giroInCorso;
   clearTimeout(timerGiro);
   timerGiro = null;
-  if (navigator.onLine === false) { statoSync('rete'); return Promise.resolve(); }
+  if (navigator.onLine === false) { statoSync('rete'); diEsito(); return Promise.resolve(); }
   const mia = generazione;
   statoSync('giro');
   giroInCorso = scambio(mia).then(() => {
@@ -2561,7 +2627,7 @@ function giraSync() {
     if (e.tipo === 'scaduto') { dimentica(); statoSync('errore', e.message); return; }
     if (e.tipo === 'rete' || e.tipo === 'attesa') { attesaGuasto = Math.min(RIPROVA_MAX, attesaGuasto ? attesaGuasto * 2 : RIPROVA_MIN); programma(Math.max(attesaGuasto, e.attendi)); }
     if (e.tipo === 'rete') statoSync('rete'); else statoSync('errore', e.tipo ? e.message : 'The sync did not work. Try again.');
-  }).finally(() => { if (mia === generazione) giroInCorso = null; });
+  }).finally(() => { if (mia === generazione || !collegato()) { giroInCorso = null; diEsito(); segnaCiclo(); } });
   return giroInCorso;
 }
 // la chiama salva() dopo ogni salvataggio: un giro parte solo se sono cambiati risposte, segni o letture, non le preferenze
@@ -2594,19 +2660,22 @@ function ritornoDaDropbox() {
       if (mia !== generazione) return;
       if (!c.rinnovo || !memoria.scrivi(CHIAVE_DROPBOX, c)) throw new Guasto('errore', '');
       avviso('Dropbox connected');
+      giroChiesto = 'tocco';
       return giraSync();
-    }).catch(() => { if (mia === generazione) statoSync('errore', 'The connection did not work. Try again.'); });
+    }).catch(() => { if (mia === generazione) { statoSync('errore', 'The connection did not work. Try again.'); avviso('Dropbox not connected', { durata: 6 }); } });
   }
   return true;
 }
 function dimentica() {
   generazione++;
   clearTimeout(timerGiro);
+  timerGiro = null;
   giroInCorso = null; attesaGuasto = 0; firmaInviata = '';
   memoria.scrivi(CHIAVE_DROPBOX, null);
 }
 function scollega() {   // vale per questo dispositivo: le risposte restano qui e nel file su Dropbox
   const c = memoria.leggi(CHIAVE_DROPBOX);
+  giroChiesto = '';
   dimentica();
   if (c) manda(DROPBOX.api + '/2/auth/token/revoke', { headers: { Authorization: 'Bearer ' + c.accesso } }).catch(() => {});
   statoSync('fermo');
@@ -2623,7 +2692,9 @@ function avviaSync() {
     if (document.visibilityState === 'hidden') { if (timerGiro && !attesaGuasto) giraSync(); }   // si esce dall'app: ciò che aspettava parte adesso
     else if (!attesaGuasto && Date.now() - (memoria.leggi(CHIAVE_DROPBOX).ultimo || 0) > FERMO_DA) giraSync();
   });
-  if (!ritornoDaDropbox() && collegato()) setTimeout(giraSync, 0);
+  const torna = ritornoDaDropbox();
+  if (torna && sync.fase === 'errore') avviso('Dropbox not connected', { durata: 6 });
+  if (!torna && collegato()) { giroChiesto = 'apertura'; setTimeout(giraSync, 0); }
 }
 
 // ---- 80-aggiornamento.js ----
@@ -2637,7 +2708,7 @@ let aggiorna = null;   // quando una versione nuova è pronta: la funzione che c
 function servizio() {
   // dopo un aggiornamento chiesto da qui, la pagina ricaricata lo conferma
   try {
-    if (sessionStorage.getItem('eng-aggiornata')) { sessionStorage.removeItem('eng-aggiornata'); avviso('Updated to version 0.4.1'); }
+    if (sessionStorage.getItem('eng-aggiornata')) { sessionStorage.removeItem('eng-aggiornata'); avviso('Updated to version 0.5.0'); }
   } catch (e) {}
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   const sw = navigator.serviceWorker;
@@ -2724,6 +2795,7 @@ function disegna() {
   document.title = nome === '' ? titolo : titolo + ' - eng';
   document.getElementById('indietro').hidden = nome === '';
   document.getElementById('ingranaggio').hidden = nome === 'impostazioni' || nome === 'guida';   // dove non porterebbe altrove non c'è
+  segnaCiclo();
   document.getElementById('tempi').hidden = nome === 'tenses' || nome === 'impostazioni' || nome === 'guida';   // i tempi verbali si richiamano da ogni schermata dell'app
   pagina.replaceChildren(...vista(chiave).filter(Boolean));
   for (const casella of pagina.querySelectorAll('input[id], textarea[id]')) if (bozze[casella.id]) casella.value = bozze[casella.id];
@@ -2803,6 +2875,7 @@ function avvia() {
   document.getElementById('ingranaggio').append(icona('ingranaggio'));
   document.getElementById('tempi').append(icona('tempi'));
   document.getElementById('indietro').append(icona('indietro'));
+  document.getElementById('ciclo').addEventListener('click', toccaCiclo);
   if (!history.state) history.replaceState({ passo: 0 }, '');   // il primo passo dentro l'app
   if (history.state.finestra) history.back();                   // pagina ricaricata con una finestra aperta: il suo passo in più si restituisce
   try { servizio(); } catch (e) { /* in una pagina ospitata dentro un riquadro il service worker può essere negato: l'app parte lo stesso */ }   // parte comunque: se i dati non si leggono, una versione nuova può ancora arrivare

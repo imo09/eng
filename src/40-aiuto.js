@@ -78,7 +78,7 @@ const AIUTO = {
     breve: 'Keeps your answers, marks and sections read the same on all your devices, through a file in your Dropbox.',
     serve: 'To start on the phone and go on with the tablet without exporting and importing copies.',
     come: 'Tap Connect on each device and allow the app on the Dropbox page. After that it syncs by itself: when the app opens, a few seconds after a change, and when the network is back. For every sentence the most recent answer stays.',
-    opzioni: 'Sync now: does it at once. Disconnect: this device stops syncing; the answers stay here and in the file.',
+    opzioni: 'The two arrows at the top show the state: a tick when everything is synced, a ring when changes are waiting, a dash when you are offline, an exclamation mark when something is wrong. Tap them to sync at once. Sync now: does the same. Disconnect: this device stops syncing; the answers stay here and in the file.',
     attenzione: 'The app sees only its own folder in your Dropbox. Theme and other preferences stay on each device. After an import with Replace, the answers that are on Dropbox come back at the next sync. "Not set up yet" means that this copy of the app has no Dropbox key.'
   },
 
