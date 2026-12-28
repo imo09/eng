@@ -117,6 +117,17 @@ button, summary, a { cursor: pointer; }
 .fascia { fill: var(--marchio-fascia); }
 .tratto { fill: none; stroke: var(--testo); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---------- icona della sincronizzazione in barra: due frecce in cerchio e un bollo con il segno dello stato ---------- */
+.ciclo { width: 26px; height: 26px; }
+.ciclo-bollo { fill: var(--testo-2); stroke: var(--fondo); stroke-width: 1.6; }
+.ciclo-segno { stroke: var(--fondo); stroke-width: 1.7; }
+[data-ciclo="ok"] .ciclo-bollo { fill: var(--ok); }
+[data-ciclo="errore"] .ciclo-bollo { fill: var(--no); }
+[data-ciclo="attesa"] .ciclo-bollo { fill: var(--fondo); stroke: var(--testo); r: 3.6px; }
+[data-ciclo="giro"] .ciclo-giro { transform-origin: 12px 12px; animation: ciclo 1.1s linear infinite; }
+@keyframes ciclo { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-ciclo="giro"] .ciclo-giro { animation: none; } }
+
 /* ---------- striscia fissa sotto la barra (Regola R10): ciò che non deve sparire da solo ---------- */
 #striscia:empty { display: none; }
 #striscia { max-width: 672px; margin: 0 auto; padding: 4px 16px 6px 12px; border-top: 1px solid var(--linea); border-left: 4px solid var(--no); background: var(--carta); display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }

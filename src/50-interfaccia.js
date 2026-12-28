@@ -32,6 +32,15 @@ function icona(nome) {
   return stampo.content.firstChild;
 }
 
+// Icona della sincronizzazione: due frecce in cerchio e un bollo che dice lo stato con un segno, mai solo con il colore.
+// 'spenta' (+), 'giro' (gira, tre punti), 'ok' (spunta), 'attesa' (anello vuoto), 'rete' (trattino), 'errore' (punto esclamativo)
+const SEGNI_CICLO = { spenta: 'M18.5 16.3v4.4M16.3 18.5h4.4', giro: 'M16.4 18.5v.01M18.5 18.5v.01M20.6 18.5v.01', ok: 'M16.4 18.7l1.5 1.5l2.7-3.2', attesa: '', rete: 'M16.4 18.5h4.2', errore: 'M18.5 15.9v3M18.5 21v.01' };
+function iconaCiclo(stato) {
+  const stampo = document.createElement('template');
+  stampo.innerHTML = `<svg class="ic ciclo" viewBox="0 0 24 24" aria-hidden="true" data-ciclo="${stato}"><path class="ciclo-giro" d="M4.5 9.3A8 8 0 0 1 18.9 8M19 3.8V8h-4.2M19.5 14.7A8 8 0 0 1 5.1 16M5 20.2V16h4.2"/><circle class="ciclo-bollo" cx="18.5" cy="18.5" r="5.2"/><path class="ciclo-segno" d="${SEGNI_CICLO[stato]}"/></svg>`;
+  return stampo.content.firstChild;
+}
+
 // ---------- avviso in basso, unico per tutta l'app (scheda S32) ----------
 // avviso('Copia esportata')                                                  una notizia: dura 3 secondi
 // avviso('Eliminata: Pane', { azione: { testo: 'Undo', fai: rimetti } })   con un'azione: dura 6 secondi

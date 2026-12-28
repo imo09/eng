@@ -44,6 +44,7 @@ function disegna() {
   document.title = nome === '' ? titolo : titolo + ' - {{NOME}}';
   document.getElementById('indietro').hidden = nome === '';
   document.getElementById('ingranaggio').hidden = nome === 'impostazioni' || nome === 'guida';   // dove non porterebbe altrove non c'è
+  segnaCiclo();
   document.getElementById('tempi').hidden = nome === 'tenses' || nome === 'impostazioni' || nome === 'guida';   // i tempi verbali si richiamano da ogni schermata dell'app
   pagina.replaceChildren(...vista(chiave).filter(Boolean));
   for (const casella of pagina.querySelectorAll('input[id], textarea[id]')) if (bozze[casella.id]) casella.value = bozze[casella.id];
@@ -123,6 +124,7 @@ function avvia() {
   document.getElementById('ingranaggio').append(icona('ingranaggio'));
   document.getElementById('tempi').append(icona('tempi'));
   document.getElementById('indietro').append(icona('indietro'));
+  document.getElementById('ciclo').addEventListener('click', toccaCiclo);
   if (!history.state) history.replaceState({ passo: 0 }, '');   // il primo passo dentro l'app
   if (history.state.finestra) history.back();                   // pagina ricaricata con una finestra aperta: il suo passo in più si restituisce
   try { servizio(); } catch (e) { /* in una pagina ospitata dentro un riquadro il service worker può essere negato: l'app parte lo stesso */ }   // parte comunque: se i dati non si leggono, una versione nuova può ancora arrivare
