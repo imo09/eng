@@ -350,7 +350,7 @@ def collega(html, termini, contati):
     if not any(r.search(html) for r, _ in termini): return html
     s, gia = BeautifulSoup(html, 'html.parser'), set()
     for n in list(s.find_all(string=True)):
-        if isinstance(n, Comment) or n.find_parent(['a', 'svg', 'button', 'th']): continue
+        if isinstance(n, Comment) or n.find_parent(['a', 'svg', 'button', 'th']) or (n.find_parent('em') and ' / ' in n.find_parent('em').get_text()): continue
         t = str(n); trovati = []
         for r, i in termini:
             m = r.search(t)

@@ -186,13 +186,15 @@ test('dati: forma controllata, unione che tiene la voce più recente, riassunto'
 
 // ---------- identità "Linea": numeri delle lezioni, lezione di oggi, Try, Decide, ripasso ----------
 
-test('lezioni numerate da 1 a 17 solo a vista: l\'ordine è quello dei contenuti e i codici restano l\'identità', () => {
+test('lezioni numerate da 1 a 19 solo a vista: l\'ordine è quello dei contenuti e i codici restano l\'identità', () => {
   const lezioni = m('LEZIONI');
   assert.deepEqual(lezioni.map(l => m('numeroLezione')(l)), lezioni.map((l, i) => i + 1));
-  assert.equal(lezioni.length, 17);
+  assert.equal(lezioni.length, 19);
   assert.equal(m('nomeLezione')(m('lezioneDi')('A17')), '15 Articles');
   assert.equal(m('nomeLezione')(m('lezioneDi')('A09-10')), '9 Reported Speech and Reporting Verbs');
   assert.equal(m('numeroLezione')(m('lezioneDi')('A20')), 17);
+  assert.equal(m('nomeLezione')(m('lezioneDi')('A21')), '18 Idioms');
+  assert.equal(m('nomeLezione')(m('lezioneDi')('A22')), '19 Used to, be used to, get used to');
   // gli id delle frasi e delle sezioni portano ancora il codice della lezione, non il numero
   for (const l of lezioni) {
     assert.ok(m('gruppiDi')(l).every(g => g.id.startsWith(l.id + '-') && g.frasi.every(f => f.id.startsWith(g.id + '-'))), l.id);

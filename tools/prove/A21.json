@@ -1,0 +1,414 @@
+{
+ "regole": {
+  "A21-b-hands": {
+   "frasi": [
+    [
+     "A21-2-1-7",
+     "suitcases"
+    ],
+    [
+     "A21-2-2-7",
+     "full-time job"
+    ]
+   ]
+  },
+  "A21-b-head": {
+   "frasi": [
+    [
+     "A21-2-1-4",
+     "tell me everything"
+    ],
+    [
+     "A21-2-3-3",
+     "£3,000"
+    ]
+   ]
+  },
+  "A21-b-face": {
+   "frasi": [
+    [
+     "A21-2-2-9",
+     "losing money"
+    ]
+   ]
+  },
+  "A21-v-action": {
+   "frasi": [
+    [
+     "A21-1-3-1",
+     "exam papers"
+    ],
+    [
+     "A21-1-3-3",
+     "magazine"
+    ]
+   ]
+  },
+  "A21-v-figurative": {
+   "frasi": [
+    [
+     "A21-1-3-4",
+     "curiosity"
+    ],
+    [
+     "A21-1-3-5",
+     "the bill"
+    ]
+   ]
+  },
+  "A21-p-look": {
+   "frasi": [
+    [
+     "A21-1-2-15",
+     "bald"
+    ],
+    [
+     "A21-1-2-12",
+     "clean-shaven"
+    ]
+   ]
+  },
+  "A21-p-person": {
+   "frasi": [
+    [
+     "A21-1-2-9",
+     "nosy"
+    ],
+    [
+     "A21-1-2-13",
+     "big-headed"
+    ]
+   ]
+  },
+  "A21-p-smart": {
+   "frasi": [
+    [
+     "A21-1-2-11",
+     "smart"
+    ]
+   ]
+  },
+  "A21-c-as": {
+   "frasi": [
+    [
+     "A21-2-2-5",
+     "barely feel it"
+    ],
+    [
+     "A21-2-3-4",
+     "any rain"
+    ]
+   ]
+  },
+  "A21-c-like": {
+   "frasi": [
+    [
+     "A21-2-2-8",
+     "right size"
+    ],
+    [
+     "A21-2-3-7",
+     "straight to bed"
+    ]
+   ]
+  },
+  "A21-c-clear": {
+   "frasi": [
+    [
+     "A21-3-6-9",
+     "read the contract twice"
+    ],
+    [
+     "A21-3-6-10",
+     "He's lying"
+    ]
+   ]
+  },
+  "A21-w-nouns": {
+   "frasi": [
+    [
+     "A21-1-11-1",
+     "whether"
+    ],
+    [
+     "A21-1-11-9",
+     "of my job"
+    ]
+   ]
+  },
+  "A21-w-adverbs": {
+   "frasi": [
+    [
+     "A21-1-11-3",
+     "though"
+    ],
+    [
+     "A21-1-11-8",
+     "by the weekend"
+    ]
+   ]
+  },
+  "A21-w-verbs": {
+   "frasi": [
+    [
+     "A21-1-11-2",
+     "make up his mind"
+    ],
+    [
+     "A21-1-11-7",
+     "about politics"
+    ]
+   ]
+  },
+  "A21-o-passive": {
+   "frasi": [
+    [
+     "A21-1-5-2",
+     "favouritism"
+    ],
+    [
+     "A21-1-5-6",
+     "voluntarily"
+    ]
+   ]
+  },
+  "A21-o-time": {
+   "frasi": [
+    [
+     "A21-3-6-13",
+     "it's time"
+    ]
+   ]
+  },
+  "A21-o-score": {
+   "frasi": [
+    [
+     "A21-3-6-1",
+     "City"
+    ],
+    [
+     "A21-3-6-5",
+     "won the first point"
+    ]
+   ]
+  },
+  "A21-d-happy": {
+   "frasi": [
+    [
+     "A21-3-1-1",
+     "got the scholarship"
+    ]
+   ]
+  },
+  "A21-d-unhappy": {
+   "frasi": [
+    [
+     "A21-3-1-3",
+     "waiting"
+    ],
+    [
+     "A21-3-1-4",
+     "stay at home"
+    ]
+   ]
+  },
+  "A21-d-mixed": {
+   "frasi": [
+    [
+     "A21-3-1-6",
+     "worked all week"
+    ],
+    [
+     "A21-3-1-7",
+     "but I'll miss the city"
+    ]
+   ]
+  },
+  "A21-d-people": {
+   "frasi": [
+    [
+     "A21-3-1-9",
+     "before breakfast"
+    ],
+    [
+     "A21-3-1-11",
+     "every day"
+    ]
+   ]
+  },
+  "A21-d-talk": {
+   "frasi": [
+    [
+     "A21-3-2-3",
+     "exact figure"
+    ],
+    [
+     "A21-3-2-4",
+     "a secret"
+    ]
+   ]
+  },
+  "A21-d-agree": {
+   "frasi": [
+    [
+     "A21-3-2-6",
+     "My brother and I"
+    ],
+    [
+     "A21-3-2-9",
+     "He's always late"
+    ]
+   ]
+  },
+  "A21-d-help": {
+   "frasi": [
+    [
+     "A21-3-2-10",
+     "Nobody understands"
+    ],
+    [
+     "A21-3-2-11",
+     "my bag"
+    ]
+   ]
+  },
+  "A21-d-work": {
+   "frasi": [
+    [
+     "A21-3-3-1",
+     "by Friday"
+    ],
+    [
+     "A21-3-3-2",
+     "so many people are ill"
+    ]
+   ]
+  },
+  "A21-d-start": {
+   "frasi": [
+    [
+     "A21-3-3-5",
+     "all tired"
+    ],
+    [
+     "A21-3-3-6",
+     "rejected the design"
+    ]
+   ]
+  },
+  "A21-d-decide": {
+   "frasi": [
+    [
+     "A21-3-3-8",
+     "for or against"
+    ],
+    [
+     "A21-3-3-10",
+     "save money and keep fit"
+    ]
+   ]
+  },
+  "A21-d-problems": {
+   "frasi": [
+    [
+     "A21-3-3-11",
+     "ended yesterday"
+    ],
+    [
+     "A21-3-3-12",
+     "I met my wife"
+    ]
+   ]
+  },
+  "A21-d-time": {
+   "frasi": [
+    [
+     "A21-3-4-2",
+     "live far apart"
+    ],
+    [
+     "A21-3-4-4",
+     "saved his life"
+    ]
+   ]
+  },
+  "A21-d-money": {
+   "frasi": [
+    [
+     "A21-3-4-6",
+     "city centre"
+    ],
+    [
+     "A21-3-4-8",
+     "nobody uses it"
+    ]
+   ]
+  },
+  "A21-d-things": {
+   "frasi": [
+    [
+     "A21-3-4-9",
+     "nothing special"
+    ],
+    [
+     "A21-3-4-11",
+     "research"
+    ]
+   ]
+  },
+  "A21-d-much": {
+   "frasi": [
+    [
+     "A21-3-4-12",
+     "every little helps"
+    ]
+   ]
+  },
+  "A21-d-british": {
+   "frasi": [
+    [
+     "A21-3-5-1",
+     "of salt"
+    ],
+    [
+     "A21-3-5-7",
+     "money we raised"
+    ]
+   ]
+  },
+  "A21-vocabulary": {
+   "frasi": [
+    [
+     "A21-3-6-6",
+     "vase"
+    ],
+    [
+     "A21-3-6-8",
+     "seeds"
+    ]
+   ]
+  },
+  "A21-pronunciation": {
+   "frasi": [
+    [
+     "A21-3-6-11",
+     "rhymes with"
+    ],
+    [
+     "A21-3-6-12",
+     "rhymes with"
+    ]
+   ]
+  }
+ },
+ "esercizi": {
+  "A21-1-4": "A21-o-passive",
+  "A21-1-5": "A21-o-passive",
+  "A21-1-6": "A21-c-as",
+  "A21-1-7": "A21-c-like",
+  "A21-1-8": "A21-w-nouns",
+  "A21-1-9": "A21-w-adverbs",
+  "A21-1-10": "A21-w-verbs",
+  "A21-3-5": "A21-d-british"
+ }
+}
