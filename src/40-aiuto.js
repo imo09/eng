@@ -37,12 +37,12 @@ const AIUTO = {
   mista: {
     titolo: 'Mixed session',
     breve: 'Sentences in random order from the lessons and the exercise types that you choose. With no choice, it takes from everything.',
-    come: 'Open Lessons or Exercise types and tap what you want; All clears the choice. Lessons have the numbers of the Grammar line, from 1 to 17.'
+    come: 'Open Lessons or Exercise types and tap what you want; All clears the choice. Lessons have the numbers of the Grammar line, from 1 to 19.'
   },
   oggi: {
     titolo: 'Today and the two lines',
     breve: 'Today is the plan for one lesson: read the next rule, practise 10 sentences, review if you like. Tap a stop on the Grammar line to change lesson.',
-    come: 'The lesson of today is the last one you opened or chose; before that, the first one that is not finished. All 17 stops are open, in any order. The big button always takes the next step: the first rule not yet read, then the practice.',
+    come: 'The lesson of today is the last one you opened or chose; before that, the first one that is not finished. All 19 stops are open, in any order. The big button always takes the next step: the first rule not yet read, then the practice.',
     opzioni: 'A stop is empty when the lesson is to start, half full when it is in progress, full when every rule is read and every sentence is right.',
     attenzione: 'Exam is the second line, for IELTS: its stops arrive with the exam material.'
   },

@@ -2,6 +2,13 @@
 
 Appunti per riprendere il lavoro in un'altra conversazione. Com'è fatta l'app sta nel README; qui ci sono lo stato, le decisioni e le cose da fare.
 
+## 0. Novità della 0.6.0
+
+1. Due lezioni nuove: A21 Idioms (199 frasi) e A22 Used to, be used to, get used to (107 frasi, con albero di Decide). Le lezioni a vista sono 19.
+2. Parole nuove in `tools/parole.json`: clumsy, log, sieve, glove, love, tell off, get on / get along, used to, lost.
+3. `tools/build_data.py`: le parole toccabili non entrano nelle scelte in corsivo (`a / b`), altrimenti i tasti delle risposte non compaiono.
+4. `fonti/nomi-da-togliere.txt` non è nella repo: va ricreato accanto alle fonti prima di rigenerare i dati.
+
 ## 1. Rami
 
 | Ramo | Contenuto | Stato |

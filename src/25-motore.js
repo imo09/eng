@@ -109,7 +109,7 @@ function cercaParole(quali, testo, lezione) {
 }
 
 // ---------- la linea: numeri delle lezioni, lezione di oggi, prossima regola ----------
-// Le lezioni si contano da 1 a 17 solo a vista, nell'ordine di LEZIONI: i codici (A01, A09-10...) restano l'identità di frasi e sezioni.
+// Le lezioni si contano da 1 a 19 solo a vista, nell'ordine di LEZIONI: i codici (A01, A09-10...) restano l'identità di frasi e sezioni.
 function numeroLezione(lezione) { return LEZIONI.indexOf(lezione) + 1; }
 function nomeLezione(lezione) { return numeroLezione(lezione) + ' ' + lezione.titolo; }
 // La lezione di oggi: quella aperta o scelta per ultima (dati.imp.lezione); se manca, la prima non ancora finita; se sono finite tutte, la prima.

@@ -37,6 +37,15 @@
     { "p": "jewellery", "cat": "noun, uncountable", "suoni": [["jewellery", ""]], "termini": ["jewell?ery", "jewelry"] },
     { "p": "essay", "cat": "noun", "suoni": [["essay", ""]], "termini": ["essays?"] },
     { "p": "Athens", "cat": "place name", "suoni": [["Athens", ""]], "termini": ["Athens"] },
-    { "p": "engineer", "cat": "noun", "suoni": [["engineer", ""]], "termini": ["engineers?"] }
+    { "p": "engineer", "cat": "noun", "suoni": [["engineer", ""]], "termini": ["engineers?"] },
+    { "p": "clumsy", "vocaboli": ["clumsy"], "suoni": [["clumsy", ""]], "termini": ["clums(?:y|ier|iest|iness|ily)"] },
+    { "p": "log", "vocaboli": ["log"], "suoni": [["log", ""]], "termini": ["logs?(?! (?:in|on|out|off)\\b)"] },
+    { "p": "sieve", "vocaboli": ["sieve"], "suoni": [["sieve", ""]], "termini": ["sieves?"] },
+    { "p": "glove", "vocaboli": ["glove"], "suoni": [["glove", ""]], "termini": ["gloves?"] },
+    { "p": "love", "cat": "noun, verb", "suoni": [["love", ""]], "def": "In tennis, love means zero: fifteen-love (15-0).", "termini": [] },
+    { "p": "tell off", "vocaboli": ["tell off"], "suoni": [["telling-off", "noun"]], "nota": "The noun is a telling-off, with the main stress on off.", "termini": ["(?:tells?|told|telling)(?: (?:me|you|him|her|us|them|her son))? off"] },
+    { "p": "get on, get along", "vocaboli": ["get on (with)", "get along (with)"], "nota": "Same meaning for relationships: get on is British, get along is American but used in Britain too.", "termini": ["(?:gets?|getting|got) on (?:\\w+ )?with", "(?:gets?|getting|got) along"] },
+    { "p": "used to", "cat": "past habits; adjective in be / get used to", "suoni": [["used to", "used to"], ["used (verb)", "verb use"]], "termini": [] },
+    { "p": "lost", "cat": "adjective; past of lose", "suoni": [["lost", ""]], "termini": [] }
   ]
 }

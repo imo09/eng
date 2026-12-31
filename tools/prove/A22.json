@@ -1,0 +1,198 @@
+{
+ "regole": {
+  "A22-used-to": {
+   "via": [
+    "yes",
+    "no"
+   ],
+   "frasi": [
+    [
+     "A22-1-2-1",
+     "now they hate each other"
+    ],
+    [
+     "A22-1-2-6",
+     "a moustache"
+    ]
+   ]
+  },
+  "A22-would-past": {
+   "via": [
+    "yes",
+    "yes"
+   ],
+   "frasi": [
+    [
+     "A22-1-4-5",
+     "When I was a child"
+    ],
+    [
+     "A22-1-2-4",
+     "when I arrived home late"
+    ]
+   ]
+  },
+  "A22-used-would": {
+   "frasi": [
+    [
+     "A22-2-1-1",
+     "fight"
+    ],
+    [
+     "A22-2-1-4",
+     "be a ballet dancer"
+    ]
+   ]
+  },
+  "A22-be-used": {
+   "via": [
+    "no",
+    "yes"
+   ],
+   "frasi": [
+    [
+     "A22-1-4-7",
+     "taxi driver"
+    ],
+    [
+     "A22-1-3-3",
+     "for 5 years"
+    ]
+   ]
+  },
+  "A22-get-used": {
+   "via": [
+    "no",
+    "no"
+   ],
+   "frasi": [
+    [
+     "A22-1-3-4",
+     "when she came to England"
+    ],
+    [
+     "A22-1-3-2",
+     "take her time"
+    ]
+   ]
+  },
+  "A22-be-get-used": {
+   "frasi": [
+    [
+     "A22-1-6-4",
+     "eventually"
+    ],
+    [
+     "A22-1-1-10",
+     "drinking coffee"
+    ]
+   ]
+  },
+  "A22-get-adj": {
+   "frasi": [
+    [
+     "A22-1-7-8",
+     "in winter"
+    ]
+   ]
+  },
+  "A22-get-v3": {
+   "frasi": [
+    [
+     "A22-1-7-6",
+     "I never thought they would"
+    ]
+   ]
+  },
+  "A22-lost": {
+   "frasi": [
+    [
+     "A22-2-2-2",
+     "We have no idea"
+    ],
+    [
+     "A22-2-2-4",
+     "How did you"
+    ]
+   ]
+  },
+  "A22-get-inf": {
+   "frasi": [
+    [
+     "A22-1-7-7",
+     "the more I like him"
+    ]
+   ]
+  },
+  "A22-get-on": {
+   "frasi": [
+    [
+     "A22-2-3-4",
+     "good friends"
+    ],
+    [
+     "A22-2-3-6",
+     "Stop chatting"
+    ]
+   ]
+  },
+  "A22-vocabulary": {
+   "frasi": [
+    [
+     "A22-2-3-1",
+     "arriving late"
+    ],
+    [
+     "A22-2-3-3",
+     "phone in class"
+    ]
+   ]
+  }
+ },
+ "esercizi": {
+  "A22-1-2": "A22-used-would",
+  "A22-1-3": "A22-be-get-used",
+  "A22-2-1": "A22-used-would",
+  "A22-2-2": "A22-lost"
+ },
+ "albero": {
+  "titolo": "Which form?",
+  "guida": "Answer the questions: the line shows the way to used to, would, be used to or get used to.",
+  "domande": [
+   {
+    "id": "q1",
+    "testo": "True in the past, but not now?",
+    "yes": "q2",
+    "no": "q3"
+   },
+   {
+    "id": "q2",
+    "testo": "A repeated action, not a state?",
+    "yes": {
+     "esito": "used to or would",
+     "nota": "+ V1, with a past time",
+     "esempio": "She <span class=\"a\">would</span> <span class=\"v\">fight</span> with her brother <span class=\"s\">when she was a child</span>."
+    },
+    "no": {
+     "esito": "used to",
+     "nota": "+ V1, a past state",
+     "esempio": "He <span class=\"a\">used to</span> <span class=\"v\">have</span> a moustache."
+    }
+   },
+   {
+    "id": "q3",
+    "testo": "Is it already normal?",
+    "yes": {
+     "esito": "be used to",
+     "nota": "+ V-ing or noun",
+     "esempio": "I<span class=\"a\">'m used to</span> <span class=\"v\">working</span> long hours."
+    },
+    "no": {
+     "esito": "get used to",
+     "nota": "+ V-ing or noun, a process",
+     "esempio": "You<span class=\"a\">'ll get used to</span> <span class=\"v\">living</span> in this quiet place."
+    }
+   }
+  ]
+ }
+}

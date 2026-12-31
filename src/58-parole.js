@@ -27,7 +27,7 @@ function schedaParola(v) {
     v.nota && el('p.nota', { testo: v.nota })
   ].filter(Boolean);
 }
-// le lezioni di una parola si mostrano con il loro numero sulla linea (1-17); il rimando porta alla lezione
+// le lezioni di una parola si mostrano con il loro numero sulla linea (1-19); il rimando porta alla lezione
 const lezioniDellaParola = v => el('span.lezioni', {}, v.lez.map(lezioneDi).filter(Boolean).map(l => el('a.rimando.da', { href: '#study/' + l.id, 'aria-label': 'Open lesson ' + nomeLezione(l), testo: numeroLezione(l) })));
 
 document.getElementById('vista').addEventListener('click', evento => {

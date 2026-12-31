@@ -21,7 +21,7 @@ Nata dal guscio di fabbrica 0.5 (guscio 0.1.0). Il numero di versione sta solo i
 | Try, Decide, rimandi | `tools/prove/` | un file per lezione (`A17.json`): le frasi semplici di ogni regola con il loro indizio, la regola di ogni esercizio, l'albero di decisione. `estrai-lezione.mjs` aiuta a compilarli, `controlla-prove.mjs` li controlla, la build li unisce nella costante `PROVE` |
 | Prove | `prove/` | dotazione comune, motore di eng, schermate di eng |
 
-Lezioni presenti: A01-A13, A15-A18, A20 (A09 e A10 insieme). Sono 17 file di teoria e 4335 frasi. A14 e A19 non hanno ancora materiale.
+Lezioni presenti: A01-A13, A15-A18, A20-A22 (A09 e A10 insieme). Sono 19 lezioni e 4641 frasi. A14 e A19 non hanno ancora materiale.
 
 ## Le fonti
 
@@ -57,15 +57,15 @@ Accesa dalla 0.5.0: la chiave è in `versione.json`. L'icona con le due frecce i
 
 La chiave è pubblica per natura. Vuota, la sincronizzazione è spenta e la regola di sicurezza della pagina non apre la rete.
 
-L'identità di una frase è la sua posizione (lezione, blocco, esercizio, posto): inserire una frase in mezzo a un esercizio già svolto sposta gli esiti di quelle dopo. Le frasi nuove vanno in fondo. Una lezione nuova va aggiunta in fondo a `LEZIONI` oppure al suo posto: i numeri da 1 a 17 che si vedono nell'app sono solo la posizione nell'elenco, gli esiti restano legati ai codici (A01, A09-10, A17).
+L'identità di una frase è la sua posizione (lezione, blocco, esercizio, posto): inserire una frase in mezzo a un esercizio già svolto sposta gli esiti di quelle dopo. Le frasi nuove vanno in fondo. Una lezione nuova va aggiunta in fondo a `LEZIONI` oppure al suo posto: i numeri da 1 a 19 che si vedono nell'app sono solo la posizione nell'elenco, gli esiti restano legati ai codici (A01, A09-10, A17).
 
 ## Com'è fatta
 
 1. Identità "Linea": il piano del giorno, le lezioni, le regole, la striscia di una sessione e la decisione di Decide sono fermate su una linea. Titoli in Barlow Condensed maiuscolo, testo in Barlow, numeri e formule in IBM Plex Mono, inglese in Newsreader. Tre evidenziatori segnano l'inglese: articolo o parola segnale (classe `s`), nome o indizio (`a`), verbo (`v`); la parola chiave (`kw`) è sottolineata. Ogni lezione ha la sua legenda. Tema chiaro e scuro: nello scuro gli evidenziatori sono campiture scure sotto il testo chiaro.
 2. Colori: solo ruoli, dichiarati nei due blocchi dei temi di `src/10-stile.css`; le coppie di contrasto sono in `prove/contrasti.test.mjs`, che controlla anche `15-eng.css`. Il marchio ha un ruolo suo per la fascia (`--marchio-fascia`: ambra nel tema chiaro, rosso da evidenziatore nel tema scuro) e prende il tratto dal testo: segue il tema, e nel tema scuro la parola chiara sta su una fascia rossa (contrasto 4,78). Gli evidenziatori dei testi non c'entrano.
 3. Sezioni: Today, Study, Practice. In basso sul telefono; da 900 px a sinistra, con il marchio sopra. Sul telefono il marchio sta nella testata di Today.
-4. Lezioni numerate da 1 a 17 solo a vista, nell'ordine di `LEZIONI` (Articles è la 15). Codici interni, identità delle frasi, chiavi di archivio e forma dei dati sono quelli della 0.3: gli esiti già salvati sul dispositivo e su Dropbox valgono come prima.
-5. Today: il piano per una lezione (Read, Practise, e Review come diramazione facoltativa), un solo pulsante principale che porta al passo successivo (la prima regola non letta, poi le dieci frasi), e le due linee. Grammar ha 17 fermate, tutte apribili; Exam (IELTS) è ancora vuota. La lezione di oggi è l'ultima aperta o scelta (`imp.lezione`), altrimenti la prima non finita; toccare una fermata la cambia.
+4. Lezioni numerate da 1 a 19 solo a vista, nell'ordine di `LEZIONI` (Articles è la 15). Codici interni, identità delle frasi, chiavi di archivio e forma dei dati sono quelli della 0.3: gli esiti già salvati sul dispositivo e su Dropbox valgono come prima.
+5. Today: il piano per una lezione (Read, Practise, e Review come diramazione facoltativa), un solo pulsante principale che porta al passo successivo (la prima regola non letta, poi le dieci frasi), e le due linee. Grammar ha 19 fermate, tutte apribili; Exam (IELTS) è ancora vuota. La lezione di oggi è l'ultima aperta o scelta (`imp.lezione`), altrimenti la prima non finita; toccare una fermata la cambia.
 6. Study: in testa la sintesi ("In short", la parte overview, che si può chiudere); poi le regole, una fermata per ogni sezione della teoria, nei gruppi e nelle parti della teoria. Le parti dopo la prima ("In depth", "Further study", "Reporting verbs", "Words and sounds") stanno in coda con tutto il loro materiale. Ogni regola ha numero, titolo, la regola completa apribile e l'anello che dice se è letta. Dove la sintesi rimanda alle sezioni (A16 e A17) ogni riga diventa la forma ricca della sua regola (domanda, formula, esempi); altrove la forma è sobria (numero, titolo, prima frase). Chiusa, una regola è una riga: titolo a sinistra, a destra i due comandi piccoli ("Try 2" e "Rule", bersagli da 44 px con dentro una pillola da 32; il nome intero, "Try 2 sentences" e "Full rule", resta per chi ascolta); la prova e la regola completa si aprono sotto. I titoletti dei casi e le domande della sintesi (classe `k`) sono in inchiostro pieno, a 18 px, staccati da un filo: sotto il titolo della regola, sopra formule ed esempi.
 7. Try: dopo ogni regola che ha frasi semplici in `tools/prove/`, "Try N sentences". Completarle (anche chiedendo la chiave) segna la regola come letta; una regola senza frasi si segna a mano toccando l'anello. Da 900 px la prova sta accanto alla regola.
 8. Decide: dove `tools/prove/` ha un albero, le sue domande si toccano una dopo l'altra fino all'esito, con l'esempio. È generico: lo guidano i dati.
@@ -84,7 +84,7 @@ L'identità di una frase è la sua posizione (lezione, blocco, esercizio, posto)
 
 ## Scelte fatte costruendo la 0.4.0 (dove `PASSAGGIO.md` non decide)
 
-1. La linea Grammar va a capo come una riga di testo (6 fermate per riga sul telefono, 9 da 480 px, tutte e 17 da 900 px): così ogni fermata resta un bersaglio di 44 px.
+1. La linea Grammar va a capo come una riga di testo (6 fermate per riga sul telefono, 9 da 480 px, tutte e 19 da 900 px): così ogni fermata resta un bersaglio di 44 px.
 2. Decide mostra il percorso fatto e la domanda a cui si è arrivati, non tutto l'albero insieme: regge anche gli alberi a sei domande e quelli che si biforcano davvero.
 3. Arrivando su una regola (da Today, da un rimando del feedback, da un rimando interno della teoria) la regola è già aperta per intero.
 4. Anche Try registra gli esiti delle sue frasi, come ogni altra risposta.

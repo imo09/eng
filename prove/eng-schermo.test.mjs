@@ -1,4 +1,4 @@
-// Prove a schermo delle schermate di eng, identità "Linea": Today e scelta della lezione, numerazione 1-17, marchio, Study con le regole
+// Prove a schermo delle schermate di eng, identità "Linea": Today e scelta della lezione, numerazione 1-19, marchio, Study con le regole
 // sulla linea (comandi sulla riga del titolo), Tenses attivo e passivo, British English in Words, Decide dai dati, Try che segna la regola letta, Words, Practice, sessioni con striscia e fine, feedback con indizio, perché,
 // percorso e rimando alla regola, ripasso misto, esercizi interi, dati salvati dalla versione 0.3. Stesse misure e temi della dotazione.
 import assert from 'node:assert/strict';
@@ -40,19 +40,19 @@ giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
     await immagine('eng-today');
   });
 
-  await t.test('lezioni numerate da 1 a 17, tutte apribili; toccare una fermata cambia la lezione di oggi', async () => {
+  await t.test('lezioni numerate da 1 a 19, tutte apribili; toccare una fermata cambia la lezione di oggi', async () => {
     const fermate = await p.$$eval('.tratta .stop', v => v.map(x => [x.id, x.textContent, x.getAttribute('aria-label'), x.getAttribute('aria-pressed'), x.disabled]));
-    assert.equal(fermate.length, 17);
-    assert.deepEqual(fermate.map(f => f[1]), Array.from({ length: 17 }, (x, i) => String(i + 1)));
+    assert.equal(fermate.length, 19);
+    assert.deepEqual(fermate.map(f => f[1]), Array.from({ length: 19 }, (x, i) => String(i + 1)));
     assert.deepEqual([fermate[0], fermate[8], fermate[14], fermate[16]], [['fermata-A01', '1', '1 Past Tenses', 'true', false], ['fermata-A09-10', '9', '9 Reported Speech and Reporting Verbs', 'false', false],
       ['fermata-A17', '15', '15 Articles', 'false', false], ['fermata-A20', '17', '17 Connectors', 'false', false]]);
     assert.ok(fermate.every(f => f[4] === false), 'nessuna fermata chiusa');
-    assert.match(await testo('.capo .mono'), /lesson 1 of 17/);
+    assert.match(await testo('.capo .mono'), /lesson 1 of 19/);
     // i codici interni non si vedono
     assert.equal(/\bA\d\d\b/.test(await p.$eval('#vista', n => n.innerText)), false, 'nessun codice interno a vista');
     await p.click('#fermata-A17');
     await finche(p, () => document.getElementById('fermata-A17').getAttribute('aria-pressed') === 'true');
-    assert.match(await testo('.capo .mono'), /lesson 15 of 17/);
+    assert.match(await testo('.capo .mono'), /lesson 15 of 19/);
     assert.match(await testo('#lezione-di-oggi'), /^15Articles0 \/ \d+ rules read, 0 \/ 248 sentences right$/);
     assert.match(await testo('#passo-pratica'), /10 sentences on Articles, new ones first/);
     assert.equal((await salvati()).imp.lezione, 'A17', 'la scelta resta: il codice interno è lo stesso della versione 0.3');
@@ -66,8 +66,8 @@ giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
     // Study e Practice senza codice: la lezione di oggi
     await a('practice', '#dieci');
     assert.equal(await testo('.capo-lezione .grande'), 'Articles');
-    assert.match(await testo('.capo-lezione .mono'), /lesson 15 of 17/);
-    assert.deepEqual(await p.$$eval('#scelta-lezione option', v => [v.length, v[0].textContent, v[14].textContent, v[14].value, v[14].selected]), [17, '1 Past Tenses', '15 Articles', 'A17', true]);
+    assert.match(await testo('.capo-lezione .mono'), /lesson 15 of 19/);
+    assert.deepEqual(await p.$$eval('#scelta-lezione option', v => [v.length, v[0].textContent, v[14].textContent, v[14].value, v[14].selected]), [19, '1 Past Tenses', '15 Articles', 'A17', true]);
   });
 
   await t.test('Study: sintesi in testa, regole sulla linea raggruppate come la teoria, forma ricca dove la sintesi rimanda alle sezioni', async () => {
@@ -209,7 +209,7 @@ giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
 
   await t.test('Study: ogni lezione si apre senza scorrere di lato, con tutte le regole aperte; sul telefono le tabelle con gli esempi sono a colonna unica', async () => {
     const codici = await p.evaluate(() => LEZIONI.map(l => l.id));
-    assert.equal(codici.length, 17);
+    assert.equal(codici.length, 19);
     for (const codice of codici) {
       await a('study/' + codice, '.regola');
       await finche(p, c => document.getElementById('scelta-lezione').value === c, codice);
@@ -732,7 +732,7 @@ giri('schermate di eng', async ({ t, p, largo, tema, immagine }) => {
     await a('', '#continua');
     assert.deepEqual(await p.evaluate(() => JSON.parse(JSON.stringify(D))), vecchi, 'in memoria gli stessi dati');
     assert.deepEqual(await salvati(), vecchi, 'e nell\'archivio nulla è stato riscritto');
-    assert.match(await testo('.capo .mono'), /lesson 17 of 17/);
+    assert.match(await testo('.capo .mono'), /lesson 17 of 19/);
     assert.equal(await p.getAttribute('#fermata-A20', 'aria-pressed'), 'true');
     assert.match(await testo('#lezione-di-oggi'), /^17Connectors1 \/ 22 rules read, 1 \/ 97 sentences right$/);
     assert.equal(await testo('#ripassa'), 'Review2 sentences to review, mixed with 1 you got rightif you like');
